@@ -1,0 +1,128 @@
+{%- liquid
+  assign s = section.settings
+  capture free_cents
+    render 'market-info', field: 'free_cents'
+  endcapture
+  assign free_cents = free_cents | plus: 0
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  assign country = country | strip
+-%}
+<section class="lx lx-cart{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="lx-wrap">
+    <header class="lx-cart-head">
+      <p class="lx-kicker" data-lx-fade style="--d:.1s">{{ 'gym.lux.cart_kicker' | t }}</p>
+      <h1 class="lx-display lx-cart-title">
+        <span class="lx-line"><span class="lx-line-in" style="--d:.18s">{{ s.heading | escape }}</span></span>
+        {%- if cart.item_count > 0 -%}<sup class="lx-cart-count" data-lx-fade style="--d:.4s">({{ cart.item_count }})</sup>{%- endif -%}
+      </h1>
+    </header>
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" class="lx-cart-grid" id="cart-form">
+        <div class="lx-cart-lines">
+          <div class="lx-cart-cols" aria-hidden="true"><span>{{ 'gym.lux.cart_item' | t }}</span><span>{{ 'gym.lux.cart_total' | t }}</span></div>
+          {%- for item in cart.items -%}
+            <div class="lx-cart-line" data-lx-reveal style="--d:{{ forloop.index0 | times: 0.06 }}s">
+              <a href="{{ item.url }}" class="lx-cart-img" tabindex="-1" aria-hidden="true">
+                {%- if item.image -%}{{ item.image | image_url: width: 400 | image_tag: loading: 'lazy', widths: '200, 300, 400', sizes: '160px', alt: '' }}{%- endif -%}
+              </a>
+              <div class="lx-cart-info">
+                {%- assign cat = item.product.metafields.custom.category.value | default: item.product.type -%}
+                {%- if cat != blank -%}<p class="lx-cart-cat">{{ cat | escape }}</p>{%- endif -%}
+                <a class="lx-cart-name" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="lx-cart-opts">{% for o in item.options_with_values %}<span>{{ o.name | escape }}: {{ o.value | escape }}</span>{% endfor %}</p>
+                {%- endunless -%}
+                <p class="lx-cart-unit">{{ item.final_price | money }}{%- if item.original_price > item.final_price -%} <s>{{ item.original_price | money }}</s>{%- endif -%}</p>
+                {%- for d in item.line_level_discount_allocations -%}<p class="lx-cart-disc">{{ d.discount_application.title | escape }} (−{{ d.amount | money }})</p>{%- endfor -%}
+                <div class="lx-cart-actions">
+                  <div class="qty" data-qty>
+                    <button type="button" data-step="-1" aria-label="{{ 'cart.decrease' | t }}">−</button>
+                    <label class="sr-only" for="updates-{{ forloop.index }}">{{ 'cart.quantity_for' | t: title: item.product.title }}</label>
+                    <input id="updates-{{ forloop.index }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0" data-autosubmit>
+                    <button type="button" data-step="1" aria-label="{{ 'cart.increase' | t }}">+</button>
+                  </div>
+                  <a class="lx-cart-rm" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a>
+                </div>
+              </div>
+              <span class="lx-cart-line-price">{{ item.final_line_price | money }}</span>
+            </div>
+          {%- endfor -%}
+          <a class="lx-link lx-cart-back" href="{{ settings.cart_empty_link | default: routes.all_products_collection_url }}"><i aria-hidden="true">←</i> {{ 'cart.continue' | t }}</a>
+        </div>
+        <aside class="lx-cart-sum" data-lx-reveal>
+          <p class="lx-kicker">{{ 'gym.lux.cart_summary' | t }}</p>
+          {%- if free_cents > 0 -%}
+            {%- liquid
+              assign left = free_cents | minus: cart.total_price
+              assign pct = cart.total_price | times: 100 | divided_by: free_cents | at_most: 100
+            -%}
+            <div class="lx-cart-free">
+              <p>{%- if left > 0 -%}{%- assign left_money = left | money_without_trailing_zeros -%}{{ 'cart.free_left' | t: amount: left_money, country: country }}{%- else -%}{{ 'cart.free_unlocked' | t: country: country }}{%- endif -%}</p>
+              <div class="lx-cart-bar" aria-hidden="true"><i style="width:{{ pct }}%"></i></div>
+            </div>
+          {%- endif -%}
+          <dl class="lx-cart-rows">
+            <div><dt>{{ 'cart.subtotal' | t }}</dt><dd>{{ cart.items_subtotal_price | money }}</dd></div>
+            {%- for d in cart.cart_level_discount_applications -%}<div><dt>{{ d.title | escape }}</dt><dd>−{{ d.total_allocated_amount | money }}</dd></div>{%- endfor -%}
+            <div class="is-total"><dt>{{ 'gym.lux.cart_total' | t }}</dt><dd>{{ cart.total_price | money_with_currency }}</dd></div>
+          </dl>
+          <p class="lx-cart-note">{{ 'cart.taxes_note' | t }}</p>
+          {%- if s.show_note -%}
+            <details class="lx-cart-notebox">
+              <summary>{{ 'cart.note' | t }}</summary>
+              <label class="sr-only" for="cart-note">{{ 'cart.note' | t }}</label>
+              <textarea id="cart-note" class="input" name="note">{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+          <noscript><button type="submit" name="update" class="lx-btn lx-btn--ghost">{{ 'cart.update' | t }}</button></noscript>
+          <button type="submit" name="checkout" class="lx-btn lx-cart-checkout" data-lx-magnet><span>{{ 'cart.checkout' | t }}</span><i aria-hidden="true">→</i></button>
+          {%- if additional_checkout_buttons -%}<div class="lx-cart-dyn">{{ content_for_additional_checkout_buttons }}</div>{%- endif -%}
+          <p class="lx-cart-secure"><svg aria-hidden="true"><use href="#i-lock"/></svg>{{ 'gym.lux.cart_secure' | t }}</p>
+        </aside>
+      </form>
+    {%- else -%}
+      <div class="lx-cart-empty" data-lx-reveal>
+        <p class="lx-cart-empty-big" aria-hidden="true">{{ 'gym.lux.cart_empty_big' | t }}</p>
+        <p class="lx-lede">{{ 'cart.empty' | t }}</p>
+        <div class="lx-btns">
+          <a class="lx-btn" data-lx-magnet href="{{ settings.cart_empty_link | default: routes.all_products_collection_url }}"><span>{{ 'cart.continue' | t }}</span><i aria-hidden="true">→</i></a>
+          <a class="lx-btn lx-btn--ghost" data-lx-magnet href="{{ routes.collections_url }}/sets"><span>{{ 'gym.lux.shop_set' | t }}</span><i aria-hidden="true">→</i></a>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Cart",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Your bag" },
+    { "type": "checkbox", "id": "show_note", "label": "Show order note", "default": true },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "btn_bg", "label": "Button background"},
+    {"type": "color", "id": "btn_fg", "label": "Button text"},
+    {"type": "color", "id": "btn_hover", "label": "Button hover background"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ]
+}
+{% endschema %}

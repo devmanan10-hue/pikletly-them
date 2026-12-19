@@ -1,0 +1,234 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lx-page-hero",
+      "settings": {
+        "layout": "split",
+        "kicker": "(About) Pikletly studio",
+        "heading": "Built for the way",
+        "heading_serif": "you train",
+        "text": "<p>Activewear for the gym, the road and the mat: fourteen training essentials and four matching sets, chosen for stretch, comfort and fit.</p>",
+        "btn_label": "Shop the collection",
+        "btn_link": "/collections/all",
+        "asset": "lx-sets.webp",
+        "image_alt": "Athlete in a dark gym",
+        "caption": "Collection 01 — Gym · Run · Yoga"
+      }
+    },
+    "story": {
+      "type": "lx-story",
+      "blocks": {
+        "s1": {
+          "type": "stat",
+          "settings": {
+            "value": 14,
+            "label": "Training essentials"
+          }
+        },
+        "s2": {
+          "type": "stat",
+          "settings": {
+            "value": 4,
+            "label": "Matching sets"
+          }
+        },
+        "s3": {
+          "type": "stat",
+          "settings": {
+            "value": 3,
+            "label": "Disciplines"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "asset": "lx-gym.webp",
+        "image_alt": "Deadlift in a dark gym",
+        "caption": "Every piece is tested before it's listed",
+        "kicker": "(02) Our story",
+        "heading": "One niche,",
+        "heading_serif": "done properly",
+        "text": "<p>Every Pikletly piece was chosen from proven, highly rated styles, then grouped into simple categories (Women, Men, Accessories and Sets) and collections for the gym, running and yoga.</p><p>Each product page has an honest description, real colour and size options, and a size chart in cm and inches, because activewear only works if it fits.</p>"
+      }
+    },
+    "values": {
+      "type": "lx-values",
+      "blocks": {
+        "v1": {
+          "type": "item",
+          "settings": {
+            "title": "Fewer, better pieces",
+            "text": "A focused range where every product earns its place in your training bag."
+          }
+        },
+        "v2": {
+          "type": "item",
+          "settings": {
+            "title": "Fit you can trust",
+            "text": "Size charts in cm and inches on every product, plus a fit note when styles run small."
+          }
+        },
+        "v3": {
+          "type": "item",
+          "settings": {
+            "title": "Sets that save",
+            "text": "Every leggings style has a matching bra and every jogger a tee. Buy the set, pay less."
+          }
+        },
+        "v4": {
+          "type": "item",
+          "settings": {
+            "title": "Tracked to your door",
+            "text": "Tracked shipping to Australia and the US, free on orders over $50."
+          }
+        }
+      },
+      "block_order": [
+        "v1",
+        "v2",
+        "v3",
+        "v4"
+      ],
+      "settings": {
+        "kicker": "(03) What we stand for",
+        "heading": "Made to",
+        "heading_serif": "move"
+      }
+    },
+    "letter": {
+      "type": "lx-about-letter",
+      "settings": {
+        "kicker": "(01) A letter from the studio",
+        "asset": "lx-p3.webp",
+        "image_alt": "Athlete training in a dark gym",
+        "caption": "Pikletly studio, 2026",
+        "lead": "We didn't want to sell a bit of everything. We wanted to make the things you actually train in, and make them properly.",
+        "text": "<p>Pikletly started with a long list of a hundred products and one question: what do people wear, week in and week out, when they train? The answer was simple. Leggings that stay opaque when you squat. Joggers that fit. A tee that dries before the cool-down. Socks you don't think about.</p><p>So we cut everything else. We kept the styles thousands of people already train in, checked them again, paired them into sets that cost less than the pieces on their own, and put a size chart in cm and inches on every page. Fewer pieces, better fit, honest information.</p>",
+        "signature": "The Pikletly studio",
+        "role": "Gym · Run · Yoga"
+      }
+    },
+    "timeline": {
+      "type": "lx-timeline",
+      "settings": {
+        "kicker": "(04) How a style gets in",
+        "heading": "From shortlist",
+        "heading_serif": "to your bag",
+        "text": "<p>Every piece in the range goes through the same five steps before it reaches you, and keeps being checked once it does.</p>"
+      },
+      "blocks": {
+        "t1": {
+          "type": "step",
+          "settings": {
+            "title": "Proven styles only",
+            "text": "We start with highly rated styles that thousands of people already train in."
+          }
+        },
+        "t2": {
+          "type": "step",
+          "settings": {
+            "title": "Live supplier check",
+            "text": "Store rating, current price and delivery time to Australia and the US, checked live."
+          }
+        },
+        "t3": {
+          "type": "step",
+          "settings": {
+            "title": "Sample and test",
+            "text": "We order samples and check fabric weight, opacity, waistbands and stitching."
+          }
+        },
+        "t4": {
+          "type": "step",
+          "settings": {
+            "title": "Fit and sizing",
+            "text": "Supplier sizing compared against US and AU sizes, with a clear chart in cm and inches."
+          }
+        },
+        "t5": {
+          "type": "step",
+          "settings": {
+            "title": "Built into sets",
+            "text": "Pieces that work together are paired, so a full outfit costs less."
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2",
+        "t3",
+        "t4",
+        "t5"
+      ]
+    },
+    "start": {
+      "type": "lx-about-cta",
+      "settings": {
+        "kicker": "(05) Start here",
+        "heading": "Start with",
+        "heading_serif": "one set",
+        "text": "<p>New to Pikletly? Most people start with a matching set: leggings and a sports bra, or joggers and a training tee, for less than the pieces bought separately.</p>",
+        "btn_label": "Shop the collection",
+        "btn_link": "/collections/all",
+        "links_label": "Where to start"
+      },
+      "blocks": {
+        "l1": {
+          "type": "link",
+          "settings": {
+            "collection": "sets",
+            "text": "Matching outfits that save up to $4.99"
+          }
+        },
+        "l2": {
+          "type": "link",
+          "settings": {
+            "collection": "women",
+            "text": "Leggings, sports bras and tanks"
+          }
+        },
+        "l3": {
+          "type": "link",
+          "settings": {
+            "collection": "men",
+            "text": "Joggers, tees, shorts and layers"
+          }
+        },
+        "l4": {
+          "type": "link",
+          "settings": {
+            "collection": "accessories",
+            "text": "Socks, caps and run safety"
+          }
+        }
+      },
+      "block_order": [
+        "l1",
+        "l2",
+        "l3",
+        "l4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "letter",
+    "story",
+    "values",
+    "timeline",
+    "start"
+  ]
+}

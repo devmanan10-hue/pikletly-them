@@ -1,0 +1,187 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-sets{% render 'section-classes' %}" data-lx-sets aria-labelledby="lxs-{{ section.id }}">
+  <div class="lx-wrap lx-sets-grid">
+    <div class="lx-sets-visual">
+      <div class="lx-sets-frame">
+        {%- for block in section.blocks -%}
+          <div class="lx-sets-pic{% if forloop.first %} is-on{% endif %}" data-lx-set-pic="{{ forloop.index0 }}">
+            {% render 'lx-img', image: block.settings.image, asset: block.settings.asset, alt: block.settings.title, sizes: '(min-width:1025px) 45vw, 100vw' %}
+          </div>
+        {%- endfor -%}
+        <span class="lx-sets-count" aria-hidden="true"><b data-lx-set-num>01</b> / {{ section.blocks.size | prepend: '0' }}</span>
+      </div>
+    </div>
+    <div class="lx-sets-list">
+      <header class="lx-head lx-head--stack">
+        <p class="lx-kicker" data-lx-reveal>{{ s.kicker | escape }}</p>
+        <h2 id="lxs-{{ section.id }}" class="lx-display lx-h2" data-lx-split>{{ s.heading | escape }} <em class="lx-serif">{{ s.heading_serif | escape }}</em></h2>
+        {%- if s.text != blank -%}<p class="lx-lede" data-lx-reveal>{{ s.text }}</p>{%- endif -%}
+      </header>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign p = b.product
+          assign url = b.link | default: p.url | default: '/collections/sets'
+          if p != blank
+            assign price = p.price | money
+          else
+            assign price = b.price
+          endif
+          assign items = b.includes | newline_to_br | split: '<br />'
+        -%}
+        <article class="lx-set" data-lx-set="{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <span class="lx-set-num">{{ forloop.index | prepend: '0' }}</span>
+          <div class="lx-set-body">
+            <p class="lx-set-for">{{ b.for | escape }}</p>
+            <h3 class="lx-set-title"><a href="{{ url }}">{{ b.title | escape }}</a></h3>
+            <ul class="lx-set-items">{%- for it in items -%}{%- assign it = it | strip -%}{%- if it != blank -%}<li>{{ it | escape }}</li>{%- endif -%}{%- endfor -%}</ul>
+            <div class="lx-set-price">
+              <span class="lx-set-now">{{ price }}</span>
+              {%- if b.compare != blank -%}<s>{{ b.compare | escape }}</s>{%- endif -%}
+              {%- if b.save != blank -%}<span class="lx-pill">{{ b.save | escape }}</span>{%- endif -%}
+              <a class="lx-link" href="{{ url }}">{{ 'gym.lux.shop_set' | t }} <i aria-hidden="true">→</i></a>
+            </div>
+          </div>
+        </article>
+      {%- endfor -%}
+      {%- if s.note != blank -%}<p class="lx-sets-note" data-lx-reveal>{{ s.note }}</p>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe sets",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Label",
+      "default": "(03) Matching sets"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Better"
+    },
+    {
+      "type": "text",
+      "id": "heading_serif",
+      "label": "Heading (italic serif part)",
+      "default": "together"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Pieces designed to be worn as one. Buy the set and pay less than buying them separately."
+    },
+    {
+      "type": "inline_richtext",
+      "id": "note",
+      "label": "Bottom note",
+      "default": "Mix & match: any 2 socks or caps for $24.99."
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "set",
+      "name": "Set",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Set product"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Fallback theme image",
+          "default": "lx-sets.webp"
+        },
+        {
+          "type": "text",
+          "id": "for",
+          "label": "Small label",
+          "default": "Women · Gym"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Gym Set"
+        },
+        {
+          "type": "textarea",
+          "id": "includes",
+          "label": "Included pieces (one per line)"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price (no product)",
+          "default": "$39.99"
+        },
+        {
+          "type": "text",
+          "id": "compare",
+          "label": "Bought separately",
+          "default": "$44.98"
+        },
+        {
+          "type": "text",
+          "id": "save",
+          "label": "Saving label",
+          "default": "Save $4.99"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxe sets"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,156 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-hero{% render 'section-classes' %}" data-lx-hero aria-labelledby="lxh-{{ section.id }}">
+  <div class="lx-hero-media" data-lx-hero-media>
+    <div class="lx-hero-img" data-lx-scrollscale>
+      {% render 'lx-img', image: s.image, asset: 'lx-hero.webp', alt: s.image_alt, sizes: '100vw', loading: 'eager' %}
+    </div>
+  </div>
+  <div class="lx-hero-shade" aria-hidden="true"></div>
+  <div class="lx-grain" aria-hidden="true"></div>
+
+  <div class="lx-hero-top lx-wrap">
+    <p class="lx-kicker" data-lx-fade style="--d:.9s">{{ s.kicker | escape }}</p>
+    <p class="lx-kicker lx-hero-index" data-lx-fade style="--d:1s">{{ s.index_label | escape }}</p>
+  </div>
+
+  <div class="lx-hero-body lx-wrap">
+    <h1 id="lxh-{{ section.id }}" class="lx-display lx-hero-title">
+      <span class="lx-line"><span class="lx-line-in" style="--d:.35s">{{ s.line_1 | escape }}</span></span>
+      <span class="lx-line lx-line--serif"><span class="lx-line-in" style="--d:.5s"><em class="lx-serif">{{ s.line_2 | escape }}</em></span></span>
+      <span class="lx-line"><span class="lx-line-in" style="--d:.65s">{{ s.line_3 | escape }}</span></span>
+    </h1>
+    <div class="lx-hero-side">
+      {%- if s.text != blank -%}<p class="lx-lede" data-lx-fade style="--d:1.05s">{{ s.text }}</p>{%- endif -%}
+      <div class="lx-btns" data-lx-fade style="--d:1.2s">
+        {%- if s.btn1_label != blank -%}<a class="lx-btn" data-lx-magnet href="{{ s.btn1_link | default: routes.all_products_collection_url }}"><span>{{ s.btn1_label | escape }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+        {%- if s.btn2_label != blank -%}<a class="lx-btn lx-btn--ghost" data-lx-magnet href="{{ s.btn2_link | default: routes.all_products_collection_url }}"><span>{{ s.btn2_label | escape }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="lx-hero-foot lx-wrap" data-lx-fade style="--d:1.35s">
+    <span class="lx-scrollcue" aria-hidden="true"><i></i>{{ 'gym.lux.scroll' | t }}</span>
+    <svg class="lx-badge" viewBox="0 0 200 200" aria-hidden="true">
+      <defs><path id="lxc-{{ section.id }}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+      <text><textPath href="#lxc-{{ section.id }}">{{ s.badge_text | escape }}</textPath></text>
+    </svg>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe hero",
+  "tag": "div",
+  "class": "lx-section lx-section--hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Leave empty to use the bundled black & white photo. Best: 2400px+ wide, subject on the right."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Athlete lifting a barbell in a dark gym"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Top-left label",
+      "default": "Pikletly — Activewear"
+    },
+    {
+      "type": "text",
+      "id": "index_label",
+      "label": "Top-right label",
+      "default": "Collection 01 / Gym · Run · Yoga"
+    },
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "Headline line 1",
+      "default": "Move"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Headline line 2 (italic serif)",
+      "default": "with"
+    },
+    {
+      "type": "text",
+      "id": "line_3",
+      "label": "Headline line 3",
+      "default": "Purpose"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Seamless leggings, slim joggers and matching sets, cut for the gym and refined for everything after."
+    },
+    {
+      "type": "text",
+      "id": "btn1_label",
+      "label": "Button 1",
+      "default": "Shop women"
+    },
+    {
+      "type": "url",
+      "id": "btn1_link",
+      "label": "Button 1 link"
+    },
+    {
+      "type": "text",
+      "id": "btn2_label",
+      "label": "Button 2",
+      "default": "Shop men"
+    },
+    {
+      "type": "url",
+      "id": "btn2_link",
+      "label": "Button 2 link"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Rotating badge text",
+      "default": "Pikletly • Activewear • Gym • Run • Yoga • "
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxe hero"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

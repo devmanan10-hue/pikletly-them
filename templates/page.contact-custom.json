@@ -1,0 +1,103 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lx-page-hero",
+      "settings": {
+        "layout": "split",
+        "kicker": "(Contact)",
+        "heading": "Talk to",
+        "heading_serif": "the studio",
+        "text": "<p>Sizing question, order update or product advice? Real people reply, usually within one business day.</p>",
+        "btn_label": "Send a message",
+        "btn_link": "#contact-form",
+        "btn2_label": "Read the FAQs",
+        "btn2_link": "/pages/faqs",
+        "asset": "lx-p2.webp",
+        "image_alt": "Athlete training with gloves"
+      }
+    },
+    "contact": {
+      "type": "contact-page",
+      "settings": {
+        "image": "shopify://shop_images/contact-hero.webp",
+        "hide_hero": true,
+        "panel_color": "#111111"
+      },
+      "blocks": {
+        "tip1": {
+          "type": "tip",
+          "settings": {
+            "title": "Include your order number",
+            "text": "You'll find it in your order confirmation email, for example #1001."
+          }
+        },
+        "tip2": {
+          "type": "tip",
+          "settings": {
+            "title": "Checking on a delivery?",
+            "text": "Track your order first: it shows the latest status straight away."
+          }
+        },
+        "tip3": {
+          "type": "tip",
+          "settings": {
+            "title": "Tell us the details",
+            "text": "Which product, which size or colour, and what happened. It helps us reply with the right answer first time."
+          }
+        },
+        "help1": {
+          "type": "link",
+          "settings": {
+            "icon": "doc",
+            "title": "FAQs",
+            "text": "Answers to the questions we hear most, from delivery to payments.",
+            "cta": "Read the FAQs",
+            "link": "shopify://pages/faqs"
+          }
+        },
+        "help2": {
+          "type": "link",
+          "settings": {
+            "icon": "truck",
+            "title": "Track your order",
+            "text": "See where your parcel is and when to expect it.",
+            "cta": "Track an order",
+            "link": "shopify://pages/track-your-order"
+          }
+        },
+        "help3": {
+          "type": "link",
+          "settings": {
+            "icon": "return",
+            "title": "Shipping & returns",
+            "text": "How delivery works and what to do if something isn't right.",
+            "cta": "Read the policy",
+            "link": "shopify://pages/shipping-policy"
+          }
+        }
+      },
+      "block_order": [
+        "tip1",
+        "tip2",
+        "tip3",
+        "help1",
+        "help2",
+        "help3"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "contact"
+  ]
+}
+

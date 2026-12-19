@@ -1,0 +1,47 @@
+{%- liquid
+  assign s = section.settings
+  assign free_money = ''
+  if s.show_free
+    capture free_cents
+      render 'market-info', field: 'free_cents'
+    endcapture
+    if free_cents != '0'
+      capture free_money
+        render 'market-info', field: 'free_money'
+      endcapture
+    endif
+  endif
+-%}
+<div class="announce{% render 'section-classes' %}" role="region" aria-label="{{ 'general.announcement' | t }}" style="{% render 'section-vars' %}min-height:{{ s.height }}px">
+  <p style="margin:0">
+    {%- if s.link != blank -%}<a href="{{ s.link }}" style="text-decoration:none">{%- endif -%}
+    {{ s.text }}
+    {%- if free_money != blank %} <span class="ann-x2">· {{ s.free_text | replace: '[amount]', free_money }}</span>{% endif -%}
+    {%- if s.link != blank -%}</a>{%- endif -%}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "Announcement bar",
+  "tag": "div",
+  "class": "announce-section",
+  "settings": [
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Discover practical finds for everyday life." },
+    { "type": "checkbox", "id": "show_free", "label": "Show free delivery message (tablet & desktop)", "default": true },
+    { "type": "text", "id": "free_text", "label": "Free delivery text", "info": "[amount] is replaced with the threshold for the visitor's country.", "default": "Free delivery over [amount]" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "range", "id": "height", "label": "Minimum height", "min": 28, "max": 64, "step": 1, "unit": "px", "default": 36 },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "enabled_on": { "groups": ["header"] },
+  "presets": [{ "name": "Announcement bar" }]
+}
+{% endschema %}

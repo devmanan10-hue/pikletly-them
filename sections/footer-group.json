@@ -1,0 +1,59 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "footer",
+  "name": "Footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "quick": {
+          "type": "links",
+          "settings": {
+            "menu": "footer"
+          }
+        },
+        "support": {
+          "type": "links",
+          "settings": {
+            "menu": "customer-support"
+          }
+        },
+        "news": {
+          "type": "text",
+          "settings": {
+            "heading": "Join the crew"
+          }
+        }
+      },
+      "block_order": [
+        "quick",
+        "support",
+        "news"
+      ],
+      "settings": {
+        "text": "Pikletly Activewear: training gear for the gym, running and yoga. Built to move, priced to repeat."
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Join the crew",
+        "heading": "Get first access to new drops",
+        "text": "New colours, restocks and set offers, straight to your inbox. No spam, just training gear.",
+        "btn_label": "Sign me up"
+      }
+    }
+  },
+  "order": [
+    "newsletter",
+    "footer"
+  ]
+}

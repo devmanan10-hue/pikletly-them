@@ -1,0 +1,172 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-rail{% render 'section-classes' %}" data-lx-rail aria-labelledby="lxr-{{ section.id }}">
+  <div class="lx-rail-sticky">
+    <div class="lx-rail-track" data-lx-rail-track>
+      <div class="lx-rail-intro">
+        <p class="lx-kicker">{{ s.kicker | escape }}</p>
+        <h2 id="lxr-{{ section.id }}" class="lx-display lx-h2">{{ s.heading | escape }}<br><em class="lx-serif">{{ s.heading_serif | escape }}</em></h2>
+        {%- if s.text != blank -%}<p class="lx-lede">{{ s.text }}</p>{%- endif -%}
+        {%- if s.link_label != blank -%}<a class="lx-btn lx-btn--ghost" data-lx-magnet href="{{ s.link | default: routes.all_products_collection_url }}"><span>{{ s.link_label | escape }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign p = b.product
+          assign url = b.link | default: p.url | default: routes.all_products_collection_url
+          assign ttl = b.title | default: p.title
+          assign img = b.image | default: p.featured_image
+          if p != blank
+            assign price = p.price | money
+          else
+            assign price = b.price
+          endif
+        -%}
+        <a class="lx-prod" href="{{ url }}" data-lx-tilt="4" {{ block.shopify_attributes }}>
+          <span class="lx-prod-media">
+            {% render 'lx-img', image: img, asset: b.asset, alt: ttl, sizes: '(min-width:1025px) 28vw, 78vw' %}
+            {%- if b.tag != blank -%}<span class="lx-prod-tag">{{ b.tag | escape }}</span>{%- endif -%}
+            <span class="lx-prod-view">{{ 'gym.lux.view' | t }}</span>
+          </span>
+          <span class="lx-prod-meta">
+            <span class="lx-prod-idx">{{ forloop.index | prepend: '0' }}</span>
+            <span class="lx-prod-name">{{ ttl | escape }}</span>
+            <span class="lx-prod-price">{{ price }}</span>
+          </span>
+          {%- if b.note != blank -%}<span class="lx-prod-note">{{ b.note | escape }}</span>{%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+    <div class="lx-rail-bar" aria-hidden="true"><i data-lx-rail-bar></i></div>
+  </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Luxe product rail",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Label",
+      "default": "(02) The essentials"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built to"
+    },
+    {
+      "type": "text",
+      "id": "heading_serif",
+      "label": "Heading (italic serif part)",
+      "default": "be worn hard"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "Fourteen pieces. Each one chosen for stretch, comfort and fit, then refined until there was nothing left to remove."
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Button",
+      "default": "View all"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "limit": 10,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "When chosen, the title, price, image and link come from the product."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image override"
+        },
+        {
+          "type": "text",
+          "id": "asset",
+          "label": "Fallback theme image",
+          "default": "lx-p1.webp"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title (no product)",
+          "default": "Product"
+        },
+        {
+          "type": "text",
+          "id": "price",
+          "label": "Price (no product)",
+          "default": "$24.99"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "Short note"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxe product rail"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

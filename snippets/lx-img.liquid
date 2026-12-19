@@ -1,0 +1,26 @@
+{% doc %}
+  Renders a merchant-picked image, or falls back to a bundled theme asset (black & white launch photography).
+
+  @param {image} [image] - Image picked in the theme editor
+  @param {string} [asset] - Fallback asset file name, e.g. 'lx-hero.webp'
+  @param {string} [alt] - Alt text
+  @param {string} [sizes] - Responsive sizes attribute
+  @param {string} [class] - Class for the img element
+  @param {string} [loading] - 'lazy' (default) or 'eager'
+
+  @example
+  {% render 'lx-img', image: section.settings.image, asset: 'lx-hero.webp', sizes: '100vw', loading: 'eager' %}
+{% enddoc %}
+{%- liquid
+  assign ld = loading | default: 'lazy'
+  assign sz = sizes | default: '100vw'
+  assign fp = 'auto'
+  if ld == 'eager'
+    assign fp = 'high'
+  endif
+-%}
+{%- if image != blank -%}
+  {{ image | image_url: width: 2400 | image_tag: alt: alt, class: class, loading: ld, fetchpriority: fp, sizes: sz, widths: '400, 700, 1000, 1400, 1800, 2400' }}
+{%- elsif asset != blank -%}
+  <img src="{{ asset | asset_url }}" width="1600" height="1067" alt="{{ alt | escape }}" class="{{ class }}" loading="{{ ld }}" fetchpriority="{{ fp }}" decoding="async">
+{%- endif -%}

@@ -1,0 +1,148 @@
+{%- liquid
+  assign s = section.settings
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  assign days = days | strip
+  assign country = country | strip
+-%}
+<section class="sec-pad pgh pgh--{{ s.visual }}{% render 'section-classes' %}" style="{% render 'section-vars' %}" aria-labelledby="pgh-{{ section.id }}">
+  <div class="pgh-bg" aria-hidden="true"><span class="pgh-orb pgh-orb--a"></span><span class="pgh-orb pgh-orb--b"></span></div>
+  <div class="wrap pgh-grid">
+    <div class="pgh-copy">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="pgh-title" id="pgh-{{ section.id }}">{{ s.heading | default: page.title | escape }}</h1>
+      {%- if s.text != blank -%}<div class="pgh-text rte">{{ s.text | replace: '[days]', days | replace: '[country]', country }}</div>{%- endif -%}
+      {%- if s.btn_label != blank or s.btn2_label != blank -%}
+        <div class="pgh-ctas">
+          {%- if s.btn_label != blank -%}<a class="btn2" href="{{ s.btn_link | default: routes.all_products_collection_url }}">{{ s.btn_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+          {%- if s.btn2_label != blank -%}<a class="btn2 pgh-ghost" href="{{ s.btn2_link | default: routes.root_url }}">{{ s.btn2_label | escape }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- assign highlights = section.blocks | where: 'type', 'highlight' -%}
+      {%- if highlights.size > 0 -%}
+        <ul class="pgh-points">
+          {%- for block in highlights -%}
+            <li {{ block.shopify_attributes }}><span class="pgh-point-i" aria-hidden="true"><svg><use href="#i-{{ block.settings.icon }}"/></svg></span>{{ block.settings.text | replace: '[days]', days | replace: '[country]', country }}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- unless s.visual == 'none' -%}
+      <div class="pgh-visual">
+        {%- if s.visual == 'image' and s.image != blank -%}
+          <div class="pgh-img">{{ s.image | image_url: width: 1400 | image_tag: alt: s.image.alt, loading: 'eager', fetchpriority: 'high', widths: '500, 700, 900, 1100, 1400', sizes: '(min-width:1025px) 45vw, 92vw' }}</div>
+        {%- elsif s.visual == 'contact' -%}
+          <div class="pgh-ccard">
+            <p class="pgh-cc-k">{{ 'contact.card_title' | t }}</p>
+            {%- if settings.contact_email != blank -%}
+              <a class="pgh-cc-row" href="mailto:{{ settings.contact_email }}"><span class="pgh-cc-i" aria-hidden="true">{% render 'contact-icon', name: 'mail' %}</span><span><small>{{ 'contact.email_us' | t }}</small>{{ settings.contact_email | escape }}</span></a>
+            {%- endif -%}
+            {%- if settings.contact_phone != blank -%}
+              <a class="pgh-cc-row" href="tel:{{ settings.contact_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' }}"><span class="pgh-cc-i" aria-hidden="true">{% render 'contact-icon', name: 'phone' %}</span><span><small>{{ 'contact.call_us' | t }}</small>{{ settings.contact_phone | escape }}</span></a>
+            {%- endif -%}
+            {%- if settings.contact_hours != blank -%}
+              <div class="pgh-cc-row"><span class="pgh-cc-i" aria-hidden="true">{% render 'contact-icon', name: 'clock' %}</span><span><small>{{ 'contact.hours' | t }}</small>{{ settings.contact_hours | escape }}</span></div>
+            {%- endif -%}
+            {%- if settings.contact_response != blank -%}<p class="pgh-cc-note">{{ settings.contact_response | escape }}</p>{%- endif -%}
+          </div>
+        {%- else -%}
+          {%- assign tiles = section.blocks | where: 'type', 'tile' -%}
+          <div class="pgh-tiles pgh-tiles--{{ tiles.size | at_most: 4 }}">
+            {%- for block in tiles limit: 4 -%}
+              {%- assign tile_url = block.settings.link | default: block.settings.collection.url -%}
+              {%- if tile_url != blank -%}<a href="{{ tile_url }}" class="pgh-tile ph {{ block.settings.tone }}" {{ block.shopify_attributes }}>{%- else -%}<div class="pgh-tile ph {{ block.settings.tone }}" {{ block.shopify_attributes }}>{%- endif -%}
+                {%- if block.settings.image != blank -%}{{ block.settings.image | image_url: width: 900 | image_tag: alt: '', loading: 'eager', widths: '300, 500, 700, 900', sizes: '(min-width:1025px) 22vw, 45vw' }}{%- endif -%}
+                <span class="pgh-tile-t">{{ block.settings.label | default: block.settings.collection.title | escape }}</span>
+              {%- if tile_url != blank -%}</a>{%- else -%}</div>{%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if s.badge != blank -%}
+          <p class="pgh-badge"><span class="pgh-badge-dot" aria-hidden="true"></span>{{ s.badge | replace: '[days]', days | replace: '[country]', country | escape }}</p>
+        {%- endif -%}
+      </div>
+    {%- endunless -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Page hero",
+  "tag": "div",
+  "class": "pgh-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pikletly" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "richtext", "id": "text", "label": "Text", "info": "[days] and [country] show the visitor's delivery estimate and country." },
+    { "type": "text", "id": "btn_label", "label": "Primary button label" },
+    { "type": "url", "id": "btn_link", "label": "Primary button link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button label" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary button link" },
+    { "type": "header", "content": "Visual" },
+    { "type": "select", "id": "visual", "label": "Right-hand visual", "options": [
+      { "value": "tiles", "label": "Category tiles" },
+      { "value": "image", "label": "Image" },
+      { "value": "contact", "label": "Contact card" },
+      { "value": "none", "label": "None" }
+    ], "default": "tiles" },
+    { "type": "image_picker", "id": "image", "label": "Image", "info": "Used when the visual is set to Image. Contact card details come from Theme settings › Contact information; tiles come from Tile blocks." },
+    { "type": "text", "id": "badge", "label": "Floating badge", "info": "[days] and [country] are replaced automatically." },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "color", "id": "btn_bg", "label": "Button background"},
+    {"type": "color", "id": "btn_fg", "label": "Button text"},
+    {"type": "color", "id": "btn_hover", "label": "Button hover background"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 28},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 44},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {
+      "type": "highlight",
+      "name": "Highlight",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "check", "label": "Check" }, { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" },
+          { "value": "lock", "label": "Secure" }, { "value": "heart", "label": "Heart" }, { "value": "leaf", "label": "Leaf" },
+          { "value": "star", "label": "Star" }, { "value": "paw", "label": "Paw" }, { "value": "doc", "label": "Document" }
+        ], "default": "check" },
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Highlight" }
+      ]
+    },
+    {
+      "type": "tile",
+      "name": "Tile",
+      "limit": 4,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "label", "label": "Label", "info": "Leave empty to use the collection title." },
+        { "type": "url", "id": "link", "label": "Link", "info": "Defaults to the collection." },
+        { "type": "image_picker", "id": "image", "label": "Image (optional)" },
+        { "type": "select", "id": "tone", "label": "Placeholder colour", "options": [
+          { "value": "moss", "label": "Moss" }, { "value": "clay", "label": "Clay" }, { "value": "oat", "label": "Oat" }, { "value": "dusk", "label": "Dusk" }
+        ], "default": "moss" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Page hero", "blocks": [{ "type": "highlight" }, { "type": "tile" }, { "type": "tile" }] }]
+}
+{% endschema %}

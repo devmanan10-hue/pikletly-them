@@ -1,0 +1,79 @@
+{%- liquid
+  assign s = section.settings
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  assign days = days | strip
+  assign country = country | strip
+-%}
+<section class="sec-pad steps steps--{{ s.style }}{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap">
+    <div class="steps-head">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+      </div>
+      {%- if s.text != blank -%}<div class="steps-intro rte">{{ s.text }}</div>{%- endif -%}
+    </div>
+    <ol class="steps-list steps-list--{{ section.blocks.size | at_most: 4 }}">
+      {%- for block in section.blocks -%}
+        <li class="step reveal" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <span class="step-n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3 class="step-t">{{ block.settings.title | escape }}</h3>
+          {%- if block.settings.text != blank -%}<p class="step-p">{{ block.settings.text | replace: '[days]', days | replace: '[country]', country }}</p>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Numbered steps",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Simple from start to finish" },
+    { "type": "richtext", "id": "text", "label": "Intro text" },
+    { "type": "select", "id": "style", "label": "Style", "options": [
+      { "value": "cards", "label": "Cards" },
+      { "value": "line", "label": "Timeline" }
+    ], "default": "cards" },
+    { "type": "paragraph", "content": "In step text, [days] and [country] show the visitor's delivery estimate and country." },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Step title" },
+        { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Describe this step." }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Numbered steps", "blocks": [{ "type": "step" }, { "type": "step" }, { "type": "step" }, { "type": "step" }] }]
+}
+{% endschema %}

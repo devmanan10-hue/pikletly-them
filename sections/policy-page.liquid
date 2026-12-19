@@ -1,0 +1,198 @@
+{{ 'help.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  assign kind = s.policy
+  if kind == 'auto'
+    assign h = page.handle | default: ''
+    if h contains 'privacy'
+      assign kind = 'privacy-policy'
+    elsif h contains 'refund' or h contains 'return'
+      assign kind = 'refund-policy'
+    elsif h contains 'shipping' or h contains 'delivery'
+      assign kind = 'shipping-policy'
+    elsif h contains 'terms'
+      assign kind = 'terms-of-service'
+    elsif h contains 'contact'
+      assign kind = 'contact-information'
+    else
+      assign kind = 'none'
+    endif
+  endif
+
+  assign policy = blank
+  for p in shop.policies
+    if p.url contains kind
+      assign policy = p
+    endif
+  endfor
+
+  assign body = ''
+  if policy != blank and policy.body != blank
+    assign body = policy.body
+  elsif page.content != blank
+    assign body = page.content
+  endif
+
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  capture free
+    render 'market-info', field: 'free_money'
+  endcapture
+  assign days = days | strip
+  assign country = country | strip
+  assign free = free | strip
+  assign free_cents = settings.free_shipping_threshold | default: 0
+-%}
+<section class="hp pol block{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap pol-g">
+    <aside class="pol-side">
+      <nav aria-label="{{ s.nav_label | escape }}">
+        <ul class="pol-nav">
+          {%- for link in linklists[s.menu].links -%}
+            <li><a href="{{ link.url }}"{% if link.current or link.url == page.url %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+      <div class="pol-toc" data-pol-toc>
+        <p class="hp-eb">{{ s.toc_label | escape }}</p>
+        <ol></ol>
+      </div>
+    </aside>
+
+    <article class="hp-card pol-doc">
+      <div class="pol-meta">
+        <span>{{ shop.name | escape }}</span>
+        {%- if policy != blank and policy.body != blank -%}<span>{{ s.official_label | escape }}</span>{%- endif -%}
+      </div>
+
+      {%- if kind == 'contact-information' -%}
+        <div class="pol-contact">
+          {%- if settings.contact_email != blank -%}<a href="mailto:{{ settings.contact_email }}"><span>{{ s.email_label | escape }}</span>{{ settings.contact_email }}</a>{%- endif -%}
+          {%- if settings.contact_phone != blank -%}<a href="tel:{{ settings.contact_phone | remove: ' ' }}"><span>{{ s.phone_label | escape }}</span>{{ settings.contact_phone }}</a>{%- endif -%}
+          {%- if settings.contact_whatsapp != blank -%}<a href="https://wa.me/{{ settings.contact_whatsapp | remove: ' ' | remove: '+' | remove: '-' }}" target="_blank" rel="noopener"><span>WhatsApp</span>{{ settings.contact_whatsapp }}</a>{%- endif -%}
+          {%- if settings.contact_hours != blank -%}<div><span>{{ s.hours_label | escape }}</span>{{ settings.contact_hours }}</div>{%- endif -%}
+          <a href="{{ s.contact_link | default: '/pages/contact' }}"><span>{{ s.form_label | escape }}</span>{{ s.form_text | escape }} &rarr;</a>
+        </div>
+      {%- endif -%}
+
+      {%- if body != blank -%}
+        <div class="pol-body rte" data-pol-body>{{ body }}</div>
+      {%- else -%}
+        <div class="pol-body">
+          <p class="pol-pending"><svg aria-hidden="true"><use href="#i-doc"/></svg><span>{{ s.pending_text | escape }}</span></p>
+          {%- capture facts -%}
+            {%- case kind -%}
+              {%- when 'shipping-policy' -%}
+                {%- if days != blank -%}<li><svg aria-hidden="true"><use href="#i-truck"/></svg><span>{{ s.fact_days | replace: '[days]', days | replace: '[country]', country | escape }}</span></li>{%- endif -%}
+                {%- if free_cents > 0 -%}<li><svg aria-hidden="true"><use href="#i-check"/></svg><span>{{ s.fact_free | replace: '[free]', free | escape }}</span></li>{%- endif -%}
+                <li><svg aria-hidden="true"><use href="#i-doc"/></svg><span>{{ s.fact_tracking | escape }}</span></li>
+              {%- when 'refund-policy' -%}
+                <li><svg aria-hidden="true"><use href="#i-heart"/></svg><span>{{ s.fact_refund | escape }}</span></li>
+              {%- when 'contact-information' -%}
+                <li><svg aria-hidden="true"><use href="#i-heart"/></svg><span>{{ settings.contact_response | default: s.fact_contact | escape }}</span></li>
+              {%- else -%}
+                <li><svg aria-hidden="true"><use href="#i-lock"/></svg><span>{{ s.fact_secure | escape }}</span></li>
+            {%- endcase -%}
+          {%- endcapture -%}
+          <ul class="pol-facts">{{ facts }}</ul>
+        </div>
+      {%- endif -%}
+
+      {%- if s.cta_heading != blank -%}
+        <div class="pol-cta">
+          <div><b>{{ s.cta_heading | escape }}</b><span>{{ s.cta_text | escape }}</span></div>
+          <a class="btn2" href="{{ s.contact_link | default: '/pages/contact' }}">{{ s.cta_label | escape }} <span aria-hidden="true">&rarr;</span></a>
+        </div>
+      {%- endif -%}
+    </article>
+  </div>
+  <script>
+    (function () {
+      var body = document.querySelector('[data-pol-body]');
+      var toc = document.querySelector('[data-pol-toc]');
+      if (!body || !toc) return;
+      var hs = body.querySelectorAll('h2');
+      if (hs.length < 3) return;
+      var ol = toc.querySelector('ol');
+      hs.forEach(function (h, i) {
+        if (!h.id) h.id = 'section-' + (i + 1);
+        var li = document.createElement('li'), a = document.createElement('a');
+        a.href = '#' + h.id; a.textContent = h.textContent.trim();
+        li.appendChild(a); ol.appendChild(li);
+      });
+      toc.classList.add('is-on');
+      if (!('IntersectionObserver' in window)) return;
+      var links = ol.querySelectorAll('a');
+      var io = new IntersectionObserver(function (en) {
+        en.forEach(function (e) {
+          if (e.isIntersecting) links.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '-20% 0px -70% 0px' });
+      hs.forEach(function (h) { io.observe(h); });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Policy page",
+  "tag": "div",
+  "class": "hp-sec",
+  "settings": [
+    {"type": "select", "id": "policy", "label": "Policy", "default": "auto", "info": "Automatic picks the policy from the page URL. Policy text comes from Settings › Policies in your Shopify admin; if it's empty, the page's own content is used.", "options": [
+      {"value": "auto", "label": "Automatic"},
+      {"value": "privacy-policy", "label": "Privacy policy"},
+      {"value": "refund-policy", "label": "Refund policy"},
+      {"value": "shipping-policy", "label": "Shipping policy"},
+      {"value": "terms-of-service", "label": "Terms of service"},
+      {"value": "contact-information", "label": "Contact information"}
+    ]},
+    {"type": "link_list", "id": "menu", "label": "Side menu", "info": "Use the Customer support menu."},
+    {"type": "text", "id": "nav_label", "label": "Side menu label", "default": "Customer care"},
+    {"type": "text", "id": "toc_label", "label": "Contents label", "default": "On this page"},
+    {"type": "text", "id": "official_label", "label": "Official policy label", "default": "Official store policy"},
+    {"type": "header", "content": "When the policy isn't published yet"},
+    {"type": "textarea", "id": "pending_text", "label": "Notice", "default": "Our full policy is being finalised and will be published here shortly. In the meantime, here's what we can confirm today, and we're always happy to answer questions."},
+    {"type": "text", "id": "fact_days", "label": "Delivery estimate", "default": "Orders are usually delivered within [days] business days to [country]."},
+    {"type": "text", "id": "fact_free", "label": "Free delivery", "default": "Delivery is free on orders over [free]."},
+    {"type": "text", "id": "fact_tracking", "label": "Tracking", "default": "As soon as your order ships, we'll email you a shipping confirmation with tracking details."},
+    {"type": "text", "id": "fact_refund", "label": "Returns", "default": "If something isn't right with your order, contact us and we'll help."},
+    {"type": "text", "id": "fact_secure", "label": "Payments", "default": "All payments are processed securely through Shopify Checkout."},
+    {"type": "text", "id": "fact_contact", "label": "Contact", "default": "We reply to every message as quickly as we can."},
+    {"type": "header", "content": "Contact details (contact information page)"},
+    {"type": "text", "id": "email_label", "label": "Email label", "default": "Email"},
+    {"type": "text", "id": "phone_label", "label": "Phone label", "default": "Phone"},
+    {"type": "text", "id": "hours_label", "label": "Hours label", "default": "Support hours"},
+    {"type": "text", "id": "form_label", "label": "Form card label", "default": "Message us"},
+    {"type": "text", "id": "form_text", "label": "Form card text", "default": "Use our contact form"},
+    {"type": "header", "content": "Help banner"},
+    {"type": "text", "id": "cta_heading", "label": "Heading", "default": "Questions about this policy?"},
+    {"type": "text", "id": "cta_text", "label": "Text", "default": "Our team is happy to help."},
+    {"type": "text", "id": "cta_label", "label": "Button label", "default": "Contact us"},
+    {"type": "url", "id": "contact_link", "label": "Contact link"},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "Policy page"}]
+}
+{% endschema %}

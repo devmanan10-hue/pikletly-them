@@ -1,0 +1,199 @@
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+{%- liquid
+  assign brand = settings.seo_brand | default: shop.name
+  assign seo_title = page_title
+  if request.page_type == 'index'
+    if page_title == blank or page_title == shop.name
+      assign seo_title = settings.seo_home_title | default: brand
+    endif
+  elsif request.page_type == 'collection' and collection.handle == 'all'
+    assign seo_title = 'collections.all_title' | t
+  endif
+
+  assign seo_desc = page_description
+  if seo_desc == blank
+    case request.page_type
+      when 'index'
+        assign seo_desc = settings.seo_home_description
+      when 'collection'
+        if collection.handle == 'all'
+          assign seo_desc = 'collections.all_description' | t
+        else
+          assign seo_desc = collection.description | strip_html | strip_newlines | truncate: 160
+        endif
+      when 'list-collections'
+        assign seo_desc = 'collections.list_description' | t
+      when 'page'
+        assign seo_desc = page.content | strip_html | strip_newlines | truncate: 160
+      when 'policy'
+        assign seo_desc = policy.body | strip_html | strip_newlines | truncate: 160
+    endcase
+  endif
+  if seo_desc == blank
+    assign seo_desc = settings.seo_default_description | default: shop.description
+  endif
+
+  assign seo_canonical = canonical_url
+  if request.page_type == 'policy'
+    assign pol_handle = request.path | split: '/' | last
+    if pol_handle == 'terms-of-service'
+      assign pol_handle = 'terms-and-conditions'
+    endif
+    if pages[pol_handle].url != blank
+      assign seo_canonical = request.origin | append: pages[pol_handle].url
+    endif
+  endif
+
+  assign og_title = seo_title | default: brand
+  assign og_url = seo_canonical | default: request.origin
+  assign og_type = 'website'
+  assign og_description = seo_desc | default: brand
+  assign og_image = page_image | default: settings.seo_share_image
+
+  if request.page_type == 'product'
+    assign og_type = 'product'
+  elsif request.page_type == 'article'
+    assign og_type = 'article'
+  elsif request.page_type == 'password'
+    assign og_url = request.origin
+  endif
+%}
+
+<meta
+  property="og:site_name"
+  content="{{ brand | escape }}"
+>
+<meta
+  property="og:url"
+  content="{{ og_url }}"
+>
+<meta
+  property="og:title"
+  content="{{ og_title | escape }}"
+>
+<meta
+  property="og:type"
+  content="{{ og_type }}"
+>
+<meta
+  property="og:description"
+  content="{{ og_description | escape_once }}"
+>
+
+{%- if og_image -%}
+  <meta
+    property="og:image"
+    content="https:{{ og_image | image_url: width: 1200 }}"
+  >
+  <meta
+    property="og:image:secure_url"
+    content="https:{{ og_image | image_url: width: 1200 }}"
+  >
+  <meta
+    property="og:image:width"
+    content="1200"
+  >
+  <meta
+    property="og:image:height"
+    content="{{ 1200 | times: og_image.height | divided_by: og_image.width }}"
+  >
+{%- endif -%}
+
+{%- if request.page_type == 'product' -%}
+  <script type="application/ld+json">
+    {{ product | structured_data }}
+  </script>
+
+  <meta
+    property="og:price:amount"
+    content="{{ product.price | money_without_currency | strip_html }}"
+  >
+  <meta
+    property="og:price:currency"
+    content="{{ cart.currency.iso_code }}"
+  >
+{%- endif -%}
+
+<meta
+  name="twitter:card"
+  content="summary_large_image"
+>
+<meta
+  name="twitter:title"
+  content="{{ og_title | escape }}"
+>
+<meta
+  name="twitter:description"
+  content="{{ og_description | escape_once }}"
+>
+
+<title>
+  {{ seo_title }}
+  {%- if current_tags %} | tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+  {%- if current_page != 1 %} | Page {{ current_page }}{% endif -%}
+  {%- unless seo_title contains brand %} | {{ brand }}{% endunless -%}
+</title>
+
+<link
+  rel="canonical"
+  href="{{ seo_canonical }}"
+>
+
+{% if seo_desc != blank %}
+  <meta
+    name="description"
+    content="{{ seo_desc | escape_once }}"
+  >
+{% endif %}
+
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": {{ request.origin | append: '/#organization' | json }},
+          "name": {{ brand | json }},
+          "url": {{ request.origin | append: routes.root_url | json }}
+          {%- if settings.logo -%},
+          "logo": {{ settings.logo | image_url: width: 600 | prepend: 'https:' | json }}
+          {%- endif -%}
+          {%- liquid
+            assign same_as = ''
+            assign social_keys = 'social_instagram,social_facebook,social_tiktok,social_pinterest,social_youtube,social_x' | split: ','
+            for key in social_keys
+              if settings[key] != blank
+                assign same_as = same_as | append: settings[key] | append: '|'
+              endif
+            endfor
+            assign same_as = same_as | split: '|'
+          -%}
+          {%- if same_as.size > 0 -%},
+          "sameAs": {{ same_as | json }}
+          {%- endif %}
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ request.origin | append: '/#website' | json }},
+          "name": {{ brand | json }},
+          "url": {{ request.origin | append: routes.root_url | json }},
+          "publisher": { "@id": {{ request.origin | append: '/#organization' | json }} },
+          "potentialAction": {
+            "@type": "SearchAction",
+            {%- liquid
+              assign brace_open = '{'
+              assign brace_close = '}'
+              assign search_target = request.origin | append: routes.search_url | append: '?q=' | append: brace_open | append: 'search_term_string' | append: brace_close
+            -%}
+            "target": {{ search_target | json }},
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
+{%- endif -%}

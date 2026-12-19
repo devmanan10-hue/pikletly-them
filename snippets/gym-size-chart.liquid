@@ -1,0 +1,57 @@
+{% doc %}
+  Renders a body-measurement size chart (cm and inches) chosen from the product's tags:
+  "women" -> women's chart (S–XL), "men" -> men's chart (M–XXL), "socks" -> sock sizes, "one-size" -> one-size note.
+  Edit the rows below once supplier size charts and samples are confirmed.
+
+  @param {product} product - The product being viewed
+
+  @example
+  {% render 'gym-size-chart', product: product %}
+{% enddoc %}
+{%- liquid
+  assign kind = ''
+  if product.tags contains 'one-size'
+    assign kind = 'one'
+  elsif product.tags contains 'socks'
+    assign kind = 'socks'
+  elsif product.tags contains 'women'
+    assign kind = 'women'
+  elsif product.tags contains 'men'
+    assign kind = 'men'
+  endif
+-%}
+{%- case kind -%}
+  {%- when 'women' -%}
+    <table class="gx-size">
+      <thead><tr><th>Size</th><th>Bust</th><th>Waist</th><th>Hips</th></tr></thead>
+      <tbody>
+        <tr><td>S</td><td>80–84 cm / 31.5–33"</td><td>64–68 cm / 25–27"</td><td>88–92 cm / 34.5–36"</td></tr>
+        <tr><td>M</td><td>84–88 cm / 33–34.5"</td><td>68–72 cm / 27–28.5"</td><td>92–96 cm / 36–38"</td></tr>
+        <tr><td>L</td><td>88–94 cm / 34.5–37"</td><td>72–78 cm / 28.5–30.5"</td><td>96–102 cm / 38–40"</td></tr>
+        <tr><td>XL</td><td>94–100 cm / 37–39.5"</td><td>78–84 cm / 30.5–33"</td><td>102–108 cm / 40–42.5"</td></tr>
+      </tbody>
+    </table>
+  {%- when 'men' -%}
+    <table class="gx-size">
+      <thead><tr><th>Size</th><th>Chest</th><th>Waist</th><th>Hips</th></tr></thead>
+      <tbody>
+        <tr><td>M</td><td>92–98 cm / 36–38.5"</td><td>76–82 cm / 30–32"</td><td>94–100 cm / 37–39.5"</td></tr>
+        <tr><td>L</td><td>98–104 cm / 38.5–41"</td><td>82–88 cm / 32–34.5"</td><td>100–106 cm / 39.5–41.5"</td></tr>
+        <tr><td>XL</td><td>104–110 cm / 41–43.5"</td><td>88–94 cm / 34.5–37"</td><td>106–112 cm / 41.5–44"</td></tr>
+        <tr><td>XXL</td><td>110–116 cm / 43.5–45.5"</td><td>94–100 cm / 37–39.5"</td><td>112–118 cm / 44–46.5"</td></tr>
+      </tbody>
+    </table>
+  {%- when 'socks' -%}
+    <table class="gx-size">
+      <thead><tr><th>Size</th><th>US shoe</th><th>AU shoe</th><th>Foot length</th></tr></thead>
+      <tbody>
+        <tr><td>S/M</td><td>W 5–9 · M 4–8</td><td>W 3.5–7.5 · M 3–7</td><td>22–25.5 cm / 8.7–10"</td></tr>
+        <tr><td>L/XL</td><td>W 9–12 · M 8–12</td><td>W 7.5–10.5 · M 7–11</td><td>25.5–29 cm / 10–11.4"</td></tr>
+      </tbody>
+    </table>
+  {%- when 'one' -%}
+    <p>One size with an adjustable fit.</p>
+  {%- else -%}
+    <p>See the size details in the product description.</p>
+  {%- endcase -%}
+<p class="gx-size-note">{{ 'gym.pdp.size_note' | t }}</p>

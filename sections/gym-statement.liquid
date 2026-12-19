@@ -1,0 +1,31 @@
+{%- assign s = section.settings -%}
+<section class="gx gx-statement{% render 'section-classes' %}" aria-labelledby="gxm-{{ section.id }}" style="{% render 'section-vars' %}">
+  <div class="wrap reveal">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    <h2 id="gxm-{{ section.id }}">{{ s.heading }}</h2>
+    {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+    {%- if s.btn_label != blank -%}<a class="btn" href="{{ s.btn_link | default: routes.all_products_collection_url }}">{{ s.btn_label | escape }}</a>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gym statement",
+  "tag": "div",
+  "class": "gx-statement-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Gym · Run · Yoga" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Show up. <em>Train.</em> Repeat.", "info": "Italic words show as outlined text." },
+    { "type": "inline_richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button", "default": "Shop the range" },
+    { "type": "url", "id": "btn_link", "label": "Link" },
+    { "type": "header", "content": "Section colours" },
+    { "type": "color", "id": "bg_color", "label": "Background" },
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false }
+  ],
+  "presets": [{ "name": "Gym statement" }]
+}
+{% endschema %}

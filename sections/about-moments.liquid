@@ -1,0 +1,112 @@
+{{ 'about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="ab ab-mx block{% render 'section-classes' %}" style="{% render 'section-vars' %}" data-ab-mx>
+  <div class="wrap">
+    <div class="ab-mx-head reveal">
+      <div class="ab-mx-title">
+        {%- if s.eyebrow != blank -%}<p class="ab-eb">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 class="ab-h2">{{ s.heading | escape }}</h2>
+      </div>
+      <div class="ab-mx-side">
+        {%- if s.text != blank -%}<p class="ab-mx-intro">{{ s.text | strip_html }}</p>{%- endif -%}
+        {%- if section.blocks.size > 1 -%}
+          <div class="ab-mx-nav">
+            <button type="button" class="ab-mx-btn" data-dir="-1" aria-label="{{ 'general.previous' | t }}" disabled><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-arrow"/></svg></button>
+            <button type="button" class="ab-mx-btn" data-dir="1" aria-label="{{ 'general.next' | t }}"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  <div class="ab-mx-track" data-track tabindex="0" role="region" aria-label="{{ s.heading | escape }}">
+    {%- for block in section.blocks -%}
+      {%- assign b = block.settings -%}
+      {%- if b.link != blank -%}<a class="ab-mx-card" href="{{ b.link }}" {{ block.shopify_attributes }}>{%- else -%}<div class="ab-mx-card" {{ block.shopify_attributes }}>{%- endif -%}
+        <span class="ab-mx-media">
+          {%- if b.image != blank -%}
+            {{ b.image | image_url: width: 1000 | image_tag: class: 'ab-img', loading: 'lazy', sizes: '(min-width: 1025px) 30vw, (min-width: 768px) 44vw, 80vw', widths: '400, 600, 800, 1000', style: b.position }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'ab-ph' }}
+          {%- endif -%}
+        </span>
+        <span class="ab-mx-n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }} / {{ forloop.length | prepend: '0' | slice: -2, 2 }}</span>
+        <span class="ab-mx-cap">
+          {%- if b.label != blank -%}<small>{{ b.label | escape }}</small>{%- endif -%}
+          <h3>{{ b.title | escape }}</h3>
+          {%- if b.text != blank -%}<span class="ab-mx-text">{{ b.text | escape }}</span>{%- endif -%}
+          {%- if b.link != blank -%}<span class="ab-mx-go">{{ 'about.explore' | t }} <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>{%- endif -%}
+        </span>
+      {%- if b.link != blank -%}</a>{%- else -%}</div>{%- endif -%}
+    {%- endfor -%}
+  </div>
+  {%- if section.blocks.size > 1 -%}
+    <div class="wrap"><div class="ab-mx-bar" aria-hidden="true"><i data-bar></i></div></div>
+  {%- endif -%}
+</section>
+<script>
+  (function () {
+    var sec = document.currentScript.previousElementSibling;
+    if (!sec || !sec.matches('[data-ab-mx]')) return;
+    var tr = sec.querySelector('[data-track]'), bar = sec.querySelector('[data-bar]');
+    var btns = sec.querySelectorAll('.ab-mx-btn');
+    function step() { var c = tr.querySelector('.ab-mx-card'); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth; }
+    function upd() {
+      var max = tr.scrollWidth - tr.clientWidth, x = tr.scrollLeft;
+      if (bar) { var vis = tr.clientWidth / tr.scrollWidth; bar.style.width = (vis * 100) + '%'; bar.style.transform = 'translateX(' + (max > 0 ? (x / max) * (1 / vis - 1) * 100 : 0) + '%)'; }
+      if (btns.length) { btns[0].disabled = x <= 4; btns[1].disabled = x >= max - 4; }
+      sec.classList.toggle('no-scroll', max <= 4);
+    }
+    btns.forEach(function (b) { b.addEventListener('click', function () { tr.scrollBy({ left: step() * +b.dataset.dir, behavior: 'smooth' }); }); });
+    tr.addEventListener('scroll', upd, { passive: true });
+    addEventListener('resize', upd);
+    upd();
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "About: moments gallery",
+  "tag": "div",
+  "class": "ab-sec",
+  "max_blocks": 8,
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Life with Pikletly"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Made for everyday moments"},
+    {"type": "richtext", "id": "text", "label": "Intro text"},
+    {"type": "paragraph", "content": "Moments show as a swipeable gallery of tall cards with arrows and a progress line."},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 64},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 64},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {"type": "tile", "name": "Moment", "settings": [
+      {"type": "image_picker", "id": "image", "label": "Image"},
+      {"type": "select", "id": "position", "label": "Image focal point", "default": "object-position:50% 50%", "options": [
+        {"value": "object-position:50% 50%", "label": "Center"},
+        {"value": "object-position:50% 20%", "label": "Top"},
+        {"value": "object-position:50% 80%", "label": "Bottom"}
+      ]},
+      {"type": "text", "id": "label", "label": "Label"},
+      {"type": "text", "id": "title", "label": "Title", "default": "Everyday moment"},
+      {"type": "textarea", "id": "text", "label": "Short text"},
+      {"type": "url", "id": "link", "label": "Link"}
+    ]}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "About: moments gallery", "blocks": [{"type": "tile"}, {"type": "tile"}, {"type": "tile"}, {"type": "tile"}, {"type": "tile"}]}]
+}
+{% endschema %}

@@ -1,0 +1,137 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lx-page-hero",
+      "settings": {
+        "layout": "center",
+        "kicker": "(Help centre)",
+        "heading": "Questions,",
+        "heading_serif": "answered",
+        "text": "<p>Sizing, delivery, tracking, payments and returns: the answers we give most, in one place.</p>",
+        "asset": "lx-p6.webp",
+        "image_alt": "Training in a gym",
+        "btn_label": "Contact us",
+        "btn_link": "/pages/contact"
+      }
+    },
+    "main": {
+      "type": "faq-page",
+      "settings": {
+        "help_heading": "Still have a question?",
+        "help_text": "Our team is happy to help with anything not covered here.",
+        "help_label": "Contact us",
+        "help_link": "shopify://pages/contact"
+      },
+      "blocks": {
+        "topic_1": {
+          "type": "topic",
+          "settings": {
+            "title": "Delivery & tracking"
+          }
+        },
+        "q_1_1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are usually delivered within [days] business days to [country]. The delivery estimate for your destination is also shown on each product page and in your cart before you check out.</p>",
+            "open": true
+          }
+        },
+        "q_1_2": {
+          "type": "question",
+          "settings": {
+            "question": "How can I track my order?",
+            "answer": "<p>As soon as your order ships, we'll email you a shipping confirmation with tracking details. You can also follow your order at any time on our <a href=\"/pages/track-your-order\">Track your order</a> page.</p>"
+          }
+        },
+        "q_1_3": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer free delivery?",
+            "answer": "<p>Yes, delivery is free on orders over [free]. Your cart shows how much more you need to add to qualify.</p>"
+          }
+        },
+        "topic_2": {
+          "type": "topic",
+          "settings": {
+            "title": "Orders & payment"
+          }
+        },
+        "q_2_1": {
+          "type": "question",
+          "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>You can pay with the payment methods shown at checkout. All payments are processed securely through Shopify Checkout.</p>"
+          }
+        },
+        "q_2_2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Please <a href=\"/pages/contact\">contact us</a> as soon as possible with your order number. We'll do our best to update or cancel your order before it ships.</p>"
+          }
+        },
+        "topic_3": {
+          "type": "topic",
+          "settings": {
+            "title": "Returns & exchanges"
+          }
+        },
+        "q_3_1": {
+          "type": "question",
+          "settings": {
+            "question": "Can I return or exchange an item?",
+            "answer": "<p>If something isn't right with your order, please read our <a href=\"/pages/refund-policy\">Returns &amp; Refunds policy</a> for the full details, or <a href=\"/pages/contact\">contact us</a> and we'll help.</p>"
+          }
+        },
+        "topic_4": {
+          "type": "topic",
+          "settings": {
+            "title": "Shopping help"
+          }
+        },
+        "q_4_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I change my country or currency?",
+            "answer": "<p>Use the country / currency selector in the header or at the bottom of any page. Prices, delivery estimates and the free-delivery threshold update for your selected country.</p>"
+          }
+        },
+        "q_4_2": {
+          "type": "question",
+          "settings": {
+            "question": "How do I choose the right size?",
+            "answer": "<p>Products that come in sizes include a size guide on the product page. If you're between sizes or unsure, <a href=\"/pages/contact\">get in touch</a> and we'll help you choose.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "topic_1",
+        "q_1_1",
+        "q_1_2",
+        "q_1_3",
+        "topic_2",
+        "q_2_1",
+        "q_2_2",
+        "topic_3",
+        "q_3_1",
+        "topic_4",
+        "q_4_1",
+        "q_4_2"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

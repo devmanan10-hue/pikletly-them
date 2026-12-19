@@ -1,0 +1,67 @@
+{% doc %}
+  Outputs a hex colour for a colour option value (for small swatches).
+  Uses the Shopify swatch colour when the value has one, otherwise a brand-matched default.
+
+  @param {string} name - The colour option value, e.g. "Sage"
+  @param {object} [value] - The product option value object (to read value.swatch.color)
+
+  @example
+  {% capture hex %}{% render 'colour-swatch', name: value, value: value %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  if value.swatch.color
+    echo value.swatch.color
+  else
+    assign key = name | downcase | strip
+    case key
+      when 'sage'
+        echo '#9CAF88'
+      when 'clay'
+        echo '#C1785A'
+      when 'black'
+        echo '#1F1F1C'
+      when 'white'
+        echo '#F7F5F0'
+      when 'oat'
+        echo '#E4D8C4'
+      when 'grey', 'gray'
+        echo '#9A9A94'
+      when 'navy'
+        echo '#22304A'
+      when 'blue'
+        echo '#5B7FA6'
+      when 'green'
+        echo '#4C5E4B'
+      when 'pink'
+        echo '#E7B8B4'
+      when 'beige', 'sand'
+        echo '#D9C6A5'
+      when 'brown'
+        echo '#7A5236'
+      when 'red'
+        echo '#B23A2E'
+      when 'yellow'
+        echo '#E2B94A'
+      when 'charcoal'
+        echo '#3A3A3D'
+      when 'mocha'
+        echo '#6B4E3D'
+      when 'stone'
+        echo '#B9B2A6'
+      when 'burgundy'
+        echo '#6E1F2B'
+      when 'olive'
+        echo '#5B5F3A'
+      when 'washed grey', 'washed gray'
+        echo '#8E8E8A'
+      when 'neon yellow'
+        echo '#DFFF1F'
+      when 'mixed', 'mixed socks'
+        echo 'linear-gradient(135deg,#1F1F1C 50%,#F7F5F0 50%)'
+      when 'black socks'
+        echo '#1F1F1C'
+      when 'orange'
+        echo '#E07B39'
+    endcase
+  endif
+-%}

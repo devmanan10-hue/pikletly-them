@@ -1,0 +1,79 @@
+<section id="pikletly-contact-hero-{{ section.id }}" class="pik-contact-hero" aria-labelledby="pik-contact-title-{{ section.id }}">
+  {% if section.settings.hero_image != blank %}
+    {{ section.settings.hero_image | image_url: width: 2200 | image_tag: class: 'pik-contact-hero__image', widths: '750, 1000, 1300, 1600, 1900, 2200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: section.settings.image_alt }}
+  {% else %}
+    <img class="pik-contact-hero__image" src="{{ 'content_hero.webp' | asset_url }}" alt="{{ section.settings.image_alt | escape }}" loading="eager" fetchpriority="high" width="1024" height="338">
+  {% endif %}
+  <div class="pik-contact-hero__wash"></div>
+  <div class="pik-contact-hero__copy">
+    {% if section.settings.eyebrow != blank %}<p class="pik-contact-eyebrow"><span>{{ section.settings.eyebrow | escape }}</span></p>{% endif %}
+    <h1 id="pik-contact-title-{{ section.id }}">{{ section.settings.heading | escape }}</h1>
+    {% if section.settings.intro != blank %}<p class="pik-contact-hero__intro">{{ section.settings.intro | escape }}</p>{% endif %}
+    {% if section.settings.button_label != blank %}
+      <a class="pik-contact-button" href="{{ section.settings.button_link | default: '#pik-contact-form' }}" aria-label="{{ section.settings.button_accessible_label | default: section.settings.button_label | escape }}">
+        {{ section.settings.button_label | escape }} <span aria-hidden="true">→</span>
+      </a>
+    {% endif %}
+  </div>
+</section>
+
+<style>
+  #pikletly-contact-hero-{{ section.id }} { position: relative; isolation: isolate; height: 338px; overflow: hidden; background: #151517; color: #CACACA; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: {{ section.settings.image_position }}; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__wash { position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg, #151517 0%, #151517 46%, rgb(250 248 242 / 94%) 52%, rgb(250 248 242 / 58%) 61%, rgb(250 248 242 / 0%) 76%); }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__copy { position: relative; display: flex; width: min(calc(100% - 68px), {{ section.settings.max_width }}px); height: 100%; margin: 0 auto; align-items: flex-start; justify-content: center; flex-direction: column; animation: pik-contact-rise-{{ section.id }} .75s ease both; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-eyebrow { display: flex; width: fit-content; align-items: center; gap: 10px; margin: 0 0 8px; color: #CACACA; font: 700 16px/1.2 Inter, sans-serif; letter-spacing: .06em; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-eyebrow::before, #pikletly-contact-hero-{{ section.id }} .pik-contact-eyebrow::after { width: 18px; height: 1px; background: currentColor; content: ""; }
+  #pikletly-contact-hero-{{ section.id }} h1 { margin: 0; color: #CACACA; font: 750 clamp(42px, 6.25vw, 64px)/1.08 Inter, sans-serif; letter-spacing: -.04em; text-transform: none; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__intro { max-width: 425px; margin: 8px 0 12px; color: #D7D7D7; font: 400 16px/1.42 Inter, sans-serif; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-button { display: inline-flex; height: 44px; align-items: center; justify-content: center; gap: 11px; padding: 0 21px; border-radius: 999px; background: #1D1D1F; color: #fff; font: 600 13px/1 Inter, sans-serif; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-button:hover { background: #1F1F21; transform: translateY(-2px); }
+  #pikletly-contact-hero-{{ section.id }} .pik-contact-button:focus-visible { outline: 2px solid #2F5233; outline-offset: 3px; }
+  @keyframes pik-contact-rise-{{ section.id }} { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 767px) {
+    #pikletly-contact-hero-{{ section.id }} { height: auto; min-height: 430px; }
+    #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__image { object-position: {{ section.settings.mobile_image_position }}; }
+    #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__wash { background: linear-gradient(90deg, rgb(250 248 242 / 98%) 0%, rgb(250 248 242 / 94%) 52%, rgb(250 248 242 / 50%) 100%); }
+    #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__copy { width: calc(100% - 40px); min-height: 430px; }
+    #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__intro { max-width: 34ch; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) { #pikletly-contact-hero-{{ section.id }} .pik-contact-hero__copy { animation: none; } #pikletly-contact-hero-{{ section.id }} .pik-contact-button { transition: none; } }
+</style>
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+
+    const trigger = event.target.closest('a[href="#pik-contact-form"]');
+    const form = document.getElementById('pik-contact-form');
+    if (!trigger || !form) return;
+
+    event.preventDefault();
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    form.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Pikletly contact hero",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "CONTACT US" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Get in Touch" },
+    { "type": "textarea", "id": "intro", "label": "Intro text", "default": "We’d love to hear from you! Whether you have a question, need help, or just want to say hello, our team is here for you." },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send a Message" },
+    { "type": "url", "id": "button_link", "label": "Button link" },
+    { "type": "text", "id": "button_accessible_label", "label": "Button accessible label" },
+    { "type": "range", "id": "max_width", "label": "Content maximum width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320 },
+    { "type": "image_picker", "id": "hero_image", "label": "Hero photograph" },
+    { "type": "text", "id": "image_alt", "label": "Hero image alt text", "default": "White flowers and a Pikletly card beside a green sofa" },
+    { "type": "select", "id": "image_position", "label": "Desktop image position", "options": [
+      { "value": "center center", "label": "Center" }, { "value": "right center", "label": "Right" }, { "value": "center 40%", "label": "Center high" }
+    ], "default": "center center" },
+    { "type": "select", "id": "mobile_image_position", "label": "Mobile image position", "options": [
+      { "value": "center center", "label": "Center" }, { "value": "right center", "label": "Right" }, { "value": "center 40%", "label": "Center high" }
+    ], "default": "right center" }
+  ],
+  "presets": [{ "name": "Pikletly contact hero" }]
+}
+{% endschema %}

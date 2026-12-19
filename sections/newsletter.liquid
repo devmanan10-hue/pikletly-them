@@ -1,0 +1,73 @@
+{%- liquid
+  assign hide_news = false
+  if template.name == 'page'
+    if template.suffix == 'contact' or page.handle == 'contact'
+      assign hide_news = true
+    endif
+  endif
+-%}
+{%- unless hide_news -%}
+{%- assign s = section.settings -%}
+<section class="block news{% render 'section-classes' %}" id="newsletter" aria-labelledby="newsTitle-{{ section.id }}" style="{% render 'section-vars' %}">
+  <div class="wrap news-inner">
+    <div class="reveal">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="newsTitle-{{ section.id }}" class="h2">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="lede">{{ s.text }}</p>{%- endif -%}
+    </div>
+    {%- form 'customer', id: 'news-form', class: 'reveal', novalidate: 'novalidate', data-news: '' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      <div class="field">
+        <label for="email-{{ section.id }}" class="sr-only">{{ 'newsletter.email' | t }}</label>
+        <input id="email-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ s.placeholder | escape }}" autocomplete="email" required aria-describedby="newsMsg-{{ section.id }} consentTxt-{{ section.id }}">
+        <button class="btn2" type="submit">{{ s.btn_label | escape }} <span aria-hidden="true">→</span></button>
+      </div>
+      {%- if s.consent != blank -%}<p class="consent" id="consentTxt-{{ section.id }}">{{ s.consent }}</p>{%- endif -%}
+      <p class="msg{% if form.errors %} err{% endif %}" id="newsMsg-{{ section.id }}" aria-live="polite" data-news-msg>
+        {%- if form.posted_successfully? -%}{{ s.success | escape }}{%- elsif form.errors -%}{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}{%- endif -%}
+      </p>
+    {%- endform -%}
+  </div>
+</section>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Newsletter" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "A Little Inspiration for Everyday Living" },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Be the first to discover new arrivals, useful finds, and updates from Pikletly." },
+    { "type": "text", "id": "placeholder", "label": "Email placeholder", "default": "Enter your email address" },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Join the List" },
+    { "type": "inline_richtext", "id": "consent", "label": "Consent text", "default": "By subscribing you agree to receive marketing emails from Pikletly. See our <a href=\"/policies/privacy-policy\">Privacy policy</a>." },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thank you, you're on the list." },
+    { "type": "paragraph", "content": "Subscribers are saved as customers with email marketing consent and the tag “newsletter”." },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "color", "id": "btn_bg", "label": "Button background"},
+    {"type": "color", "id": "btn_fg", "label": "Button text"},
+    {"type": "color", "id": "btn_hover", "label": "Button hover background"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "presets": [{ "name": "Newsletter" }]
+}
+{% endschema %}

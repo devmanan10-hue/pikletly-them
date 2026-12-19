@@ -1,0 +1,47 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lx-page-hero",
+      "settings": {
+        "layout": "split",
+        "kicker": "(Contact)",
+        "heading": "Talk to",
+        "heading_serif": "the studio",
+        "text": "<p>Sizing question, order update or product advice? Real people reply, usually within one business day.</p>",
+        "btn_label": "Send a message",
+        "btn_link": "#contact-form",
+        "btn2_label": "Read the FAQs",
+        "btn2_link": "/pages/faqs",
+        "asset": "lx-p2.webp",
+        "image_alt": "Athlete training with gloves"
+      }
+    },
+    "main": {
+      "type": "contact-main",
+      "settings": {
+        "eyebrow": "Contact details",
+        "heading": "Talk to our team",
+        "text": "<p>The quickest way to reach us is by email or the form on this page. If your question is about an existing order, please include your order number.</p>",
+        "email_note": "For orders, products and general questions",
+        "form_heading": "Send us a message",
+        "form_text": "Fill in the form and we'll reply by email.",
+        "topics": "Order question\nProduct question\nDelivery and tracking\nReturns and refunds\nSomething else",
+        "privacy_note": "By sending this form you agree to our <a href=\"/policies/privacy-policy\">Privacy Policy</a>.",
+        "help_menu": "customer-support"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

@@ -1,0 +1,102 @@
+{{ 'about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+{%- assign half = section.blocks.size | plus: 1 | divided_by: 2 -%}
+<section class="ab ab-vx block{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap">
+    <div class="ab-vx-head reveal">
+      {%- if s.eyebrow != blank -%}<p class="ab-eb">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="ab-h2">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="ab-vx-intro">{{ s.text | strip_html }}</p>{%- endif -%}
+    </div>
+    <div class="ab-vx-stage">
+      <div class="ab-vx-col ab-vx-col--l">
+        {%- for block in section.blocks limit: half -%}
+          {%- render 'about-value-item', block: block -%}
+        {%- endfor -%}
+      </div>
+      <div class="ab-vx-seal reveal" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <circle class="r1" cx="100" cy="100" r="98"/>
+          <g class="ab-vx-spin-d"><circle class="r2" cx="100" cy="100" r="88"/><circle class="r2b" cx="100" cy="12" r="1.6"/><circle class="r2b" cx="100" cy="188" r="1.6"/></g>
+          <g class="ab-vx-spin-t">
+            <path id="abvx-c-{{ section.id }}" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0" fill="none"/>
+            <text><textPath href="#abvx-c-{{ section.id }}" textLength="475" lengthAdjust="spacing">{{ s.seal_text | escape }}</textPath></text>
+          </g>
+          <circle class="r3" cx="100" cy="100" r="64"/>
+        </svg>
+        <div class="ab-vx-core">
+          <svg><use href="#i-{{ s.seal_icon | default: 'heart' }}"/></svg>
+          {%- if s.seal_title != blank -%}<b>{{ s.seal_title | escape }}</b>{%- endif -%}
+          {%- if s.seal_sub != blank -%}<small>{{ s.seal_sub | escape }}</small>{%- endif -%}
+        </div>
+      </div>
+      <div class="ab-vx-col ab-vx-col--r">
+        {%- for block in section.blocks offset: half -%}
+          {%- render 'about-value-item', block: block -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About: values",
+  "tag": "div",
+  "class": "ab-sec",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "What we stand for"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Considered in every detail"},
+    {"type": "richtext", "id": "text", "label": "Intro text"},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "header", "content": "Centre emblem"},
+    {"type": "text", "id": "seal_title", "label": "Emblem title", "default": "Our promise"},
+    {"type": "text", "id": "seal_sub", "label": "Emblem small text", "default": "Pikletly"},
+    {"type": "text", "id": "seal_text", "label": "Ring text", "default": "Useful · Honest · Transparent · Here for you · "},
+    {"type": "select", "id": "seal_icon", "label": "Emblem icon", "default": "heart", "options": [
+      {"value": "heart", "label": "Heart"},
+      {"value": "star", "label": "Star"},
+      {"value": "leaf", "label": "Leaf"},
+      {"value": "check", "label": "Check"},
+      {"value": "paw", "label": "Paw"}
+    ]},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {"type": "value", "name": "Value", "settings": [
+      {"type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+        {"value": "none", "label": "None"},
+        {"value": "check", "label": "Check"},
+        {"value": "doc", "label": "Document"},
+        {"value": "truck", "label": "Delivery"},
+        {"value": "heart", "label": "Heart"},
+        {"value": "leaf", "label": "Leaf"},
+        {"value": "star", "label": "Star"},
+        {"value": "lock", "label": "Lock"},
+        {"value": "paw", "label": "Paw"},
+        {"value": "return", "label": "Return"}
+      ]},
+      {"type": "text", "id": "title", "label": "Title", "default": "Value"},
+      {"type": "textarea", "id": "text", "label": "Text"}
+    ]}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "About: values", "blocks": [{"type": "value"}, {"type": "value"}, {"type": "value"}, {"type": "value"}]}]
+}
+{% endschema %}

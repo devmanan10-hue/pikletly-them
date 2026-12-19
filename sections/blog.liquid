@@ -1,0 +1,52 @@
+<section class="sec-pad{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap">
+    <div class="page-head" style="padding-top:0">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="h1">{{ blog.title | escape }}</h1>
+    </div>
+    {%- paginate blog.articles by 12 -%}
+      <div class="pgrid pgrid--3">
+        {%- for article in blog.articles -%}
+          <article class="pc">
+            <a href="{{ article.url }}" class="pc-frame ph{% cycle ' moss', ' clay', '', ' dusk' %}" style="display:block">{% if article.image %}{{ article.image | image_url: width: 800 | image_tag: alt: article.image.alt, loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width:1025px) 33vw, 50vw', style: 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover' }}{% endif %}</a>
+            <div class="pc-info">
+              <p class="pc-cat">{{ article.published_at | time_tag: format: 'date' }}</p>
+              <h2 class="pc-name"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+              <p class="pc-benefit">{{ article.excerpt_or_content | strip_html | truncate: 140 }}</p>
+            </div>
+          </article>
+        {%- endfor -%}
+      </div>
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Journal" },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ]
+}
+{% endschema %}

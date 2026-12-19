@@ -1,0 +1,316 @@
+{%- liquid
+  assign s = section.settings
+  assign limit = s.limit
+  assign shown = 0
+  assign seen = '|'
+  if product
+    assign seen = seen | append: product.handle | append: '|'
+  endif
+-%}
+{%- capture cards -%}
+  {%- if recommendations.performed -%}
+    {%- for rec in recommendations.products -%}
+      {% render 'product-card', product: rec, index: forloop.index0 %}
+    {%- endfor -%}
+  {%- elsif product -%}
+    {%- comment -%} Same-collection products first; storewide lists (bestsellers, favourites, frontpage, all) last {%- endcomment -%}
+    {%- for pass in (1..2) -%}
+      {%- for c in product.collections -%}
+        {%- liquid
+          assign generic = false
+          if c.handle == 'favourites' or c.handle == 'frontpage' or c.handle == 'all' or c.handle == 'bestsellers'
+            assign generic = true
+          endif
+          if pass == 1 and generic
+            continue
+          endif
+          if pass == 2 and generic == false
+            continue
+          endif
+        -%}
+        {%- for p in c.products limit: 50 -%}
+          {%- if shown >= limit -%}{%- break -%}{%- endif -%}
+          {%- assign key = '|' | append: p.handle | append: '|' -%}
+          {%- unless seen contains key or p.available == false -%}
+            {% render 'product-card', product: p, index: shown %}
+            {%- assign seen = seen | append: p.handle | append: '|' -%}
+            {%- assign shown = shown | plus: 1 -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      {%- endfor -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- assign has_cards = false -%}
+{%- if cards contains 'class="pc' -%}{%- assign has_cards = true -%}{%- endif -%}
+{%- if recommendations.performed -%}
+  <div data-related-recs>{{ cards }}</div>
+{%- elsif product -%}
+  {%- if has_cards or s.use_recommendations -%}
+  <section class="block products-sec rp{% render 'section-classes' %}" aria-labelledby="rpTitle-{{ section.id }}" style="{% render 'section-vars' %}"{% unless has_cards %} hidden{% endunless %}
+    data-related
+    data-limit="{{ limit }}"
+    data-shown="{{ shown }}"
+    {%- if s.use_recommendations and shown < limit %} data-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&limit={{ limit | plus: shown | plus: 1 }}&section_id={{ section.id }}&intent=related"{% endif %}>
+    <div class="wrap">
+      <div class="sec-head split reveal">
+        <div>
+          {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="rpTitle-{{ section.id }}" class="h2">{{ s.heading | escape }}</h2>
+        </div>
+      </div>
+      <div class="pgrid pgrid--{{ s.columns_desktop }} pgrid-m--{{ s.columns_mobile }}" aria-label="{{ s.heading | escape }}" data-related-grid>
+        {{ cards }}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+{%- endif -%}
+
+<script>
+  (function () {
+    var sec = document.currentScript && document.currentScript.previousElementSibling;
+    if (!sec || !sec.hasAttribute || !sec.hasAttribute('data-related') || !sec.dataset.url) return;
+    var grid = sec.querySelector('[data-related-grid]');
+    var limit = +sec.dataset.limit, have = function () { return grid.querySelectorAll('.pc').length; };
+    var self = location.pathname.split('?')[0];
+    fetch(sec.dataset.url).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
+      if (!html) return;
+      var doc = new DOMParser().parseFromString(html, 'text/html');
+      var links = {};
+      grid.querySelectorAll('.pc a[href*="/products/"]').forEach(function (a) { links[a.pathname] = 1; });
+      doc.querySelectorAll('[data-related-recs] .pc').forEach(function (card) {
+        if (have() >= limit) return;
+        var a = card.querySelector('a[href*="/products/"]');
+        if (!a) return;
+        var path = new URL(a.getAttribute('href'), location.origin).pathname;
+        if (links[path] || path === self) return;
+        links[path] = 1;
+        grid.appendChild(card);
+      });
+      if (have() > 0) sec.hidden = false;
+      grid.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+    }).catch(function () {});
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Related products",
+  "tag": "div",
+  "class": "related-products",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Shows other products from the same collections as the product being viewed, then fills any remaining spots with Shopify's product recommendations. Hidden when there is nothing related."
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "You may also like"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Related products"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Number of products",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "use_recommendations",
+      "label": "Fill with Shopify recommendations",
+      "default": true,
+      "info": "Used when the product's collections have fewer products than the number above."
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Columns on large desktop",
+      "options": [
+        {
+          "value": "3",
+          "label": "3"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "5",
+          "label": "5"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Columns on mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "Section colours"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a colour empty to use the design default."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "color",
+      "id": "heading_color",
+      "label": "Headings"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Eyebrow / accent"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_d",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_d",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 80
+    },
+    {
+      "type": "range",
+      "id": "pad_top_t",
+      "label": "Top padding (tablet)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_t",
+      "label": "Bottom padding (tablet)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1320
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Related products"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

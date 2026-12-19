@@ -1,0 +1,117 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-cx{% render 'section-classes' %}" data-lx-cx>
+  <div class="lx-wrap">
+    {%- assign n = 0 -%}
+    {%- for g in (1..2) -%}
+      {%- if g == 1 -%}{%- assign list = s.collections_1 -%}{%- assign label = s.heading_1 -%}{%- assign sub = s.sub_1 -%}{%- else -%}{%- assign list = s.collections_2 -%}{%- assign label = s.heading_2 -%}{%- assign sub = s.sub_2 -%}{%- endif -%}
+      {%- if list.size > 0 -%}
+        <div class="lx-cx-group">
+          <header class="lx-cx-head" data-lx-reveal>
+            <h2 class="lx-cx-label">{{ label | escape }}</h2>
+            {%- if sub != blank -%}<p class="lx-cx-sub">{{ sub | escape }}</p>{%- endif -%}
+          </header>
+          <ul class="lx-cx-list" role="list">
+            {%- for c in list -%}
+              {%- assign n = n | plus: 1 -%}
+              {%- assign im = c.featured_image | default: c.products.first.featured_media -%}
+              <li class="lx-cx-item" data-lx-reveal>
+                <a class="lx-cx-row" href="{{ c.url }}" data-cx-img="{% if im %}{{ im | image_url: width: 700 }}{% endif %}">
+                  <span class="lx-cx-n">{% if n < 10 %}0{% endif %}{{ n }}</span>
+                  <span class="lx-cx-thumb">{%- if im -%}{{ im | image_url: width: 200, height: 200 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</span>
+                  <span class="lx-cx-title">{{ c.title | escape }}</span>
+                  <span class="lx-cx-desc">{{ c.description | strip_html | truncatewords: 12 }}</span>
+                  <span class="lx-cx-count">{{ 'gym.lux.cx_count' | t: count: c.products_count }}</span>
+                  <span class="lx-cx-arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  </div>
+  <div class="lx-cx-float" aria-hidden="true"><img alt="" width="560" height="700" data-cx-float></div>
+</section>
+
+{% stylesheet %}
+  .lx-cx-group+.lx-cx-group{margin-top:clamp(64px,8vw,140px)}
+  .lx-cx-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 30px;margin-bottom:clamp(18px,2vw,28px)}
+  .lx-cx-label:not(#_):not(#__){margin:0;font:500 .72rem/1.4 var(--sans)!important;letter-spacing:.28em!important;text-transform:uppercase!important;color:var(--lx-mute)}
+  .lx-cx-sub{margin:0;color:var(--lx-mute);font-size:.92rem}
+  .lx-cx-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--lx-line)}
+  .lx-cx-item{border-bottom:1px solid var(--lx-line)}
+  .lx-cx-row{position:relative;display:grid;grid-template-columns:60px minmax(0,1.4fr) minmax(0,1fr) auto 56px;align-items:center;gap:clamp(16px,2vw,32px);padding:clamp(18px,2.4vw,34px) 0;color:var(--lx-fg);text-decoration:none;overflow:hidden}
+  .lx-cx-row::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.05),transparent 70%);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--lx-ease)}
+  .lx-cx-n{font:500 .72rem/1 var(--sans);letter-spacing:.2em;color:var(--lx-mute)}
+  .lx-cx-thumb{display:none}
+  .lx-cx-title{font:400 clamp(2.6rem,1.4rem + 4.6vw,7rem)/.92 var(--lx-display);text-transform:uppercase;transition:transform .7s var(--lx-ease),color .4s}
+  .lx-cx-desc{color:var(--lx-mute);font-size:.95rem;line-height:1.6;max-width:38ch;transition:color .4s}
+  .lx-cx-count{font:500 .7rem/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--lx-soft);white-space:nowrap}
+  .lx-cx-arrow{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;border:1px solid var(--lx-line);transition:background .4s,color .4s,transform .6s var(--lx-ease)}
+  .lx-cx-row:hover::before{transform:scaleY(1)}
+  .lx-cx-row:hover .lx-cx-title{transform:translateX(14px)}
+  .lx-cx-row:hover .lx-cx-desc{color:var(--lx-soft)}
+  .lx-cx-row:hover .lx-cx-arrow{background:var(--lx-fg);color:#0A0A0A;transform:rotate(-45deg)}
+  .lx-cx-list:hover .lx-cx-row:not(:hover) .lx-cx-title{color:rgba(244,244,241,.35)}
+  .lx-cx-float{position:fixed;left:0;top:0;z-index:5;width:clamp(200px,18vw,300px);aspect-ratio:4/5;border-radius:18px;overflow:hidden;pointer-events:none;opacity:0;transform:translate3d(var(--x,0),var(--y,0),0) scale(.85) rotate(-4deg);transition:opacity .35s,transform .5s var(--lx-ease)}
+  .lx-cx-float.is-on{opacity:1;transform:translate3d(var(--x,0),var(--y,0),0) scale(1) rotate(0)}
+  .lx-cx-float img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+  @media (hover:none),(max-width:1024px){.lx-cx-float{display:none}}
+  @media (max-width:1024px){
+    .lx-cx-row{grid-template-columns:72px minmax(0,1fr) auto;grid-template-areas:"thumb title arrow" "thumb desc arrow" "thumb count arrow";row-gap:6px}
+    .lx-cx-n{display:none}
+    .lx-cx-thumb{display:block;grid-area:thumb;width:72px;height:72px;border-radius:14px;overflow:hidden;background:#161616}
+    .lx-cx-thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+    .lx-cx-title{grid-area:title}
+    .lx-cx-desc{grid-area:desc;font-size:.88rem}
+    .lx-cx-count{grid-area:count}
+    .lx-cx-arrow{grid-area:arrow;width:44px;height:44px}
+  }
+  @media (max-width:767px){
+    .lx-cx-row{grid-template-columns:60px minmax(0,1fr) auto;gap:4px 14px}
+    .lx-cx-thumb{width:60px;height:60px}
+    .lx-cx-desc{display:none}
+    .lx-cx-arrow{width:38px;height:38px}
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  (() => {
+    const init = (root) => {
+      const box = root.querySelector('.lx-cx-float');
+      const img = root.querySelector('[data-cx-float]');
+      if (!box || !img || !matchMedia('(hover:hover) and (min-width:1025px)').matches) return;
+      let raf = 0;
+      root.querySelectorAll('[data-cx-img]').forEach((row) => {
+        row.addEventListener('mouseenter', () => { const u = row.dataset.cxImg; if (u) { img.src = u; box.classList.add('is-on'); } });
+        row.addEventListener('mouseleave', () => box.classList.remove('is-on'));
+      });
+      root.addEventListener('mousemove', (e) => {
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => {
+          box.style.setProperty('--x', e.clientX + 28 + 'px');
+          box.style.setProperty('--y', e.clientY - box.offsetHeight / 2 + 'px');
+        });
+      });
+    };
+    document.querySelectorAll('[data-lx-cx]').forEach(init);
+    document.addEventListener('shopify:section:load', (e) => { const r = e.target.querySelector('[data-lx-cx]'); if (r) init(r); });
+  })();
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Luxe collection index",
+  "tag": "div",
+  "enabled_on": { "templates": ["list-collections", "page"] },
+  "settings": [
+    { "type": "text", "id": "heading_1", "label": "Group 1 label", "default": "(01) Shop by category" },
+    { "type": "text", "id": "sub_1", "label": "Group 1 text" },
+    { "type": "collection_list", "id": "collections_1", "label": "Group 1 collections", "limit": 8 },
+    { "type": "text", "id": "heading_2", "label": "Group 2 label", "default": "(02) Shop by activity" },
+    { "type": "text", "id": "sub_2", "label": "Group 2 text" },
+    { "type": "collection_list", "id": "collections_2", "label": "Group 2 collections", "limit": 8 }
+  ],
+  "presets": [{ "name": "Luxe collection index" }]
+}
+{% endschema %}

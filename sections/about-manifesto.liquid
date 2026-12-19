@@ -1,0 +1,42 @@
+{{ 'about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="ab ab-man block{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap">
+    <div class="ab-man-in reveal">
+      <span class="ab-man-mark" aria-hidden="true">&ldquo;</span>
+      <p class="ab-man-q">{{ s.quote | strip_html | replace: '[', '<em>' | replace: ']', '</em>' }}</p>
+      {%- if s.signature != blank -%}<span class="ab-sign">{{ s.signature | escape }}</span>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About: manifesto",
+  "tag": "div",
+  "class": "ab-sec",
+  "settings": [
+    {"type": "textarea", "id": "quote", "label": "Statement", "info": "Wrap words in [square brackets] to highlight them in the accent colour.", "default": "Pikletly exists to make everyday moments [a little easier], with fewer, better essentials, chosen with care and explained with honesty."},
+    {"type": "text", "id": "signature", "label": "Signature", "default": "The Pikletly team"},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "About: manifesto"}]
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+{%- assign s = section.settings -%}
+<section class="block story-sec{% render 'section-classes' %}" id="story" aria-labelledby="storyTitle-{{ section.id }}" style="{% render 'section-vars' %}">
+  <div class="wrap story2{% if s.image_right %} story2--flip{% endif %}">
+    <div class="story-media reveal">
+      {%- if s.image != blank -%}
+        <picture>
+          {%- if s.image_mobile != blank -%}<source media="(max-width: 767px)" srcset="{{ s.image_mobile | image_url: width: 600 }} 600w, {{ s.image_mobile | image_url: width: 900 }} 900w" sizes="100vw">{%- endif -%}
+          {{ s.image | image_url: width: 1200 | image_tag: class: 'story-img', alt: s.image.alt, loading: 'lazy', widths: '500, 700, 900, 1200', sizes: '(min-width:1025px) 42vw, (min-width:768px) 50vw, 100vw' }}
+        </picture>
+      {%- endif -%}
+      {%- if s.show_badge -%}
+        <span class="story-badge"><span class="story-badge-n">{{ s.badge_number | escape }}</span><span>{{ s.badge_text | escape | newline_to_br }}</span></span>
+      {%- endif -%}
+    </div>
+    <div class="story-body reveal">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 id="storyTitle-{{ section.id }}" class="h2">{{ s.heading | escape }}</h2>
+      {{ s.text }}
+      {%- if s.btn_label != blank -%}<a href="{{ s.btn_link | default: '#' }}" class="btn2">{{ s.btn_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Our story",
+  "tag": "div",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)" },
+    { "type": "checkbox", "id": "image_right", "label": "Image on the right (desktop)", "default": false },
+    { "type": "checkbox", "id": "show_badge", "label": "Show badge", "default": true },
+    { "type": "text", "id": "badge_number", "label": "Badge number", "default": "10" },
+    { "type": "textarea", "id": "badge_text", "label": "Badge text", "default": "carefully chosen\neveryday essentials" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our story" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made for the Way You Live" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Life is made up of everyday moments. Getting ready, heading out, spending time with your pets, travelling, and enjoying the comfort of home.</p><p>Pikletly brings together practical essentials for these moments in one thoughtfully presented collection.</p><p>Our aim is simple: make discovering useful everyday products feel easy, enjoyable, and straightforward.</p>" },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Get to Know Pikletly" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "color", "id": "btn_bg", "label": "Button background"},
+    {"type": "color", "id": "btn_fg", "label": "Button text"},
+    {"type": "color", "id": "btn_hover", "label": "Button hover background"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "presets": [{ "name": "Our story" }],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

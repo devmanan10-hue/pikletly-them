@@ -1,0 +1,80 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero": {
+      "type": "lx-page-hero",
+      "settings": {
+        "layout": "split",
+        "kicker": "(Customer care)",
+        "heading": "Track your",
+        "heading_serif": "order",
+        "text": "<p>Check your order status, shipping details and tracking, all in one place.</p>",
+        "asset": "lx-run.webp",
+        "image_alt": "Runners at dusk"
+      }
+    },
+    "main": {
+      "type": "track-order",
+      "settings": {
+        "link1_label": "Shipping & delivery",
+        "link1_url": "/pages/shipping-policy",
+        "link2_label": "Returns & refunds",
+        "link2_url": "/pages/refund-policy",
+        "link3_label": "Contact us",
+        "link3_url": "shopify://pages/contact"
+      },
+      "blocks": {
+        "step_1": {
+          "type": "step",
+          "settings": {
+            "icon": "check",
+            "title": "Order confirmed",
+            "text": "An order confirmation arrives in your inbox straight away."
+          }
+        },
+        "step_2": {
+          "type": "step",
+          "settings": {
+            "icon": "bag",
+            "title": "Prepared",
+            "text": "Our supplier partner prepares your order carefully."
+          }
+        },
+        "step_3": {
+          "type": "step",
+          "settings": {
+            "icon": "truck",
+            "title": "Shipped",
+            "text": "We email your tracking details as soon as your order ships."
+          }
+        },
+        "step_4": {
+          "type": "step",
+          "settings": {
+            "icon": "heart",
+            "title": "Delivered",
+            "text": "Delivery usually takes [days] business days to [country]."
+          }
+        }
+      },
+      "block_order": [
+        "step_1",
+        "step_2",
+        "step_3",
+        "step_4"
+      ]
+    }
+  },
+  "order": [
+    "hero",
+    "main"
+  ]
+}

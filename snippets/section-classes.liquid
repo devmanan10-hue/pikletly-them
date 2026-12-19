@@ -1,0 +1,17 @@
+{% doc %}
+  Outputs device-visibility utility classes from the shared hide_mobile / hide_tablet / hide_desktop section settings.
+
+  @example
+  <section class="block {% render 'section-classes' %}">
+{% enddoc %}
+{%- liquid
+  if section.settings.hide_mobile
+    echo ' hide-m'
+  endif
+  if section.settings.hide_tablet
+    echo ' hide-t'
+  endif
+  if section.settings.hide_desktop
+    echo ' hide-d'
+  endif
+-%}

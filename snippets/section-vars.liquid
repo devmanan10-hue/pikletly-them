@@ -1,0 +1,44 @@
+{% doc %}
+  Outputs the shared per-section style overrides (colours, spacing, width) as inline CSS custom properties.
+  Reads the common setting ids: bg_color, text_color, body_color, heading_color, accent_color, btn_bg, btn_fg,
+  btn_hover, pad_top_d, pad_bottom_d, pad_top_t, pad_bottom_t, pad_top_m, pad_bottom_m, max_width.
+  Unset colours fall back to the original design values in theme.css.
+
+  @example
+  <section style="{% render 'section-vars' %}">
+{% enddoc %}
+{%- liquid
+  assign s = section.settings
+  if s.bg_color != blank
+    echo '--bg:' | append: s.bg_color | append: ';'
+  endif
+  if s.text_color != blank
+    echo '--fg:' | append: s.text_color | append: ';color:' | append: s.text_color | append: ';'
+  endif
+  if s.body_color != blank
+    echo '--text:' | append: s.body_color | append: ';'
+  endif
+  if s.heading_color != blank
+    echo '--heading:' | append: s.heading_color | append: ';'
+  endif
+  if s.accent_color != blank
+    echo '--eyebrow:' | append: s.accent_color | append: ';'
+  endif
+  if s.btn_bg != blank
+    echo '--btn-bg:' | append: s.btn_bg | append: ';'
+  endif
+  if s.btn_fg != blank
+    echo '--btn-fg:' | append: s.btn_fg | append: ';'
+  endif
+  if s.btn_hover != blank
+    echo '--btn-hover:' | append: s.btn_hover | append: ';'
+  endif
+  if s.pad_top_d != nil
+    echo '--pt-d:' | append: s.pad_top_d | append: 'px;--pb-d:' | append: s.pad_bottom_d | append: 'px;'
+    echo '--pt-t:' | append: s.pad_top_t | append: 'px;--pb-t:' | append: s.pad_bottom_t | append: 'px;'
+    echo '--pt-m:' | append: s.pad_top_m | append: 'px;--pb-m:' | append: s.pad_bottom_m | append: 'px;'
+  endif
+  if s.max_width != blank and s.max_width > 0
+    echo '--max:' | append: s.max_width | append: 'px;'
+  endif
+-%}

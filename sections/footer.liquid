@@ -1,0 +1,319 @@
+{%- assign s = section.settings -%}
+<footer class="{% render 'section-classes' %}" style="{% render 'section-vars' %}--flogo-h:{{ s.logo_height }}px">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        {%- if s.show_logo -%}<a href="{{ routes.root_url }}" class="logo foot-logo" aria-label="{{ 'header.home' | t: shop: shop.name }}">{% render 'logo', height: s.logo_height, loading: 'lazy' %}</a>{%- endif -%}
+        {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+        {%- if s.show_market and localization.available_countries.size > 0 -%}
+          {%- form 'localization', id: 'FooterCountryForm' -%}
+            <label class="meta" for="fMarket" style="display:block;margin-top:20px">{{ 'general.country_currency' | t }}</label>
+            <select id="fMarket" class="select" name="country_code" data-autosubmit>
+              {%- for c in localization.available_countries -%}
+                <option value="{{ c.iso_code }}" data-flag-iso="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} · {{ c.currency.iso_code }} {{ c.currency.symbol }}</option>
+              {%- endfor -%}
+            </select>
+          {%- endform -%}
+        {%- endif -%}
+        {%- if s.show_social -%}
+          {%- capture socials -%}
+            {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>{%- endif -%}
+            {%- if settings.social_facebook != blank -%}<a href="{{ settings.social_facebook }}" target="_blank" rel="noopener" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>{%- endif -%}
+            {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tiktok"/></svg></a>{%- endif -%}
+            {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener" aria-label="Pinterest"><svg><use href="#i-pinterest"/></svg></a>{%- endif -%}
+            {%- if settings.social_youtube != blank -%}<a href="{{ settings.social_youtube }}" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-youtube"/></svg></a>{%- endif -%}
+            {%- if settings.social_x != blank -%}<a href="{{ settings.social_x }}" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-xsocial"/></svg></a>{%- endif -%}
+          {%- endcapture -%}
+          {%- if socials != blank -%}<div class="socials">{{ socials }}</div>{%- endif -%}
+        {%- endif -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <details class="foot-col" open {{ block.shopify_attributes }}>
+          {%- liquid
+            assign col_heading = block.settings.heading
+            if col_heading == blank and block.type == 'links'
+              assign col_heading = block.settings.menu.title
+            endif
+          -%}
+          <summary>{{ col_heading | escape }} <span>+</span></summary>
+          <ul>
+            {%- case block.type -%}
+              {%- when 'links' -%}
+                {%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }}</a></li>{%- endfor -%}
+              {%- when 'text' -%}
+                {%- if block.settings.text != blank -%}<li class="foot-text">{{ block.settings.text }}</li>{%- endif -%}
+                {%- if block.settings.link_label != blank -%}<li><a href="{{ block.settings.link | default: '#newsletter' }}">{{ block.settings.link_label | escape }}</a></li>{%- endif -%}
+            {%- endcase -%}
+          </ul>
+        </details>
+      {%- endfor -%}
+    </div>
+    <div class="foot-bottom">
+      <span>{%- assign year = 'now' | date: '%Y' -%}{{ s.copyright | replace: '[year]', year | replace: '[shop]', shop.name }}</span>
+      {%- if s.payment_style == 'icons' -%}
+        <span class="pay" aria-label="{{ 'footer.payments' | t }}">{%- for type in shop.enabled_payment_types -%}{{ type | payment_type_svg_tag }}{%- endfor -%}</span>
+      {%- elsif s.payment_labels != blank -%}
+        {%- assign labels = s.payment_labels | split: ',' -%}
+        <span class="pay" aria-label="{{ 'footer.payments' | t }}">{%- for l in labels -%}<span>{{ l | strip | escape }}</span>{%- endfor -%}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "tag": "div",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_logo",
+      "label": "Show logo",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height",
+      "min": 32,
+      "max": 160,
+      "step": 2,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "inline_richtext",
+      "id": "text",
+      "label": "Description",
+      "default": "Thoughtful finds for everyday living. Discover practical essentials for your home, personal routine, travels, and pets."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_market",
+      "label": "Show country / currency selector",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "Show social links",
+      "default": true,
+      "info": "Add URLs in Theme settings › Social media."
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "Copyright text",
+      "info": "[year] and [shop] are replaced automatically.",
+      "default": "© [year] Pikletly. All rights reserved."
+    },
+    {
+      "type": "select",
+      "id": "payment_style",
+      "label": "Payment methods",
+      "options": [
+        {
+          "value": "labels",
+          "label": "Text labels (design)"
+        },
+        {
+          "value": "icons",
+          "label": "Shopify payment icons"
+        },
+        {
+          "value": "none",
+          "label": "Hidden"
+        }
+      ],
+      "default": "labels"
+    },
+    {
+      "type": "text",
+      "id": "payment_labels",
+      "label": "Payment labels",
+      "info": "Comma separated.",
+      "default": "Visa, Mastercard, Amex, Apple Pay, PayPal"
+    },
+    {
+      "type": "header",
+      "content": "Section colours"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a colour empty to use the design default."
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "color",
+      "id": "body_color",
+      "label": "Body text"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pad_top_d",
+      "label": "Top padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_d",
+      "label": "Bottom padding (desktop)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "pad_top_t",
+      "label": "Top padding (tablet)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_t",
+      "label": "Bottom padding (tablet)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "pad_top_m",
+      "label": "Top padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom_m",
+      "label": "Bottom padding (mobile)",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1320
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "blocks": [
+    {
+      "type": "links",
+      "name": "Link column",
+      "settings": [
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "Menu",
+          "default": "footer",
+          "info": "Edit links in Shopify Admin › Content › Menus."
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading override",
+          "info": "Leave empty to use the menu title from Shopify Admin."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text column",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Newsletter"
+        },
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Stay connected with Pikletly and discover more for everyday living."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Join the List →"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link",
+          "info": "Defaults to the newsletter section."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 5,
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  }
+}
+{% endschema %}

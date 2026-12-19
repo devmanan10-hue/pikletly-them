@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-vals{% render 'section-classes' %}" aria-labelledby="lxv-{{ section.id }}">
+  <div class="lx-wrap">
+    <header class="lx-head">
+      <p class="lx-kicker" data-lx-reveal>{{ s.kicker | escape }}</p>
+      <h2 id="lxv-{{ section.id }}" class="lx-display lx-h2" data-lx-split>{{ s.heading | escape }} <em class="lx-serif">{{ s.heading_serif | escape }}</em></h2>
+    </header>
+    <ol class="lx-vals-list">
+      {%- for block in section.blocks -%}
+        <li class="lx-val" data-lx-reveal {{ block.shopify_attributes }}>
+          <span class="lx-val-n">{{ forloop.index | prepend: '0' }}</span>
+          <h3 class="lx-val-t">{{ block.settings.title | escape }}</h3>
+          <p class="lx-val-d">{{ block.settings.text | escape }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe numbered list",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Label", "default": "(02) What we stand for" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Made to" },
+    { "type": "text", "id": "heading_serif", "label": "Heading (italic serif)", "default": "move" },
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "limit": 8, "settings": [
+      { "type": "text", "id": "title", "label": "Title", "default": "Title" },
+      { "type": "textarea", "id": "text", "label": "Text", "default": "Describe it." }
+    ] }
+  ],
+  "presets": [{ "name": "Luxe numbered list" }]
+}
+{% endschema %}

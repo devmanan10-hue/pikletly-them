@@ -1,0 +1,103 @@
+{%- assign s = section.settings -%}
+<section class="gx gx-sets-wrap{% render 'section-classes' %}" aria-labelledby="gxs-{{ section.id }}" style="{% render 'section-vars' %}">
+  <div class="wrap">
+    <div class="gx-head reveal">
+      <div>
+        {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2 id="gxs-{{ section.id }}">{{ s.heading | escape }}</h2>
+        {%- if s.text != blank -%}<p>{{ s.text }}</p>{%- endif -%}
+      </div>
+      {%- if s.link_label != blank -%}<a class="gx-more" href="{{ s.link | default: '/collections/sets' }}">{{ s.link_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
+    </div>
+    <div class="gx-sets">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign b = block.settings
+          assign p = b.product
+          assign url = b.link | default: p.url | default: '/collections/sets'
+          assign ttl = b.title | default: p.title
+          assign img = b.image | default: p.featured_image
+          assign save = ''
+          if p != blank
+            assign price = p.price | money
+            assign compare_cents = b.compare_cents | times: 1
+            if p.compare_at_price > p.price
+              assign compare_cents = p.compare_at_price
+            endif
+            if compare_cents > p.price
+              assign compare = compare_cents | money
+              assign save = compare_cents | minus: p.price | money
+            else
+              assign compare = ''
+            endif
+          else
+            assign price = b.price
+            assign compare = b.compare
+            assign save = b.save
+          endif
+        -%}
+        <a class="gx-set reveal" href="{{ url }}" style="--i:{{ forloop.index0 }}" {{ block.shopify_attributes }}>
+          <div class="gx-set-media">
+            {%- if save != blank -%}<span class="gx-set-save">{{ 'gym.sets.save' | t: amount: save }}</span>{%- endif -%}
+            {%- if img != blank -%}
+              {{ img | image_url: width: 800 | image_tag: alt: '', loading: 'lazy', widths: '400, 600, 800', sizes: '(min-width:1200px) 25vw, (min-width:768px) 50vw, 100vw' }}
+            {%- else -%}
+              <div class="gx-ph" aria-hidden="true"><span class="gx-ph-word">{{ ttl | split: ' ' | first | escape }}</span></div>
+            {%- endif -%}
+          </div>
+          {%- if b.for != blank -%}<span class="gx-set-for">{{ b.for | escape }}</span>{%- endif -%}
+          <h3>{{ ttl | escape }}</h3>
+          {%- assign items = b.includes | newline_to_br | split: '<br />' -%}
+          <ul>
+            {%- for it in items -%}{%- assign it = it | strip -%}{%- if it != blank -%}<li>{{ it | escape }}</li>{%- endif -%}{%- endfor -%}
+          </ul>
+          <div class="gx-set-price">
+            <strong>{{ price }}</strong>
+            {%- if compare != blank -%}<s>{{ compare }}</s>{%- endif -%}
+            <span class="gx-set-cta">{{ 'gym.sets.shop' | t }} →</span>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+    {%- if s.note != blank -%}
+      <div class="gx-sets-note reveal"><span>{{ s.note }}</span>{%- if s.note_link_label != blank -%}<a class="gx-more" href="{{ s.note_link | default: '/collections/accessories' }}">{{ s.note_link_label | escape }}</a>{%- endif -%}</div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gym sets",
+  "tag": "div",
+  "class": "gx-sets-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Matching sets" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Better together" },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Pair the pieces that were made to be worn together and pay less than buying them separately." },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "All sets" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "inline_richtext", "id": "note", "label": "Bottom note", "default": "<strong>Mix & match:</strong> any 2 socks or caps for $24.99" },
+    { "type": "text", "id": "note_link_label", "label": "Note link label", "default": "Shop accessories" },
+    { "type": "url", "id": "note_link", "label": "Note link" },
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false }
+  ],
+  "blocks": [
+    { "type": "set", "name": "Set", "settings": [
+      { "type": "product", "id": "product", "label": "Set product", "info": "When chosen, price and link come from the product." },
+      { "type": "number", "id": "compare_cents", "label": "Bought-separately price in cents", "info": "Used when the product has no compare-at price, e.g. 4498." },
+      { "type": "image_picker", "id": "image", "label": "Image" },
+      { "type": "text", "id": "for", "label": "Small label", "default": "Women" },
+      { "type": "text", "id": "title", "label": "Title", "default": "Gym Set" },
+      { "type": "textarea", "id": "includes", "label": "What's included (one per line)" },
+      { "type": "text", "id": "price", "label": "Price text (no product)", "default": "$39.99" },
+      { "type": "text", "id": "compare", "label": "Was price text (no product)", "default": "$44.98" },
+      { "type": "text", "id": "save", "label": "Saving text (no product)", "default": "$4.99" },
+      { "type": "url", "id": "link", "label": "Link" }
+    ] }
+  ],
+  "presets": [{ "name": "Gym sets" }]
+}
+{% endschema %}

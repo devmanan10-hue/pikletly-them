@@ -1,0 +1,77 @@
+{%- liquid
+  assign s = section.settings
+  assign ttl = s.heading
+  if ttl == blank
+    assign ttl = page.title | default: collection.title | default: shop.name
+  endif
+  assign crumb = page.title | default: collection.title | default: ttl
+  assign has_img = false
+  if s.layout == 'split'
+    if s.image != blank or s.asset != blank
+      assign has_img = true
+    endif
+  endif
+-%}
+<section class="lx lx-ph lx-ph--{{ s.layout }}{% if has_img %} has-img{% endif %}{% render 'section-classes' %}" aria-labelledby="lxp-{{ section.id }}">
+  <div class="lx-wrap lx-ph-grid">
+    <div class="lx-ph-copy">
+      {%- if s.show_crumbs -%}
+        <nav class="lx-crumbs" aria-label="{{ 'gym.lux.breadcrumb' | t }}" data-lx-fade style="--d:.1s">
+          <a href="{{ routes.root_url }}">{{ 'gym.lux.home' | t }}</a><span aria-hidden="true">/</span><span aria-current="page">{{ crumb | escape }}</span>
+        </nav>
+      {%- endif -%}
+      {%- if s.kicker != blank -%}<p class="lx-kicker" data-lx-fade style="--d:.15s">{{ s.kicker | escape }}</p>{%- endif -%}
+      <h1 id="lxp-{{ section.id }}" class="lx-display lx-ph-title">
+        <span class="lx-line"><span class="lx-line-in" style="--d:.2s">{{ ttl | escape }}</span></span>
+        {%- if s.heading_serif != blank -%}<span class="lx-line"><span class="lx-line-in" style="--d:.34s"><em class="lx-serif">{{ s.heading_serif | escape }}</em></span></span>{%- endif -%}
+      </h1>
+      {%- if s.text != blank -%}<div class="lx-lede lx-ph-text" data-lx-fade style="--d:.5s">{{ s.text }}</div>{%- endif -%}
+      {%- if s.btn_label != blank or s.btn2_label != blank -%}
+        <div class="lx-btns" data-lx-fade style="--d:.62s">
+          {%- if s.btn_label != blank -%}<a class="lx-btn" data-lx-magnet href="{{ s.btn_link | default: routes.all_products_collection_url }}"><span>{{ s.btn_label | escape }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+          {%- if s.btn2_label != blank -%}<a class="lx-btn lx-btn--ghost" data-lx-magnet href="{{ s.btn2_link | default: routes.all_products_collection_url }}"><span>{{ s.btn2_label | escape }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+    {%- if has_img -%}
+      <div class="lx-ph-media" data-lx-fade style="--d:.3s">
+        <div class="lx-ph-img" data-lx-parallax="-0.08">
+          {% render 'lx-img', image: s.image, asset: s.asset, alt: s.image_alt, sizes: '(min-width:1025px) 45vw, 100vw', loading: 'eager' %}
+        </div>
+        {%- if s.caption != blank -%}<span class="lx-ph-cap">{{ s.caption | escape }}</span>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if s.show_rule -%}<div class="lx-wrap"><div class="lx-ph-rule" aria-hidden="true"></div></div>{%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Luxe page header",
+  "tag": "div",
+  "class": "lx-section lx-section--ph",
+  "settings": [
+    { "type": "select", "id": "layout", "label": "Layout", "default": "split", "options": [
+      { "value": "split", "label": "Text + image" }, { "value": "text", "label": "Text only" }, { "value": "center", "label": "Centred text" } ] },
+    { "type": "checkbox", "id": "show_crumbs", "label": "Show breadcrumb", "default": true },
+    { "type": "text", "id": "kicker", "label": "Label" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "text", "id": "heading_serif", "label": "Second line (italic serif)" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button 1" },
+    { "type": "url", "id": "btn_link", "label": "Button 1 link" },
+    { "type": "text", "id": "btn2_label", "label": "Button 2" },
+    { "type": "url", "id": "btn2_link", "label": "Button 2 link" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Fallback theme image", "default": "lx-texture.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "caption", "label": "Image caption" },
+    { "type": "checkbox", "id": "show_rule", "label": "Show divider line", "default": true },
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false }
+  ],
+  "presets": [{ "name": "Luxe page header" }]
+}
+{% endschema %}

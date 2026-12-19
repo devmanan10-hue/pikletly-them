@@ -1,0 +1,248 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin language editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "announcement": "Announcement",
+    "breadcrumbs": "Breadcrumbs",
+    "close": "Close",
+    "country_currency": "Country / currency",
+    "home": "Home",
+    "next": "Next page",
+    "previous": "Previous page",
+    "pagination": "Pagination",
+    "view_all": "View all",
+    "page": "Page {{ page }}",
+    "page_of": "Page {{ page }} of {{ pages }}",
+    "page_not_found": "Page not found"
+  },
+  "header": {
+    "account": "Account",
+    "change_country": "Change country and currency",
+    "close_menu": "Close menu",
+    "home": "{{ shop }} home",
+    "main_nav": "Main",
+    "menu": "Menu",
+    "open_menu": "Open menu",
+    "links_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
+  "hero": {
+    "view_product": "{{ title }}, view product",
+    "card_colours": "{{ count }} colours",
+    "card_sizes": "Sizes {{ sizes }}"
+  },
+  "footer": {
+    "payments": "Accepted payments"
+  },
+  "products": {
+    "add_to_bag": "Add to bag",
+    "add_to_bag_price": "Add to bag · {{ price }}",
+    "choose_option": "Choose option",
+    "choose_size": "Choose size",
+    "from": "From",
+    "options": "Options",
+    "options_count": {
+      "one": "{{ count }} option",
+      "other": "{{ count }} options"
+    },
+    "quantity": "Quantity",
+    "sale": "Sale",
+    "select_option": "Select a size",
+    "size_guide": "View size guide",
+    "sizes_count": {
+      "one": "{{ count }} size",
+      "other": "{{ count }} sizes"
+    },
+    "sold_out": "Sold out",
+    "tax_excluded": "Taxes and shipping calculated at checkout",
+    "tax_included": "Tax included. Shipping calculated at checkout",
+    "unavailable": "Unavailable",
+    "gallery": "Product images"
+  },
+  "cart": {
+    "title": "Cart",
+    "added": "{{ title }} added to your bag",
+    "error": "Sorry, something went wrong. Please try again.",
+    "checkout": "Checkout",
+    "close": "Close cart",
+    "continue": "Explore the collection",
+    "count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "empty": "Your bag is empty.",
+    "free_left": "You're {{ amount }} away from free delivery to {{ country }}.",
+    "free_unlocked": "You've unlocked free delivery to {{ country }}.",
+    "note": "Order note",
+    "qty": "Qty",
+    "quantity_for": "Quantity for {{ title }}",
+    "remove": "Remove",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes and shipping calculated at checkout",
+    "update": "Update",
+    "view": "View bag"
+  },
+  "collections": {
+    "apply": "Apply",
+    "clear": "Clear",
+    "clear_all": "Clear all",
+    "empty": "No products found.",
+    "from": "From",
+    "to": "To",
+    "products_count": {
+      "zero": "0 products",
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "shop": "Shop now",
+    "shop_all": "Shop all products",
+    "sort_by": "Sort by",
+    "filters": "Filters",
+    "close_filters": "Close filters",
+    "reset_all": "Reset all",
+    "category": "Category",
+    "price": "Price",
+    "min_price": "Minimum price",
+    "max_price": "Maximum price",
+    "min": "Min",
+    "max": "Max",
+    "offers": "Offers",
+    "on_sale": "On sale",
+    "show_results": "Show results",
+    "search_label": "Search products",
+    "search_placeholder": "Search products…",
+    "clear_search": "Clear search",
+    "search_chip": "“{{ terms }}”",
+    "remove_filter": "Remove filter: {{ filter }}",
+    "sort": {
+      "popular": "Popularity",
+      "newest": "Newest arrivals",
+      "price_asc": "Price: low to high",
+      "price_desc": "Price: high to low"
+    },
+    "showing": "Showing {{ shown }} of {{ total }}",
+    "load_more": "Load more",
+    "no_match_title": "No products match your filters",
+    "no_match_text": "Try a different search, widen the price range or remove a filter.",
+    "all_title": "Shop all products",
+    "all_description": "Shop all Pikletly activewear: leggings, joggers, sports bras, training tees, shorts, socks and matching sets for the gym, running and yoga.",
+    "list_description": "Browse Pikletly collections: Women, Men, Accessories and Sets, or shop by activity: Gym, Run and Yoga."
+  },
+  "search": {
+    "title": "Search",
+    "label": "Search products",
+    "close": "Close search",
+    "collections": "Collections",
+    "pages": "Pages",
+    "no_results_for": "No results for “{{ terms }}”.",
+    "results_count": "{{ count }} results",
+    "results_for": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    },
+    "submit": "Search",
+    "view_all": "View all results for “{{ terms }}”"
+  },
+  "newsletter": {
+    "email": "Email address",
+    "invalid": "Please enter a valid email address."
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "message": "Message",
+    "send": "Send message",
+    "card_title": "Get in touch",
+    "email_us": "Email us",
+    "call_us": "Call us",
+    "whatsapp": "WhatsApp",
+    "hours": "Support hours",
+    "order_number": "Order number",
+    "topic": "Topic",
+    "optional": "(optional)"
+  },
+  "blog": {
+    "comment": "Comment",
+    "comment_posted": "Thanks, your comment has been posted.",
+    "comments": {
+      "one": "{{ count }} comment",
+      "other": "{{ count }} comments"
+    },
+    "post": "Post comment"
+  },
+  "gift_card": {
+    "add_to_apple_wallet": "Add to Apple Wallet",
+    "card": "Gift card",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ expires_on }}",
+    "use_at_checkout": "Use this gift card at checkout"
+  },
+  "password": {
+    "title": "This shop is private",
+    "password": "Password",
+    "enter": "Enter"
+  },
+  "about": {
+    "explore": "Explore"
+  },
+  "gym": {
+    "sets": {
+      "save": "Save {{ amount }}",
+      "shop": "Shop set"
+    },
+    "pdp": {
+      "set_kicker": "Complete the set",
+      "set_text": "Get the {{ title }} for {{ price }} and save {{ save }}",
+      "set_text_nosave": "Wear it as the {{ title }}",
+      "view": "View set",
+      "size_title": "Size guide",
+      "size_note": "Activewear from our suppliers often runs small. If you are between sizes, size up. Measurements are body measurements.",
+      "shipping_title": "Shipping",
+      "shipping_text": "Tracked delivery to Australia and the US, usually {{ days }} business days. Items in one order may arrive in separate parcels."
+    },
+    "lux": {
+      "scroll": "Scroll",
+      "explore": "Explore",
+      "view": "View",
+      "shop_set": "Shop set",
+      "loading": "Loading",
+      "breadcrumb": "Breadcrumb",
+      "home": "Home",
+      "cart_kicker": "(Your selection)",
+      "cart_item": "Item",
+      "cart_total": "Total",
+      "cart_summary": "Order summary",
+      "cart_secure": "Secure, encrypted checkout",
+      "cart_empty_big": "Empty",
+      "sort": "Sort",
+      "results": "results",
+      "read": "Read the story",
+      "not_found": "Page not found",
+      "not_found_text": "This page has moved or never existed. Let's get you back to training.",
+      "back_home": "Back to home",
+      "search_kicker": "(Search)",
+      "search_title": "Find your",
+      "search_serif": "kit",
+      "search_placeholder": "Search leggings, joggers, sets…",
+      "sticky_add": "Add to bag",
+      "journal": "(Journal)",
+      "cx_count": {
+        "one": "{{ count }} piece",
+        "other": "{{ count }} pieces"
+      }
+    }
+  }
+}

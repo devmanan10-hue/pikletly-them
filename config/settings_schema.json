@@ -1,0 +1,470 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Pikletly",
+    "theme_version": "1.0.0",
+    "theme_author": "Pikletly",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://support.shopify.com/"
+  },
+  {
+    "name": "Logo & favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo",
+        "info": "Used in the header, menu drawer and footer. Leave empty to use the bundled transparent Pikletly logo."
+      },
+      {
+        "type": "text",
+        "id": "logo_alt",
+        "label": "Logo alt text",
+        "default": "Pikletly"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "32 × 32px PNG recommended. Leave empty to use the logo."
+      }
+    ]
+  },
+  {
+    "name": "Colours",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Brand palette used across the theme. Every section can also override its own colours."
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Ink (text on dark, light panels)",
+        "default": "#F2F2EF"
+      },
+      {
+        "type": "color",
+        "id": "color_oat",
+        "label": "Page background (near-black)",
+        "default": "#0A0A0B"
+      },
+      {
+        "type": "color",
+        "id": "color_linen",
+        "label": "Surface (cards, panels)",
+        "default": "#141416"
+      },
+      {
+        "type": "color",
+        "id": "color_moss",
+        "label": "Primary accent (eyebrows, focus, badges)",
+        "default": "#F2F2EF"
+      },
+      {
+        "type": "color",
+        "id": "color_clay",
+        "label": "CTA accent (buttons)",
+        "default": "#F2F2EF"
+      },
+      {
+        "type": "color",
+        "id": "color_stone",
+        "label": "Muted text and borders",
+        "default": "#8C8C88"
+      },
+      {
+        "type": "range",
+        "id": "line_opacity",
+        "label": "Border line opacity",
+        "min": 5,
+        "max": 100,
+        "step": 5,
+        "unit": "%",
+        "default": 35
+      }
+    ]
+  },
+  {
+    "name": "Typography",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "By default the theme uses the bundled Anton (headings) and Inter (body) fonts from the design. Turn on the font library option to pick any Shopify font instead."
+      },
+      {
+        "type": "text",
+        "id": "font_heading_stack",
+        "label": "Heading font stack",
+        "default": "\"Anton\",\"Impact\",\"Arial Narrow\",sans-serif"
+      },
+      {
+        "type": "text",
+        "id": "font_body_stack",
+        "label": "Body font stack",
+        "default": "\"Inter\",system-ui,-apple-system,\"Segoe UI\",Roboto,sans-serif"
+      },
+      {
+        "type": "checkbox",
+        "id": "use_font_library",
+        "label": "Use Shopify font library instead",
+        "default": false
+      },
+      {
+        "type": "font_picker",
+        "id": "font_heading",
+        "label": "Heading font",
+        "default": "oswald_n4",
+        "visible_if": "{{ settings.use_font_library }}"
+      },
+      {
+        "type": "font_picker",
+        "id": "font_body",
+        "label": "Body font",
+        "default": "work_sans_n4",
+        "visible_if": "{{ settings.use_font_library }}"
+      },
+      {
+        "type": "range",
+        "id": "body_scale",
+        "label": "Body text size",
+        "min": 85,
+        "max": 120,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      },
+      {
+        "type": "font_picker",
+        "id": "font_accent",
+        "label": "Accent serif (italic words in homepage headings)",
+        "default": "playfair_display_i4"
+      }
+    ]
+  },
+  {
+    "name": "Layout",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "Maximum page width",
+        "min": 1000,
+        "max": 1800,
+        "step": 20,
+        "unit": "px",
+        "default": 1320
+      },
+      {
+        "type": "range",
+        "id": "margin_desktop",
+        "label": "Side margin (desktop)",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "margin_tablet",
+        "label": "Side margin (tablet)",
+        "min": 0,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "default": 20
+      },
+      {
+        "type": "range",
+        "id": "margin_mobile",
+        "label": "Side margin (mobile)",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 15
+      },
+      {
+        "type": "range",
+        "id": "radius",
+        "label": "Card corner radius",
+        "min": 0,
+        "max": 32,
+        "step": 1,
+        "unit": "px",
+        "default": 6
+      },
+      {
+        "type": "header",
+        "content": "Global spacing & typography"
+      },
+      {
+        "type": "checkbox",
+        "id": "global_spacing",
+        "label": "Use global section spacing",
+        "default": true,
+        "info": "Top and bottom padding on every section: 80px desktop, 50px tablet, 40px mobile. Overrides the padding sliders in individual sections. The homepage hero is not affected."
+      },
+      {
+        "type": "checkbox",
+        "id": "global_typography",
+        "label": "Use global heading and paragraph sizes",
+        "default": true,
+        "info": "H1 60/50/40px, H2 48/40/30px, H3 28/24/20px, paragraphs 16/16/15px (desktop/tablet/mobile). The homepage hero heading is not affected."
+      }
+    ]
+  },
+  {
+    "name": "Delivery & markets",
+    "settings": [
+      {
+        "type": "text",
+        "id": "delivery_days",
+        "label": "Default delivery estimate (business days)",
+        "default": "8 to 15"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Default free delivery threshold",
+        "info": "In your store currency. Set 0 to hide the free delivery message and cart progress bar.",
+        "default": 50
+      },
+      {
+        "type": "textarea",
+        "id": "market_overrides",
+        "label": "Per-country overrides",
+        "info": "One country per line: COUNTRY CODE | delivery days | free delivery threshold (in that country's currency) | short name. Example: GB | 5 to 9 | 40 | the UK",
+        "default": "US | 8 to 15 | 50 | the US\nAU | 8 to 15 | 75 | Australia"
+      }
+    ]
+  },
+  {
+    "name": "Cart",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "Cart type",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "Drawer"
+          },
+          {
+            "value": "page",
+            "label": "Page"
+          }
+        ],
+        "default": "drawer"
+      },
+      {
+        "type": "checkbox",
+        "id": "cart_show_progress",
+        "label": "Show free delivery progress bar",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "cart_empty_link",
+        "label": "Empty cart link",
+        "default": "/collections/all"
+      }
+    ]
+  },
+  {
+    "name": "Product cards",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "card_hover_image",
+        "label": "Show second image on hover",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_category",
+        "label": "Show category label",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_show_benefit",
+        "label": "Show short benefit text",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "card_quick_add",
+        "label": "Show quick add button",
+        "default": true
+      },
+      {
+        "type": "paragraph",
+        "content": "Cards read these optional product metafields: custom.benefit (single line text), custom.badge (single line text), custom.size_guide (URL). Badges can also be added with a product tag like badge:2-pack."
+      }
+    ]
+  },
+  {
+    "name": "Search",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "predictive_search",
+        "label": "Enable live search suggestions",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "search_placeholder",
+        "label": "Search placeholder",
+        "default": "Search leggings, joggers, sets…"
+      },
+      {
+        "type": "text",
+        "id": "search_popular_label",
+        "label": "Popular searches heading",
+        "default": "Popular"
+      },
+      {
+        "type": "text",
+        "id": "search_popular",
+        "label": "Popular searches",
+        "info": "Comma separated.",
+        "default": "Leggings, Joggers, Sports bra, Gym set, Compression socks"
+      }
+    ]
+  },
+  {
+    "name": "Contact information",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Shown on the Contact page and the contact card. Leave a field empty to hide it."
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Email address",
+        "default": "hello@pikletly.com"
+      },
+      {
+        "type": "text",
+        "id": "contact_phone",
+        "label": "Phone number",
+        "info": "Include the country code, e.g. +92 300 1234567."
+      },
+      {
+        "type": "text",
+        "id": "contact_whatsapp",
+        "label": "WhatsApp number",
+        "info": "Include the country code. Adds a WhatsApp chat link."
+      },
+      {
+        "type": "text",
+        "id": "contact_hours",
+        "label": "Support hours",
+        "info": "For example: Monday to Saturday, 10am to 6pm."
+      },
+      {
+        "type": "text",
+        "id": "contact_response",
+        "label": "Response time note",
+        "default": "Real people reply to every message, usually within 1 business day."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "text",
+        "id": "social_facebook",
+        "label": "Facebook URL"
+      },
+      {
+        "type": "text",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      },
+      {
+        "type": "text",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "text",
+        "id": "social_youtube",
+        "label": "YouTube URL"
+      },
+      {
+        "type": "text",
+        "id": "social_x",
+        "label": "X (Twitter) URL"
+      }
+    ]
+  },
+  {
+    "name": "Animations",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_reveal",
+        "label": "Reveal sections on scroll",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "header_hide_on_scroll",
+        "label": "Hide header when scrolling down",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "SEO",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Fallbacks used when Shopify has no SEO title or description for a page. Page, product and collection SEO fields in the admin always take priority."
+      },
+      {
+        "type": "text",
+        "id": "seo_brand",
+        "label": "Brand name in page titles",
+        "default": "Pikletly",
+        "info": "Added to the end of every page title, e.g. \"Dog Cooling Mat | Pikletly\"."
+      },
+      {
+        "type": "text",
+        "id": "seo_home_title",
+        "label": "Homepage title",
+        "default": "Pikletly | Premium Gym, Running & Yoga Activewear"
+      },
+      {
+        "type": "textarea",
+        "id": "seo_home_description",
+        "label": "Homepage meta description",
+        "default": "Shop Pikletly activewear: seamless high-waist leggings, slim joggers, sports bras, training tees and matching sets for the gym, running and yoga. Tracked delivery to Australia and the US."
+      },
+      {
+        "type": "textarea",
+        "id": "seo_default_description",
+        "label": "Default meta description",
+        "default": "Pikletly makes training gear for gym, running and yoga: leggings, joggers, tees, shorts, socks and matching sets that move with you."
+      },
+      {
+        "type": "image_picker",
+        "id": "seo_share_image",
+        "label": "Default social sharing image",
+        "info": "Used when a page has no image of its own. 1200 x 630 px recommended."
+      }
+    ]
+  }
+]

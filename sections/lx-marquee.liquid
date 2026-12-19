@@ -1,0 +1,74 @@
+{%- liquid
+  assign s = section.settings
+  assign items = s.items | split: ','
+-%}
+<section class="lx lx-marquee{% render 'section-classes' %}" aria-label="{{ s.items | escape }}">
+  <div class="lx-marquee-row" data-lx-velocity="{{ s.speed }}">
+    {%- for n in (1..4) -%}
+      <div class="lx-marquee-set" {% unless forloop.first %}aria-hidden="true"{% endunless %}>
+        {%- for it in items -%}
+          <span class="lx-marquee-item{% cycle '', ' is-outline' %}">{{ it | strip | escape }}</span><span class="lx-marquee-dot" aria-hidden="true">✦</span>
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe marquee",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "items",
+      "label": "Words",
+      "info": "Separate with commas.",
+      "default": "Gym, Run, Yoga, Recover, Repeat"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Base speed",
+      "min": 1,
+      "max": 10,
+      "step": 1,
+      "default": 4,
+      "info": "Speeds up and reverses with scrolling."
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxe marquee"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

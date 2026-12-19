@@ -1,0 +1,50 @@
+<article class="sec-pad{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap" style="max-width:860px">
+    <div class="page-head" style="padding-top:0">
+      <h1 class="h1">{{ article.title | escape }}</h1>
+    </div>
+    {%- if article.image -%}<div class="story-media" style="aspect-ratio:16/9;margin-bottom:32px">{{ article.image | image_url: width: 1600 | image_tag: class: 'story-img', alt: article.image.alt, widths: '600, 900, 1200, 1600', sizes: '(min-width:900px) 860px, 100vw' }}</div>{%- endif -%}
+    <div class="rte">{{ article.content }}</div>
+    {%- if blog.comments_enabled? -%}
+      <div style="margin-top:56px">
+        <h2 class="h2" style="font-size:2rem;margin-bottom:20px">{{ 'blog.comments' | t: count: article.comments_count }}</h2>
+        {%- for comment in article.comments -%}<div style="padding:16px 0;border-top:1px solid var(--line)"><div class="rte">{{ comment.content }}</div><p class="meta">{{ comment.author }} · {{ comment.created_at | time_tag: format: 'date' }}</p></div>{%- endfor -%}
+        {%- form 'new_comment', article, class: 'form-grid' -%}
+          {%- if form.posted_successfully? -%}<p class="form-ok">{{ 'blog.comment_posted' | t }}</p>{%- endif -%}
+          {%- if form.errors -%}<div class="form-bad">{{ form.errors | default_errors }}</div>{%- endif -%}
+          <div class="two">
+            <label><span class="meta">{{ 'contact.name' | t }}</span><input class="input" type="text" name="comment[author]" value="{{ form.author }}" required></label>
+            <label><span class="meta">{{ 'contact.email' | t }}</span><input class="input" type="email" name="comment[email]" value="{{ form.email }}" required></label>
+          </div>
+          <label><span class="meta">{{ 'blog.comment' | t }}</span><textarea class="input" name="comment[body]" required>{{ form.body }}</textarea></label>
+          <div><button class="btn2" type="submit">{{ 'blog.post' | t }}</button></div>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% schema %}
+{
+  "name": "Article",
+  "tag": "div",
+  "settings": [
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ]
+}
+{% endschema %}

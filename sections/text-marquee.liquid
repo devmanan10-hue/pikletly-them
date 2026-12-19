@@ -1,0 +1,49 @@
+{%- liquid
+  assign s = section.settings
+  assign items = s.items | split: ','
+-%}
+{%- if items.size > 0 -%}
+  <section class="tmq" style="--tmq-bg:{{ s.bg_color }};--tmq-fg:{{ s.text_color }};--tmq-ol:{{ s.outline_color }};--tmq-acc:{{ s.accent_color }};--tmq-dur:{{ s.speed }}s" aria-label="{{ s.items | escape }}">
+    <div class="tmq-track">
+      {%- for n in (1..2) -%}
+        <div class="tmq-row"{% if n == 2 %} aria-hidden="true"{% endif %}>
+          {%- for k in (1..2) -%}
+            {%- for item in items -%}<span>{{ item | strip | escape }}</span><i aria-hidden="true">✦</i>{%- endfor -%}
+          {%- endfor -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </section>
+{%- endif -%}
+
+{% stylesheet %}
+  .tmq{position:relative;overflow:hidden;background:var(--tmq-bg);padding:clamp(20px,2vw,28px) 0}
+  .tmq::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 140% at 50% 0%,rgba(255,255,255,0.08),rgba(255,255,255,0) 70%)}
+  .tmq-track{display:flex;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .tmq-row{flex:none;display:flex;align-items:center;gap:clamp(24px,3vw,48px);padding-right:clamp(24px,3vw,48px);animation:tmqMove var(--tmq-dur,40s) linear infinite}
+  .tmq span{font:400 clamp(2rem,1.3rem + 2.4vw,3.8rem)/1 var(--serif);text-transform:uppercase;white-space:nowrap;color:transparent;-webkit-text-stroke:1px var(--tmq-ol)}
+  .tmq span:nth-of-type(odd){color:var(--tmq-fg);-webkit-text-stroke:0}
+  .tmq i{font-style:normal;font-size:clamp(1rem,.8rem + .6vw,1.5rem);color:var(--tmq-acc)}
+  .tmq:hover .tmq-row{animation-play-state:paused}
+  @keyframes tmqMove{to{transform:translateX(-100%)}}
+  @media (min-width:1025px){.tmq span{font-size:40px}}
+  @media (max-width:767px){.tmq{padding:21px 0 19px}}
+  @media (prefers-reduced-motion:reduce){.tmq-row{animation-duration:120s}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Text marquee",
+  "tag": "div",
+  "settings": [
+    {"type": "text", "id": "items", "label": "Items", "info": "Separate items with commas", "default": "Pet essentials, Personal care, Travel & outdoor, Home & lifestyle"},
+    {"type": "range", "id": "speed", "label": "Seconds per loop", "min": 15, "max": 90, "step": 5, "unit": "s", "default": 40},
+    {"type": "header", "content": "Colours"},
+    {"type": "color", "id": "bg_color", "label": "Background", "default": "#4B5D4A"},
+    {"type": "color", "id": "text_color", "label": "Solid text", "default": "#FAF7F2"},
+    {"type": "color", "id": "outline_color", "label": "Outlined text", "default": "#D9CDB8"},
+    {"type": "color", "id": "accent_color", "label": "Star separators", "default": "#E6B79F"}
+  ],
+  "presets": [{"name": "Text marquee"}]
+}
+{% endschema %}

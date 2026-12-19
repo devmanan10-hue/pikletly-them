@@ -1,0 +1,242 @@
+{{ 'help.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  assign days = days | strip
+  assign country = country | strip
+-%}
+<section class="hp tr block{% render 'section-classes' %}" style="{% render 'section-vars' %}" data-track data-return="{{ request.path }}">
+  <div class="wrap">
+    <div class="tr-g">
+      <div class="hp-card tr-card">
+        {%- if s.eyebrow != blank -%}<p class="hp-eb">{{ s.eyebrow | escape }}</p>{%- endif -%}
+        <h2>{{ s.heading | escape }}</h2>
+        {%- if s.text != blank -%}<p>{{ s.text | strip_html }}</p>{%- endif -%}
+        <form class="tr-form" data-track-form novalidate>
+          <div class="tr-row">
+            <div class="tr-field">
+              <label for="tr-order-{{ section.id }}">{{ s.order_label | escape }}</label>
+              <input id="tr-order-{{ section.id }}" name="order" type="text" inputmode="numeric" autocomplete="off" placeholder="#1001" required>
+            </div>
+            <div class="tr-field">
+              <label for="tr-email-{{ section.id }}">{{ s.email_label | escape }}</label>
+              <input id="tr-email-{{ section.id }}" name="email" type="email" autocomplete="email" placeholder="you@example.com" required{% if customer %} value="{{ customer.email | escape }}"{% endif %}>
+            </div>
+          </div>
+          <p class="tr-err" role="alert" data-track-err></p>
+          <button type="submit" class="btn2">{{ s.button_label | escape }} <span aria-hidden="true">&rarr;</span></button>
+          <p class="tr-note"><svg aria-hidden="true"><use href="#i-lock"/></svg><span>{{ s.note | escape }}</span></p>
+        </form>
+      </div>
+
+      <div class="hp-card tr-card tr-alt">
+        {%- if s.alt_eyebrow != blank -%}<p class="hp-eb">{{ s.alt_eyebrow | escape }}</p>{%- endif -%}
+        <h2>{{ s.alt_heading | escape }}</h2>
+        {%- if s.alt_text != blank -%}<p>{{ s.alt_text | strip_html }}</p>{%- endif -%}
+        <form class="tr-form" data-carrier-form novalidate>
+          <div class="tr-field">
+            <label for="tr-num-{{ section.id }}">{{ s.alt_label | escape }}</label>
+            <input id="tr-num-{{ section.id }}" name="num" type="text" autocomplete="off" required>
+          </div>
+          <p class="tr-err" role="alert" data-carrier-err></p>
+          <button type="submit" class="btn2">{{ s.alt_button | escape }} <span aria-hidden="true">&nearr;</span></button>
+          <p class="tr-note"><svg aria-hidden="true"><use href="#i-truck"/></svg><span>Opens the carrier tracking page in a new tab.</span></p>
+        </form>
+      </div>
+    </div>
+
+    {%- if customer -%}
+      <div class="tr-orders" id="your-orders">
+        <div class="tr-orders-h">
+          <div>
+            <p class="hp-eb">Your account</p>
+            <h2>{{ s.orders_heading | escape }}</h2>
+          </div>
+          <a class="tr-v" href="{{ routes.account_url }}">{{ s.account_label | escape }} &rarr;</a>
+        </div>
+        {%- for order in customer.orders limit: 10 -%}
+          {%- liquid
+            assign tracking = ''
+            for li in order.line_items
+              if li.fulfillment and li.fulfillment.tracking_number != blank
+                assign tnum = li.fulfillment.tracking_number
+                unless tracking contains tnum
+                  capture link
+                    if li.fulfillment.tracking_url != blank
+                      echo '<a href="' | append: li.fulfillment.tracking_url | append: '" target="_blank" rel="noopener">' | append: tnum | append: '</a>'
+                    else
+                      echo tnum
+                    endif
+                    if li.fulfillment.tracking_company != blank
+                      echo ' <span class="hp-muted">(' | append: li.fulfillment.tracking_company | append: ')</span>'
+                    endif
+                  endcapture
+                  assign tracking = tracking | append: link | append: '<br>'
+                endunless
+              endif
+            endfor
+            assign num = order.name | remove: '#'
+          -%}
+          <div class="hp-card tr-order" data-order="{{ num }}">
+            <div><span class="tr-k">Order</span><b>{{ order.name }}</b><span class="hp-muted" style="font-size:.85rem">{{ order.created_at | date: format: 'date' }}</span></div>
+            <div><span class="tr-k">Status</span><span class="tr-badge{% if order.fulfillment_status == 'fulfilled' %} tr-badge--done{% endif %}">{{ order.fulfillment_status_label }}</span></div>
+            <div><span class="tr-k">Items · total</span><span class="tr-v">{{ order.item_count }} &middot; {{ order.total_price | money }}</span></div>
+            <div class="tr-track"><span class="tr-k">Tracking</span><span class="tr-v">{% if tracking != blank %}{{ tracking }}{% else %}{{ s.no_tracking | escape }}{% endif %}</span></div>
+            <a class="btn2" href="{{ order.order_status_url | default: order.customer_url }}">{{ s.details_label | escape }}</a>
+          </div>
+        {%- else -%}
+          <div class="hp-card tr-empty"><p style="margin:0">{{ s.no_orders | escape }}</p></div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.blocks.size > 0 -%}
+      <ol class="tr-steps">
+        {%- for block in section.blocks -%}
+          <li class="tr-step" {{ block.shopify_attributes }}>
+            <span class="tr-dot"><svg aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg></span>
+            <div>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | replace: '[days]', days | replace: '[country]', country | escape }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    <div class="tr-links">
+      {%- if s.link1_label != blank -%}<a class="tr-link" href="{{ s.link1_url }}">{{ s.link1_label | escape }}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>{%- endif -%}
+      {%- if s.link2_label != blank -%}<a class="tr-link" href="{{ s.link2_url }}">{{ s.link2_label | escape }}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>{%- endif -%}
+      {%- if s.link3_label != blank -%}<a class="tr-link" href="{{ s.link3_url }}">{{ s.link3_label | escape }}<svg aria-hidden="true"><use href="#i-arrow"/></svg></a>{%- endif -%}
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.currentScript.closest('[data-track]');
+      var loggedIn = {% if customer %}true{% else %}false{% endif %};
+      var loginUrl = {{ routes.account_login_url | json }};
+      var tracker = {{ s.tracker_url | json }};
+      var msgs = {{ s.err_order | json }}, msgEmail = "Please enter a valid email address.", msgNum = "Please enter the tracking number from your shipping email.";
+      var clean = function (v) { return (v || '').replace(/[^0-9A-Za-z-]/g, ''); };
+
+      function highlight(num) {
+        if (!num) return false;
+        var hit = root.querySelector('[data-order="' + num + '"]');
+        root.querySelectorAll('.tr-order').forEach(function (el) { el.classList.toggle('is-hit', el === hit); });
+        if (hit) hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return !!hit;
+      }
+
+      var f = root.querySelector('[data-track-form]');
+      var err = root.querySelector('[data-track-err]');
+      var params = new URLSearchParams(location.search);
+      if (params.get('order')) {
+        f.order.value = '#' + clean(params.get('order'));
+        if (loggedIn && !highlight(clean(params.get('order')))) {
+          err.textContent = {{ s.err_notfound | json }}; err.classList.add('is-on');
+        }
+      }
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var num = clean(f.order.value), email = (f.email.value || '').trim();
+        err.classList.remove('is-on');
+        if (!num) { err.textContent = msgs; err.classList.add('is-on'); f.order.focus(); return; }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = msgEmail; err.classList.add('is-on'); f.email.focus(); return; }
+        if (loggedIn) {
+          if (!highlight(num)) { err.textContent = {{ s.err_notfound | json }}; err.classList.add('is-on'); }
+          history.replaceState(null, '', location.pathname + '?order=' + encodeURIComponent(num));
+          return;
+        }
+        var back = location.pathname + '?order=' + encodeURIComponent(num) + '#your-orders';
+        var sep = loginUrl.indexOf('?') > -1 ? '&' : '?';
+        location.href = loginUrl + sep + 'return_to=' + encodeURIComponent(back) + '&return_url=' + encodeURIComponent(back) + '&login_hint=' + encodeURIComponent(email);
+      });
+
+      var c = root.querySelector('[data-carrier-form]');
+      var cerr = root.querySelector('[data-carrier-err]');
+      c.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var n = (c.num.value || '').replace(/\s+/g, '');
+        cerr.classList.remove('is-on');
+        if (n.length < 5) { cerr.textContent = msgNum; cerr.classList.add('is-on'); c.num.focus(); return; }
+        window.open(tracker.replace('{number}', encodeURIComponent(n)), '_blank', 'noopener');
+      });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Track your order",
+  "tag": "div",
+  "class": "hp-sec",
+  "max_blocks": 4,
+  "settings": [
+    {"type": "header", "content": "Order lookup"},
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Order status"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "Find your order"},
+    {"type": "richtext", "id": "text", "label": "Text", "default": "<p>Enter your order number and the email address you used at checkout to see your order status, shipping details and tracking.</p>"},
+    {"type": "text", "id": "order_label", "label": "Order number label", "default": "Order number"},
+    {"type": "text", "id": "email_label", "label": "Email label", "default": "Email address"},
+    {"type": "text", "id": "button_label", "label": "Button label", "default": "Track order"},
+    {"type": "text", "id": "note", "label": "Security note", "default": "For your privacy, you'll confirm your email with a one-time code from Shopify before your order details are shown."},
+    {"type": "text", "id": "err_order", "label": "Missing order number message", "default": "Please enter your order number, for example #1001."},
+    {"type": "text", "id": "err_notfound", "label": "Order not found message", "default": "We couldn't find that order on this account. Check the number, or sign in with the email you used at checkout."},
+    {"type": "header", "content": "Tracking number lookup"},
+    {"type": "text", "id": "alt_eyebrow", "label": "Eyebrow", "default": "Already shipped?"},
+    {"type": "text", "id": "alt_heading", "label": "Heading", "default": "Track a parcel"},
+    {"type": "richtext", "id": "alt_text", "label": "Text", "default": "<p>Have a tracking number from your shipping confirmation email? Enter it to follow your parcel with the carrier.</p>"},
+    {"type": "text", "id": "alt_label", "label": "Field label", "default": "Tracking number"},
+    {"type": "text", "id": "alt_button", "label": "Button label", "default": "Track parcel"},
+    {"type": "text", "id": "tracker_url", "label": "Tracking service URL", "default": "https://t.17track.net/en#nums={number}", "info": "{number} is replaced by the tracking number."},
+    {"type": "header", "content": "Signed-in customers"},
+    {"type": "text", "id": "orders_heading", "label": "Heading", "default": "Your recent orders"},
+    {"type": "text", "id": "account_label", "label": "Account link label", "default": "View all orders"},
+    {"type": "text", "id": "no_tracking", "label": "No tracking text", "default": "Added when your order ships"},
+    {"type": "text", "id": "details_label", "label": "Details button", "default": "Order details"},
+    {"type": "text", "id": "no_orders", "label": "No orders text", "default": "You haven't placed any orders with this account yet."},
+    {"type": "header", "content": "Help links"},
+    {"type": "text", "id": "link1_label", "label": "Link 1 label", "default": "Shipping & delivery"},
+    {"type": "url", "id": "link1_url", "label": "Link 1"},
+    {"type": "text", "id": "link2_label", "label": "Link 2 label", "default": "Returns & refunds"},
+    {"type": "url", "id": "link2_url", "label": "Link 2"},
+    {"type": "text", "id": "link3_label", "label": "Link 3 label", "default": "Contact us"},
+    {"type": "url", "id": "link3_url", "label": "Link 3"},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {"type": "step", "name": "Status step", "settings": [
+      {"type": "select", "id": "icon", "label": "Icon", "default": "check", "options": [
+        {"value": "check", "label": "Check"}, {"value": "doc", "label": "Document"}, {"value": "bag", "label": "Bag"},
+        {"value": "truck", "label": "Delivery"}, {"value": "heart", "label": "Heart"}, {"value": "lock", "label": "Lock"}
+      ]},
+      {"type": "text", "id": "title", "label": "Title", "default": "Step"},
+      {"type": "textarea", "id": "text", "label": "Text", "info": "You can use [days] and [country]."}
+    ]}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "Track your order"}]
+}
+{% endschema %}

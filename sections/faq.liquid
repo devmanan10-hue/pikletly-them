@@ -1,0 +1,100 @@
+{%- liquid
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  capture free
+    render 'market-info', field: 'free_money'
+  endcapture
+  assign days = days | strip
+  assign country = country | strip
+  assign free = free | strip
+-%}
+<section class="sec-pad faq{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap faq-wrap">
+    <div class="page-head" style="padding-top:0">
+      {%- if section.settings.eyebrow != blank -%}<p class="eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="h1">{{ section.settings.heading | default: page.title | escape }}</h1>
+      {%- if page.content != blank -%}<div class="rte faq-intro">{{ page.content }}</div>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <div class="faq-list">
+        {%- for block in section.blocks -%}
+          {%- assign answer = block.settings.answer | replace: '[days]', days | replace: '[country]', country | replace: '[free]', free -%}
+          <details class="acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+            <summary>{{ block.settings.question | escape }} <span aria-hidden="true">+</span></summary>
+            <div class="rte">{{ answer }}</div>
+          </details>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+    {%- if section.settings.cta_heading != blank or section.settings.cta_label != blank -%}
+      <div class="faq-cta">
+        {%- if section.settings.cta_heading != blank -%}<p class="faq-cta-h">{{ section.settings.cta_heading | escape }}</p>{%- endif -%}
+        {%- if section.settings.cta_text != blank -%}<p>{{ section.settings.cta_text | escape }}</p>{%- endif -%}
+        {%- if section.settings.cta_label != blank -%}<a class="btn2" href="{{ section.settings.cta_link | default: routes.root_url }}">{{ section.settings.cta_label | escape }}</a>{%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {%- for block in section.blocks -%}
+          {%- assign answer = block.settings.answer | replace: '[days]', days | replace: '[country]', country | replace: '[free]', free | strip_html -%}
+          {"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ answer | json }}}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]}
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "FAQ",
+  "tag": "div",
+  "class": "faq-section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Help centre" },
+    { "type": "text", "id": "heading", "label": "Heading", "info": "Leave empty to use the page title." },
+    { "type": "paragraph", "content": "The intro text comes from the page content in Shopify Admin › Online Store › Pages. In answers, [days], [country] and [free] show the visitor's delivery estimate, country and free-delivery threshold." },
+    { "type": "header", "content": "Contact prompt" },
+    { "type": "text", "id": "cta_heading", "label": "Heading", "default": "Still have a question?" },
+    { "type": "text", "id": "cta_text", "label": "Text", "default": "Our team is happy to help with anything not covered here." },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Contact us" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 90},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 70},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer</p>" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "FAQ", "blocks": [{ "type": "question" }, { "type": "question" }] }]
+}
+{% endschema %}

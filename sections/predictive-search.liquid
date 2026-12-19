@@ -1,0 +1,31 @@
+{%- comment -%} Rendered through the Section Rendering API by theme.js (/search/suggest?section_id=predictive-search). {%- endcomment -%}
+{%- if predictive_search.performed -%}
+  {%- assign res = predictive_search.resources -%}
+  {%- assign total = res.products.size | plus: res.collections.size | plus: res.pages.size -%}
+  <div data-ps-total="{{ total }}">
+    {%- if total == 0 -%}
+      <p class="meta">{{ 'search.no_results_for' | t: terms: predictive_search.terms }}</p>
+    {%- endif -%}
+    {%- for p in res.products -%}
+      <a href="{{ p.url }}" class="result" role="option" id="opt{{ forloop.index }}"><div class="ph{% cycle ' moss', ' clay', '', ' dusk' %}">{% if p.featured_media %}{{ p.featured_media | image_url: width: 112, height: 112 | image_tag: alt: '', loading: 'lazy' }}{% endif %}</div><div><div>{{ p.title | escape }}</div><div class="meta">{{ p.price | money }}</div></div></a>
+    {%- endfor -%}
+    {%- if res.collections.size > 0 -%}
+      <p class="meta-head">{{ 'search.collections' | t }}</p>
+      {%- for c in res.collections -%}<a href="{{ c.url }}" class="result" role="option"><div class="ph">{% if c.featured_image %}{{ c.featured_image | image_url: width: 112, height: 112 | image_tag: alt: '', loading: 'lazy' }}{% endif %}</div><div>{{ c.title | escape }}</div></a>{%- endfor -%}
+    {%- endif -%}
+    {%- if res.pages.size > 0 -%}
+      <p class="meta-head">{{ 'search.pages' | t }}</p>
+      {%- for pg in res.pages -%}<a href="{{ pg.url }}" class="result" role="option"><div>{{ pg.title | escape }}</div></a>{%- endfor -%}
+    {%- endif -%}
+    {%- if total > 0 -%}
+      <a class="link all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last">{{ 'search.view_all' | t: terms: predictive_search.terms }} →</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Predictive search",
+  "tag": "div"
+}
+{% endschema %}

@@ -1,0 +1,146 @@
+{{ 'help.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign s = section.settings
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  capture free
+    render 'market-info', field: 'free_money'
+  endcapture
+  assign days = days | strip
+  assign country = country | strip
+  assign free = free | strip
+  assign topic_count = section.blocks | where: 'type', 'topic' | size
+-%}
+<section class="hp hf block{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap hf-g">
+    <aside class="hf-side">
+      {%- if topic_count > 0 -%}
+        <nav aria-label="{{ s.nav_label | escape }}">
+          <ul class="hf-nav" data-hf-nav>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'topic' -%}
+                {%- assign qn = 0 -%}
+                {%- for b2 in section.blocks offset: forloop.index -%}
+                  {%- if b2.type == 'topic' -%}{%- break -%}{%- endif -%}
+                  {%- assign qn = qn | plus: 1 -%}
+                {%- endfor -%}
+                <li><a href="#faq-{{ block.id }}">{{ block.settings.title | escape }} <span>{{ qn }}</span></a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      {%- if s.help_heading != blank -%}
+        <div class="hf-help">
+          <b>{{ s.help_heading | escape }}</b>
+          {%- if s.help_text != blank -%}<p>{{ s.help_text | escape }}</p>{%- endif -%}
+          {%- if settings.contact_email != blank -%}<a class="hf-mail" href="mailto:{{ settings.contact_email }}">{{ settings.contact_email }}</a>{%- endif -%}
+          {%- if s.help_label != blank -%}<a class="btn2" href="{{ s.help_link | default: '/pages/contact' }}">{{ s.help_label | escape }} <span aria-hidden="true">&rarr;</span></a>{%- endif -%}
+        </div>
+      {%- endif -%}
+    </aside>
+
+    <div class="hf-main">
+      {%- assign tn = 0 -%}
+      {%- for block in section.blocks -%}
+        {%- assign starts = false -%}
+        {%- if block.type == 'topic' -%}{%- assign starts = true -%}{%- elsif forloop.first -%}{%- assign starts = true -%}{%- endif -%}
+        {%- if starts -%}
+          {%- if block.type == 'topic' -%}{%- assign tn = tn | plus: 1 -%}{%- assign from = forloop.index -%}{%- else -%}{%- assign from = forloop.index0 -%}{%- endif -%}
+          <div class="hf-topic"{% if block.type == 'topic' %} id="faq-{{ block.id }}" {{ block.shopify_attributes }}{% endif %}>
+            {%- if block.type == 'topic' -%}
+              <div class="hf-topic-h"><span class="hf-topic-n">{{ tn | prepend: '0' | slice: -2, 2 }}</span><h2>{{ block.settings.title | escape }}</h2></div>
+            {%- endif -%}
+            <div class="hf-list">
+              {%- for q in section.blocks offset: from -%}
+                {%- if q.type == 'topic' -%}{%- break -%}{%- endif -%}
+                {%- assign answer = q.settings.answer | replace: '[days]', days | replace: '[country]', country | replace: '[free]', free -%}
+                <details class="hf-q" {{ q.shopify_attributes }}{% if q.settings.open %} open{% endif %}>
+                  <summary>{{ q.settings.question | escape }}<span class="hf-ico" aria-hidden="true"></span></summary>
+                  <div class="hf-a">{{ answer }}</div>
+                </details>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- assign qs = section.blocks | where: 'type', 'question' -%}
+  {%- if qs.size > 0 -%}
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+        {%- for block in qs -%}
+          {%- assign answer = block.settings.answer | replace: '[days]', days | replace: '[country]', country | replace: '[free]', free | strip_html -%}
+          {"@type":"Question","name":{{ block.settings.question | json }},"acceptedAnswer":{"@type":"Answer","text":{{ answer | json }}}}{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]}
+    </script>
+  {%- endif -%}
+  <script>
+    (function () {
+      var nav = document.querySelector('[data-hf-nav]');
+      if (!nav || !('IntersectionObserver' in window)) return;
+      var links = nav.querySelectorAll('a');
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('href') === '#' + e.target.id); });
+        });
+      }, { rootMargin: '-30% 0px -60% 0px' });
+      document.querySelectorAll('.hf-topic[id]').forEach(function (t) { io.observe(t); });
+    })();
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "FAQ page",
+  "tag": "div",
+  "class": "hp-sec",
+  "max_blocks": 50,
+  "settings": [
+    {"type": "paragraph", "content": "Add a Topic block, then the Question blocks that belong under it. In answers you can use [days], [country] and [free] to show the visitor's delivery estimate, country and free-delivery threshold."},
+    {"type": "text", "id": "nav_label", "label": "Topic menu label", "default": "FAQ topics"},
+    {"type": "header", "content": "Help card"},
+    {"type": "text", "id": "help_heading", "label": "Heading", "default": "Still have a question?"},
+    {"type": "textarea", "id": "help_text", "label": "Text", "default": "Our team is happy to help with anything not covered here."},
+    {"type": "text", "id": "help_label", "label": "Button label", "default": "Contact us"},
+    {"type": "url", "id": "help_link", "label": "Button link"},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {"type": "topic", "name": "Topic", "settings": [
+      {"type": "text", "id": "title", "label": "Topic title", "default": "Orders"}
+    ]},
+    {"type": "question", "name": "Question", "settings": [
+      {"type": "text", "id": "question", "label": "Question", "default": "Question"},
+      {"type": "richtext", "id": "answer", "label": "Answer"},
+      {"type": "checkbox", "id": "open", "label": "Open by default", "default": false}
+    ]}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "FAQ page", "blocks": [{"type": "topic"}, {"type": "question"}, {"type": "question"}]}]
+}
+{% endschema %}

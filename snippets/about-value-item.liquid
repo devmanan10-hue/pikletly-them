@@ -1,0 +1,17 @@
+{% doc %}
+  Renders one value item for the About: values section.
+
+  @param {object} block - The value block
+
+  @example
+  {% render 'about-value-item', block: block %}
+{% enddoc %}
+<article class="ab-vx-item reveal" {{ block.shopify_attributes }}>
+  {%- if block.settings.icon != 'none' -%}
+    <span class="ab-vx-ico"><svg aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg></span>
+  {%- endif -%}
+  <div>
+    <h3>{{ block.settings.title | escape }}</h3>
+    <p>{{ block.settings.text | escape }}</p>
+  </div>
+</article>

@@ -1,0 +1,100 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-cta{% render 'section-classes' %}" data-lx-cta aria-labelledby="lxe-{{ section.id }}">
+  <div class="lx-cta-frame" data-lx-cta-frame>
+    <div class="lx-cta-img" data-lx-parallax="0.12">{% render 'lx-img', image: s.image, asset: 'lx-cta.webp', alt: s.image_alt, sizes: '100vw' %}</div>
+    <div class="lx-cta-shade" aria-hidden="true"></div>
+    <div class="lx-cta-body">
+      <p class="lx-kicker">{{ s.kicker | escape }}</p>
+      <h2 id="lxe-{{ section.id }}" class="lx-display lx-cta-title" data-lx-split>{{ s.line_1 | escape }} <em class="lx-serif">{{ s.line_2 | escape }}</em> {{ s.line_3 | escape }}</h2>
+      {%- if s.btn_label != blank -%}<a class="lx-btn" data-lx-magnet href="{{ s.btn_link | default: routes.all_products_collection_url }}"><span>{{ s.btn_label | escape }}</span><i aria-hidden="true">→</i></a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe closing banner",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image alt text",
+      "default": "Athlete training in low light"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Label",
+      "default": "(06) Join the studio"
+    },
+    {
+      "type": "text",
+      "id": "line_1",
+      "label": "Headline start",
+      "default": "Own"
+    },
+    {
+      "type": "text",
+      "id": "line_2",
+      "label": "Headline (italic serif)",
+      "default": "every"
+    },
+    {
+      "type": "text",
+      "id": "line_3",
+      "label": "Headline end",
+      "default": "session"
+    },
+    {
+      "type": "text",
+      "id": "btn_label",
+      "label": "Button",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "btn_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxe closing banner"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

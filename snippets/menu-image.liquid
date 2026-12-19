@@ -1,0 +1,33 @@
+{% doc %}
+  Renders the thumbnail for a menu link: an override image from a header "Menu item image" block
+  (matched by title), otherwise the linked collection's / product's image. Renders nothing if none,
+  so the design's gradient placeholder shows.
+
+  @param {object} link - The menu link (linklist link)
+  @param {block[]} [overrides] - Header blocks of type menu_image
+  @param {number} width - Image width
+  @param {number} height - Image height
+
+  @example
+  {% render 'menu-image', link: child, overrides: overrides, width: 120, height: 120 %}
+{% enddoc %}
+{%- liquid
+  assign img = nil
+  for b in overrides
+    if b.settings.menu_title == link.title and b.settings.image != blank
+      assign img = b.settings.image
+      break
+    endif
+  endfor
+  if img == nil
+    case link.type
+      when 'collection_link'
+        assign img = link.object.featured_image | default: link.object.products.first.featured_media
+      when 'product_link'
+        assign img = link.object.featured_media
+      when 'article_link'
+        assign img = link.object.image
+    endcase
+  endif
+-%}
+{%- if img -%}{{ img | image_url: width: width, height: height | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}

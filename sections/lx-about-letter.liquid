@@ -1,0 +1,71 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-letter{% render 'section-classes' %}" aria-labelledby="lxl-{{ section.id }}">
+  <div class="lx-wrap lx-letter-grid">
+    <aside class="lx-letter-side">
+      {%- if s.kicker != blank -%}<p class="lx-kicker" data-lx-reveal>{{ s.kicker | escape }}</p>{%- endif -%}
+      <figure class="lx-letter-fig" data-lx-reveal>
+        <div class="lx-letter-img">
+          {% render 'lx-img', image: s.image, asset: s.asset, alt: s.image_alt, sizes: '(min-width:1025px) 28vw, (min-width:768px) 40vw, 90vw' %}
+        </div>
+        {%- if s.caption != blank -%}<figcaption class="lx-letter-cap">{{ s.caption | escape }}</figcaption>{%- endif -%}
+      </figure>
+    </aside>
+    <div class="lx-letter-body">
+      <span class="lx-letter-mark" aria-hidden="true">&ldquo;</span>
+      <h2 id="lxl-{{ section.id }}" class="lx-letter-lead" data-lx-reveal>{{ s.lead | escape }}</h2>
+      {%- if s.text != blank -%}<div class="lx-letter-text" data-lx-reveal>{{ s.text }}</div>{%- endif -%}
+      {%- if s.signature != blank -%}
+        <p class="lx-letter-sign" data-lx-reveal>
+          <em class="lx-serif">{{ s.signature | escape }}</em>
+          {%- if s.role != blank -%}<span>{{ s.role | escape }}</span>{%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .lx-letter-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(40px,7vw,140px);align-items:start}
+  .lx-letter-side{position:sticky;top:calc(var(--lx-head-h,76px) + 24px);display:grid;gap:clamp(20px,2vw,28px)}
+  .lx-letter-side .lx-kicker{margin:0}
+  .lx-letter-fig{margin:0;display:grid;gap:12px}
+  .lx-letter-img{position:relative;aspect-ratio:3/4;border-radius:clamp(16px,1.6vw,26px);overflow:hidden;background:#141414}
+  .lx-letter-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05);transform:scale(1.06);transition:transform 1.6s var(--lx-ease)}
+  .lx-letter-fig:hover .lx-letter-img img{transform:scale(1)}
+  .lx-letter-cap{font:500 .66rem/1.4 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--lx-mute)}
+  .lx-letter-body{position:relative;display:grid;gap:clamp(28px,3vw,44px)}
+  .lx-letter-mark{position:absolute;top:-.32em;left:-.08em;font:400 clamp(9rem,6rem + 10vw,18rem)/1 var(--lx-serif);color:rgba(255,255,255,.06);pointer-events:none;user-select:none}
+  .lx-letter-lead:not(#_):not(#__){position:relative;margin:0;font:400 clamp(1.9rem,1.1rem + 2.6vw,3.6rem)/1.18 var(--lx-serif)!important;letter-spacing:-.01em!important;text-transform:none!important;color:var(--lx-fg)}
+  .lx-letter-text{columns:2 260px;column-gap:clamp(28px,3vw,56px);color:var(--lx-soft);font-size:1rem;line-height:1.75}
+  .lx-letter-text p{margin:0 0 1em;break-inside:avoid}
+  .lx-letter-sign{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 18px;margin:0;padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--lx-line)}
+  .lx-letter-sign em{font-size:clamp(1.6rem,1.2rem + 1vw,2.2rem);color:var(--lx-fg)}
+  .lx-letter-sign span{font:500 .68rem/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--lx-mute)}
+  @media (max-width:1024px){.lx-letter-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr)}}
+  @media (max-width:767px){
+    .lx-letter-grid{grid-template-columns:1fr}
+    .lx-letter-side{position:static;grid-template-columns:1fr}
+    .lx-letter-img{aspect-ratio:4/3}
+    .lx-letter-text{columns:1}
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxe about letter",
+  "tag": "div",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Label", "default": "(The letter)" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "asset", "label": "Fallback theme image", "default": "lx-p3.webp" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text" },
+    { "type": "text", "id": "caption", "label": "Image caption" },
+    { "type": "textarea", "id": "lead", "label": "Opening line", "default": "We didn't want to sell a bit of everything. We wanted to make the things you train in, and make them properly." },
+    { "type": "richtext", "id": "text", "label": "Letter text" },
+    { "type": "text", "id": "signature", "label": "Signature", "default": "The Pikletly studio" },
+    { "type": "text", "id": "role", "label": "Signature detail" }
+  ],
+  "presets": [{ "name": "Luxe about letter" }]
+}
+{% endschema %}

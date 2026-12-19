@@ -1,0 +1,75 @@
+{%- liquid
+  assign s = section.settings
+-%}
+<section class="gx-hero{% render 'section-classes' %}" aria-labelledby="gxh-{{ section.id }}" style="{% render 'section-vars' %}--pos:{{ s.focal }}">
+  <div class="gx-hero-media">
+    {%- if s.image != blank -%}
+      <picture>
+        {%- if s.image_mobile != blank -%}
+          <source media="(max-width: 767px)" srcset="{{ s.image_mobile | image_url: width: 600 }} 600w, {{ s.image_mobile | image_url: width: 900 }} 900w" sizes="100vw">
+        {%- endif -%}
+        {{ s.image | image_url: width: 2400 | image_tag: alt: s.image.alt, loading: 'eager', fetchpriority: 'high', widths: '750, 1100, 1500, 1900, 2400', sizes: '100vw' }}
+      </picture>
+    {%- else -%}
+      <div class="gx-ph" aria-hidden="true"><span class="gx-ph-word">{{ s.ph_word | escape }}</span></div>
+    {%- endif -%}
+  </div>
+  {%- if s.tag != blank -%}<p class="gx-hero-tag"><i aria-hidden="true"></i>{{ s.tag | escape }}</p>{%- endif -%}
+  <div class="gx-hero-in">
+    {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+    <h1 id="gxh-{{ section.id }}">{{ s.title }}</h1>
+    {%- if s.text != blank -%}<p class="gx-hero-sub">{{ s.text }}</p>{%- endif -%}
+    <div class="gx-ctas">
+      {%- if s.btn1_label != blank -%}<a class="btn" href="{{ s.btn1_link | default: routes.all_products_collection_url }}">{{ s.btn1_label | escape }}</a>{%- endif -%}
+      {%- if s.btn2_label != blank -%}<a class="btn ghost" href="{{ s.btn2_link | default: routes.all_products_collection_url }}">{{ s.btn2_label | escape }}</a>{%- endif -%}
+    </div>
+    {%- if section.blocks.size > 0 -%}
+      <ul class="gx-trust">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}><svg aria-hidden="true"><use href="#i-{{ block.settings.icon }}"/></svg>{{ block.settings.text | escape }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Gym hero",
+  "tag": "div",
+  "class": "gx-hero-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image", "info": "Dark, high-contrast training photo, 2400 × 1350px or larger. Keep the subject on the right." },
+    { "type": "image_picker", "id": "image_mobile", "label": "Mobile image (optional)", "info": "Portrait 900 × 1400px." },
+    { "type": "select", "id": "focal", "label": "Image focus", "default": "70% 30%", "options": [
+      { "value": "50% 50%", "label": "Centre" }, { "value": "70% 30%", "label": "Right" }, { "value": "30% 30%", "label": "Left" } ] },
+    { "type": "text", "id": "ph_word", "label": "Placeholder word (shown until an image is added)", "default": "Pikletly" },
+    { "type": "text", "id": "tag", "label": "Corner tag", "default": "New season · Gym · Run · Yoga" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Pikletly Activewear" },
+    { "type": "inline_richtext", "id": "title", "label": "Headline", "default": "Built for <em>every</em> rep", "info": "Use italic to colour a word in the accent colour." },
+    { "type": "inline_richtext", "id": "text", "label": "Text", "default": "Seamless leggings, slim joggers and matching training sets that move with you, from the first warm-up to the last set." },
+    { "type": "text", "id": "btn1_label", "label": "Primary button", "default": "Shop women" },
+    { "type": "url", "id": "btn1_link", "label": "Primary link" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button", "default": "Shop men" },
+    { "type": "url", "id": "btn2_link", "label": "Secondary link" },
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false }
+  ],
+  "blocks": [
+    { "type": "trust", "name": "Trust point", "limit": 4, "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+        { "value": "truck", "label": "Delivery" }, { "value": "return", "label": "Returns" }, { "value": "lock", "label": "Secure" },
+        { "value": "ruler", "label": "Size guide" }, { "value": "layers", "label": "Sets" }, { "value": "bolt", "label": "Bolt" }, { "value": "globe", "label": "Globe" }, { "value": "star", "label": "Star" } ] },
+      { "type": "text", "id": "text", "label": "Text", "default": "Tracked delivery to AU & US" }
+    ] }
+  ],
+  "presets": [{ "name": "Gym hero", "blocks": [
+    { "type": "trust", "settings": { "icon": "truck", "text": "Free shipping over $50" } },
+    { "type": "trust", "settings": { "icon": "layers", "text": "Save with matching sets" } },
+    { "type": "trust", "settings": { "icon": "ruler", "text": "Size guide in cm & inches" } },
+    { "type": "trust", "settings": { "icon": "lock", "text": "Secure checkout" } }
+  ] }]
+}
+{% endschema %}

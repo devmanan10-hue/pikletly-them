@@ -1,0 +1,375 @@
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign form_id = 'product-form-' | append: section.id
+  assign guide = product.metafields.custom.size_guide.value
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+-%}
+{{ 'product-page.css' | asset_url | stylesheet_tag }}
+{%- assign active_id = current.featured_media.id | default: product.featured_media.id -%}
+<section class="lx-pdp{% render 'section-classes' %}" style="{% render 'section-vars' %}" data-product-section data-url="{{ product.url }}">
+  <div class="wrap pdp pdp2">
+    <div class="pdp-gallery{% if product.media.size > 1 %} has-thumbs{% endif %}" data-gallery>
+      {%- if product.media.size > 1 -%}
+        <div class="pdp-thumbs" aria-label="{{ 'products.gallery' | t }}">
+          {%- for media in product.media -%}
+            <button type="button" class="pdp-thumb{% if media.id == active_id %} is-active{% endif %}" data-thumb="{{ media.id }}" aria-label="{{ forloop.index }} / {{ forloop.length }}"{% if media.id == active_id %} aria-current="true"{% endif %}>
+              {{ media.preview_image | image_url: width: 180 | image_tag: loading: 'lazy', widths: '90, 180', sizes: '90px', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="pdp-media" data-media-list>
+        {%- for media in product.media -%}
+          <div class="pc-frame{% if media.id == active_id %} is-active{% endif %}" data-media-id="{{ media.id }}">
+            {%- case media.media_type -%}
+              {%- when 'image' -%}
+                {%- if media.id == active_id -%}{%- assign ld = 'eager' -%}{%- else -%}{%- assign ld = 'lazy' -%}{%- endif -%}
+                {{ media | image_url: width: 1400 | image_tag: alt: media.alt, loading: ld, widths: '400, 600, 800, 1000, 1400', sizes: '(min-width:1025px) 44vw, (min-width:768px) 48vw, 92vw' }}
+              {%- when 'external_video' -%}
+                {{ media | external_video_tag }}
+              {%- when 'video' -%}
+                {{ media | video_tag: controls: true, playsinline: true }}
+              {%- else -%}
+                {{ media | media_tag }}
+            {%- endcase -%}
+          </div>
+        {%- else -%}
+          <div class="pc-frame ph moss is-active"></div>
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <div class="pdp-info">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'category' -%}
+            {%- assign cat = product.metafields.custom.category.value | default: product.type | default: product.collections.first.title -%}
+            {%- if cat != blank -%}<p class="eyebrow" style="margin:0" {{ block.shopify_attributes }}>{{ cat | escape }}</p>{%- endif -%}
+          {%- when 'title' -%}
+            <h1 class="pdp-title" {{ block.shopify_attributes }}>{{ product.title | escape }}</h1>
+          {%- when 'price' -%}
+            <div class="pdp-price" {{ block.shopify_attributes }}>
+              <span data-price>{{ current.price | money }}</span>
+              <s data-compare{% unless current.compare_at_price > current.price %} hidden{% endunless %}>{{ current.compare_at_price | money }}</s>
+              {%- if current.compare_at_price > current.price -%}<span class="pdp-badge" data-sale-badge>{{ 'products.sale' | t }}</span>{%- endif -%}
+            </div>
+            {%- if cart.taxes_included or shop.shipping_policy.body != blank -%}
+              <p class="meta" style="margin:-12px 0 0">{%- if cart.taxes_included -%}{{ 'products.tax_included' | t }}{%- else -%}{{ 'products.tax_excluded' | t }}{%- endif -%}</p>
+            {%- endif -%}
+          {%- when 'benefit' -%}
+            {%- assign benefit = product.metafields.custom.benefit.value -%}
+            {%- if benefit != blank -%}<p class="lede" style="margin:0" {{ block.shopify_attributes }}>{{ benefit | escape }}</p>{%- endif -%}
+          {%- when 'text' -%}
+            <div class="rte" {{ block.shopify_attributes }}>{{ block.settings.text }}</div>
+          {%- when 'variant_picker' -%}
+            {%- unless product.has_only_default_variant -%}
+              <div data-variant-picker {{ block.shopify_attributes }}>
+                {%- for option in product.options_with_values -%}
+                  {%- liquid
+                    assign oname = option.name | downcase
+                    assign vtype = 'plain'
+                    if oname contains 'colo'
+                      assign vtype = 'colour'
+                    else
+                      for value in option.values
+                        if value contains '('
+                          assign vtype = 'detail'
+                        endif
+                      endfor
+                    endif
+                  -%}
+                  <fieldset class="vo vo--{{ vtype }}">
+                    <legend class="vo-label">
+                      <span>{{ option.name | escape }}<span class="vo-current" data-opt-current="{{ forloop.index0 }}">{{ option.selected_value | escape }}</span></span>
+                      {%- if guide != blank and oname == 'size' -%}<a href="{{ guide }}" target="_blank" rel="noopener">{{ 'products.size_guide' | t }}</a>{%- endif -%}
+                    </legend>
+                    <div class="vo-list" role="group">
+                      {%- for value in option.values -%}
+                        {%- liquid
+                          assign v_main = value | split: ' (' | first | strip
+                          assign v_sub = ''
+                          if value contains '('
+                            assign v_sub = value | split: '(' | last | remove: ')' | strip
+                          endif
+                          assign key = value | downcase | strip
+                          assign sw = ''
+                          case key
+                            when 'sage'
+                              assign sw = '#9CAF88'
+                            when 'clay'
+                              assign sw = '#C1785A'
+                            when 'black'
+                              assign sw = '#1F1F1C'
+                            when 'white'
+                              assign sw = '#F7F5F0'
+                            when 'oat'
+                              assign sw = '#E4D8C4'
+                            when 'grey', 'gray'
+                              assign sw = '#9A9A94'
+                            when 'navy'
+                              assign sw = '#22304A'
+                            when 'blue'
+                              assign sw = '#5B7FA6'
+                            when 'green'
+                              assign sw = '#4C5E4B'
+                            when 'pink'
+                              assign sw = '#E7B8B4'
+                            when 'beige', 'sand'
+                              assign sw = '#D9C6A5'
+                            when 'brown'
+                              assign sw = '#7A5236'
+                            when 'red'
+                              assign sw = '#B23A2E'
+                            when 'yellow'
+                              assign sw = '#E2B94A'
+                            when 'charcoal'
+                              assign sw = '#3A3A3D'
+                            when 'mocha'
+                              assign sw = '#6B4E3D'
+                            when 'stone'
+                              assign sw = '#B9B2A6'
+                            when 'burgundy'
+                              assign sw = '#6E1F2B'
+                            when 'olive'
+                              assign sw = '#5B5F3A'
+                            when 'washed grey', 'washed gray'
+                              assign sw = '#8E8E8A'
+                            when 'neon yellow'
+                              assign sw = '#DFFF1F'
+                            when 'mixed', 'mixed socks'
+                              assign sw = 'linear-gradient(135deg,#1F1F1C 50%,#F7F5F0 50%)'
+                            when 'black socks'
+                              assign sw = '#1F1F1C'
+                            when 'orange'
+                              assign sw = '#E07B39'
+                          endcase
+                          if value.swatch.color
+                            assign sw = value.swatch.color
+                          endif
+                        -%}
+                        <button type="button" class="vo-btn" data-opt-index="{{ forloop.parentloop.index0 }}" data-value="{{ value | escape }}" aria-pressed="{% if value == option.selected_value %}true{% else %}false{% endif %}" aria-label="{{ option.name | escape }}: {{ value | escape }}">
+                          {%- if vtype == 'colour' and sw != blank -%}<span class="vo-sw" style="--sw:{{ sw }}" aria-hidden="true"></span>{%- endif -%}
+                          <span class="vo-txt"><span class="vo-main">{{ v_main | escape }}</span>{%- if v_sub != blank -%}<span class="vo-sub">{{ v_sub | escape }}</span>{%- endif -%}</span>
+                        </button>
+                      {%- endfor -%}
+                    </div>
+                  </fieldset>
+                {%- endfor -%}
+                <script type="application/json" data-variants>
+                  [
+                    {%- for v in product.variants -%}
+                      {"id": {{ v.id }}, "options": {{ v.options | json }}, "available": {{ v.available | json }}, "price": {{ v.price | money | json }}, "compare": {% if v.compare_at_price > v.price %}{{ v.compare_at_price | money | json }}{% else %}null{% endif %}, "media": {{ v.featured_media.id | default: 0 }}}{% unless forloop.last %},{% endunless %}
+                    {%- endfor -%}
+                  ]
+                </script>
+              </div>
+            {%- endunless -%}
+          {%- when 'buy_buttons' -%}
+            <div {{ block.shopify_attributes }}>
+              {%- form 'product', product, id: form_id, novalidate: 'novalidate', data-product-form: '' -%}
+                <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+                <div class="buy-row">
+                  {%- if block.settings.show_quantity -%}
+                    <div class="qty" data-qty>
+                      <button type="button" data-step="-1" aria-label="{{ 'cart.decrease' | t }}">−</button>
+                      <label class="sr-only" for="qty-{{ section.id }}">{{ 'products.quantity' | t }}</label>
+                      <input id="qty-{{ section.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+                      <button type="button" data-step="1" aria-label="{{ 'cart.increase' | t }}">+</button>
+                    </div>
+                  {%- endif -%}
+                  <button type="submit" class="btn2" data-add-btn{% unless current.available %} disabled{% endunless %}>
+                    <span data-add-label>{%- if current.available -%}{{ 'products.add_to_bag' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}</span>
+                  </button>
+                </div>
+                {%- if block.settings.show_dynamic_checkout -%}<div style="margin-top:10px">{{ form | payment_button }}</div>{%- endif -%}
+                <p class="pdp-err" role="alert" data-form-error></p>
+              {%- endform -%}
+            </div>
+          {%- when 'delivery' -%}
+            <div class="pdp-trust" {{ block.shopify_attributes }}>
+              {%- if block.settings.line_1 != blank -%}<p class="pdp-note" style="margin:0"><svg><use href="#i-truck"/></svg>{{ block.settings.line_1 | replace: '[days]', days | replace: '[country]', country }}</p>{%- endif -%}
+              {%- if block.settings.line_2 != blank -%}<p class="pdp-note" style="margin:0"><svg><use href="#i-return"/></svg>{{ block.settings.line_2 | replace: '[days]', days | replace: '[country]', country }}</p>{%- endif -%}
+              {%- if block.settings.line_3 != blank -%}<p class="pdp-note" style="margin:0"><svg><use href="#i-lock"/></svg>{{ block.settings.line_3 }}</p>{%- endif -%}
+            </div>
+          {%- when 'description' -%}
+            {%- if product.description != blank -%}
+              {%- if block.settings.collapsed -%}
+                <details class="acc" {{ block.shopify_attributes }}><summary>{{ block.settings.heading | escape }} <span>+</span></summary><div class="rte">{{ product.description }}</div></details>
+              {%- else -%}
+                <div class="rte" {{ block.shopify_attributes }}>{{ product.description }}</div>
+              {%- endif -%}
+            {%- endif -%}
+          {%- when 'collapsible' -%}
+            <details class="acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+              <summary>{{ block.settings.heading | escape }} <span>+</span></summary>
+              <div class="rte">{{ block.settings.content }}{% if block.settings.page != blank %}{{ block.settings.page.content }}{% endif %}</div>
+            </details>
+          {%- when 'set_upsell' -%}
+            {%- liquid
+              assign set_p = block.settings.set_product
+              if set_p == blank
+                for t in product.tags
+                  if t contains 'set:'
+                    assign set_handle = t | remove: 'set:' | strip
+                    assign set_p = all_products[set_handle]
+                    break
+                  endif
+                endfor
+              endif
+            -%}
+            {%- if set_p != blank and set_p.id != product.id -%}
+              {%- liquid
+                assign set_compare = set_p.compare_at_price | default: 0
+                assign set_price = set_p.price | money
+                assign set_save = ''
+                if set_compare > set_p.price
+                  assign set_save = set_compare | minus: set_p.price | money
+                endif
+              -%}
+              <a class="gx-pdp-set" href="{{ set_p.url }}" {{ block.shopify_attributes }}>
+                <span class="gx-pdp-set-i" aria-hidden="true"><svg><use href="#i-layers"/></svg></span>
+                <span>
+                  <b>{{ 'gym.pdp.set_kicker' | t }}</b>
+                  <span>{%- if set_save != blank -%}{{ 'gym.pdp.set_text' | t: title: set_p.title, price: set_price, save: set_save }}{%- else -%}{{ 'gym.pdp.set_text_nosave' | t: title: set_p.title }}{%- endif -%}</span>
+                </span>
+                <span class="gx-pdp-set-go">{{ 'gym.pdp.view' | t }} →</span>
+              </a>
+            {%- endif -%}
+          {%- when 'size_chart' -%}
+            <details class="acc" {{ block.shopify_attributes }}{% if block.settings.open %} open{% endif %}>
+              <summary>{{ block.settings.heading | escape }} <span>+</span></summary>
+              <div class="rte">{% render 'gym-size-chart', product: product %}</div>
+            </details>
+          {%- when '@app' -%}
+            {% render block %}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="lx-sticky-buy" data-lx-sticky-buy data-form="{{ form_id }}" aria-hidden="true">
+    <div class="lx-sticky-buy-in">
+      <span class="lx-sticky-img">{%- if product.featured_media -%}{{ product.featured_media | image_url: width: 120 | image_tag: alt: '', loading: 'lazy', widths: '60, 120', sizes: '60px' }}{%- endif -%}</span>
+      <span class="lx-sticky-txt"><span class="lx-sticky-name">{{ product.title | escape }}</span><span class="lx-sticky-price" data-lx-sticky-price>{{ current.price | money }}</span></span>
+      <button type="button" class="lx-btn lx-sticky-btn" tabindex="-1" data-lx-sticky-add{% unless current.available %} disabled{% endunless %}><span>{{ 'gym.lux.sticky_add' | t }}</span><i aria-hidden="true">→</i></button>
+    </div>
+  </div>
+</section>
+<script>
+  (function () {
+    var g = document.currentScript.previousElementSibling.querySelector('[data-gallery]');
+    if (!g) return;
+    var stage = g.querySelector('[data-media-list]');
+    var frames = [].slice.call(stage.querySelectorAll('[data-media-id]'));
+    var thumbs = [].slice.call(g.querySelectorAll('[data-thumb]'));
+    var swipe = function () { return stage.scrollWidth > stage.clientWidth + 4; };
+    function syncThumbs(id) {
+      thumbs.forEach(function (t) {
+        var on = t.dataset.thumb === String(id);
+        t.classList.toggle('is-active', on);
+        if (on) { t.setAttribute('aria-current', 'true'); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else t.removeAttribute('aria-current');
+      });
+    }
+    function show(id, scroll) {
+      frames.forEach(function (f) { f.classList.toggle('is-active', f.dataset.mediaId === String(id)); });
+      syncThumbs(id);
+      var f = stage.querySelector('[data-media-id="' + id + '"]');
+      if (scroll && f && swipe()) stage.scrollTo({ left: f.offsetLeft - stage.offsetLeft, behavior: 'smooth' });
+    }
+    if (!frames.some(function (f) { return f.classList.contains('is-active'); }) && frames[0]) show(frames[0].dataset.mediaId);
+    thumbs.forEach(function (t) { t.addEventListener('click', function () { show(t.dataset.thumb, true); }); });
+    // keep thumbnails in sync when the variant picker switches the image
+    new MutationObserver(function () {
+      var a = stage.querySelector('.pc-frame.is-active');
+      if (a) syncThumbs(a.dataset.mediaId);
+    }).observe(stage, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    // mobile swipe: highlight the thumbnail of the image in view
+    var t0;
+    stage.addEventListener('scroll', function () {
+      clearTimeout(t0);
+      t0 = setTimeout(function () {
+        if (!swipe()) return;
+        var i = Math.round(stage.scrollLeft / stage.clientWidth);
+        var f = frames[Math.min(i, frames.length - 1)];
+        if (f && !f.classList.contains('is-active')) show(f.dataset.mediaId, false);
+      }, 80);
+    }, { passive: true });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Product information",
+  "tag": "div",
+  "settings": [
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "color", "id": "btn_bg", "label": "Button background"},
+    {"type": "color", "id": "btn_fg", "label": "Button text"},
+    {"type": "color", "id": "btn_hover", "label": "Button hover background"},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    { "type": "@app" },
+    { "type": "category", "name": "Category label", "limit": 1, "settings": [{ "type": "paragraph", "content": "Uses metafield custom.category, product type, or first collection." }] },
+    { "type": "title", "name": "Title", "limit": 1, "settings": [] },
+    { "type": "price", "name": "Price", "limit": 1, "settings": [] },
+    { "type": "benefit", "name": "Benefit (metafield)", "limit": 1, "settings": [{ "type": "paragraph", "content": "Shows metafield custom.benefit." }] },
+    { "type": "text", "name": "Text", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Thoughtfully selected for everyday living.</p>" }] },
+    { "type": "variant_picker", "name": "Variant picker", "limit": 1, "settings": [] },
+    {
+      "type": "buy_buttons", "name": "Buy buttons", "limit": 1,
+      "settings": [
+        { "type": "checkbox", "id": "show_quantity", "label": "Show quantity selector", "default": true },
+        { "type": "checkbox", "id": "show_dynamic_checkout", "label": "Show dynamic checkout buttons", "default": true }
+      ]
+    },
+    {
+      "type": "delivery", "name": "Delivery info", "limit": 1,
+      "settings": [
+        { "type": "text", "id": "line_1", "label": "Line 1", "default": "Delivery in [days] business days to [country]", "info": "[days] and [country] are filled per visitor." },
+        { "type": "text", "id": "line_2", "label": "Line 2", "default": "Easy returns" },
+        { "type": "text", "id": "line_3", "label": "Line 3", "default": "Secure checkout" }
+      ]
+    },
+    { "type": "description", "name": "Description", "limit": 1, "settings": [{ "type": "checkbox", "id": "collapsed", "label": "Show as accordion", "default": true }, { "type": "text", "id": "heading", "label": "Accordion heading", "default": "Description" }] },
+    {
+      "type": "set_upsell", "name": "Complete the set", "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Shows the matching set. Uses the product chosen here, or a product tag like set:gym-set." },
+        { "type": "product", "id": "set_product", "label": "Set product (optional)" }
+      ]
+    },
+    {
+      "type": "size_chart", "name": "Size guide", "limit": 1,
+      "settings": [
+        { "type": "paragraph", "content": "Chart is picked from product tags: women, men, socks or one-size." },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Size guide" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    },
+    {
+      "type": "collapsible", "name": "Accordion",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Delivery & returns" },
+        { "type": "richtext", "id": "content", "label": "Content", "default": "<p>Tracked delivery on every order. See our shipping and returns policies for details.</p>" },
+        { "type": "page", "id": "page", "label": "Page content" },
+        { "type": "checkbox", "id": "open", "label": "Open by default", "default": false }
+      ]
+    }
+  ]
+}
+{% endschema %}

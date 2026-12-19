@@ -1,0 +1,67 @@
+{%- assign s = section.settings -%}
+<section class="sec-pad{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap">
+    <div class="page-head" style="padding-top:0">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h1 class="h1">{{ 'search.title' | t }}</h1>
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-page-form" style="margin-top:24px">
+        <label for="search-page-q" class="sr-only">{{ 'search.label' | t }}</label>
+        <input id="search-page-q" class="input" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ settings.search_placeholder | escape }}">
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="btn2" type="submit">{{ 'search.submit' | t }}</button>
+      </form>
+      {%- if search.performed -%}
+        <p class="lede">{%- if search.results_count == 0 -%}{{ 'search.no_results_for' | t: terms: search.terms }}{%- else -%}{{ 'search.results_for' | t: count: search.results_count, terms: search.terms }}{%- endif -%}</p>
+      {%- endif -%}
+    </div>
+    {%- if search.performed -%}
+      {%- paginate search.results by s.per_page -%}
+        {%- assign products = search.results | where: 'object_type', 'product' -%}
+        {%- if products.size > 0 -%}
+          <div class="pgrid">
+            {%- for item in products -%}{% render 'product-card', product: item, index: forloop.index0, heading: 'h2' %}{%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- assign others = search.results | where: 'object_type', 'article' -%}
+        {%- assign pages = search.results | where: 'object_type', 'page' -%}
+        {%- assign others = others | concat: pages -%}
+        {%- if others.size > 0 -%}
+          <div class="result-list">
+            {%- for item in others -%}<a class="result" href="{{ item.url }}"><div><div>{{ item.title | escape }}</div><div class="meta">{{ item.content | strip_html | truncate: 120 }}</div></div></a>{%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- render 'pagination', paginate: paginate -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search results",
+  "tag": "div",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Find it fast" },
+    { "type": "range", "id": "per_page", "label": "Results per page", "min": 8, "max": 48, "step": 4, "default": 20 },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ]
+}
+{% endschema %}

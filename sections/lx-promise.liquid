@@ -1,0 +1,39 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-promise{% render 'section-classes' %}" aria-label="{{ s.label | escape }}">
+  <div class="lx-wrap">
+    <ul class="lx-promise-row">
+      {%- for block in section.blocks -%}
+        <li class="lx-promise-item" data-lx-reveal style="--d:{{ forloop.index0 | times: 0.08 }}s" {{ block.shopify_attributes }}>
+          <span class="lx-promise-i" aria-hidden="true"><svg><use href="#i-{{ block.settings.icon }}"/></svg></span>
+          <span class="lx-promise-t">{{ block.settings.title | escape }}</span>
+          <span class="lx-promise-d">{{ block.settings.text | escape }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe promise strip",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    { "type": "text", "id": "label", "label": "Accessible label", "default": "Why shop Pikletly" },
+    { "type": "header", "content": "Visibility" },
+    { "type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false },
+    { "type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false },
+    { "type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "limit": 4, "settings": [
+      { "type": "select", "id": "icon", "label": "Icon", "default": "truck", "options": [
+        { "value": "truck", "label": "Delivery" }, { "value": "ruler", "label": "Size guide" }, { "value": "layers", "label": "Sets" },
+        { "value": "lock", "label": "Secure" }, { "value": "return", "label": "Returns" }, { "value": "bolt", "label": "Bolt" }, { "value": "globe", "label": "Globe" } ] },
+      { "type": "text", "id": "title", "label": "Title", "default": "Tracked delivery" },
+      { "type": "text", "id": "text", "label": "Text", "default": "To Australia and the US." }
+    ] }
+  ],
+  "presets": [{ "name": "Luxe promise strip" }]
+}
+{% endschema %}

@@ -1,0 +1,20 @@
+{% doc %}
+  Renders the store logo image (theme setting, falling back to the bundled transparent Pikletly logo).
+
+  @param {string} [loading] - Image loading strategy, defaults to eager
+  @param {number} [height] - Rendered height in px used for srcset sizing
+
+  @example
+  {% render 'logo', height: 62 %}
+{% enddoc %}
+{%- liquid
+  assign h = height | default: 62
+  assign w2 = h | times: 3
+  assign alt = settings.logo_alt | default: shop.name
+-%}
+{%- if settings.logo != blank -%}
+  {{ settings.logo | image_url: height: w2 | image_tag: alt: alt, loading: loading }}
+{%- else -%}
+  <img src="{{ 'pikletly-logo.png' | asset_url }}" alt="{{ alt | escape }}" width="700" height="684" loading="{{ loading | default: 'eager' }}" decoding="async">
+{%- endif -%}
+

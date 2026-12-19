@@ -1,0 +1,77 @@
+{%- liquid
+  assign s = section.settings
+  capture free_cents
+    render 'market-info', field: 'free_cents'
+  endcapture
+  assign free_cents = free_cents | plus: 0
+  capture country
+    render 'market-info', field: 'country'
+  endcapture
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+-%}
+<aside class="drawer right" id="cartDrawer" aria-label="{{ 'cart.title' | t }}" aria-hidden="true" data-cart-drawer data-cart-count="{{ cart.item_count }}">
+  <div class="drawer-head"><div class="drawer-title" style="font-size:1.5rem">{{ s.title | escape }}</div><button class="icon-btn" type="button" aria-label="{{ 'cart.close' | t }}" data-close><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body" data-cart-part="body">
+    {%- if settings.cart_show_progress and free_cents > 0 -%}
+      {%- liquid
+        assign left = free_cents | minus: cart.total_price
+        assign pct = cart.total_price | times: 100 | divided_by: free_cents | at_most: 100
+      -%}
+      <p class="meta" style="margin:12px 0 0">
+        {%- if left > 0 -%}{%- assign left_money = left | money_without_trailing_zeros -%}{{ 'cart.free_left' | t: amount: left_money, country: country }}{%- else -%}{{ 'cart.free_unlocked' | t: country: country }}{%- endif -%}
+      </p>
+      <div class="progress" aria-hidden="true"><i style="width:{{ pct }}%"></i></div>
+    {%- endif -%}
+    <div data-lines>
+      {%- for item in cart.items -%}
+        <div class="cart-line">
+          <a href="{{ item.url }}" class="ph{% cycle ' moss', ' clay', '', ' dusk' %}" style="aspect-ratio:1">{% if item.image %}{{ item.image | image_url: width: 160, height: 160 | image_tag: alt: item.product.title, loading: 'lazy' }}{% endif %}</a>
+          <div>
+            <a href="{{ item.url }}"><strong style="font-weight:500">{{ item.product.title | escape }}</strong></a>
+            <div class="meta">
+              {%- unless item.product.has_only_default_variant -%}
+                {%- for o in item.options_with_values -%}{{ o.name }} {{ o.value }} · {% endfor -%}
+              {%- endunless -%}
+              {%- for d in item.line_level_discount_allocations -%}{{ d.discount_application.title }} · {% endfor -%}
+              {{ 'cart.qty' | t }} {{ item.quantity }}
+            </div>
+            <span class="qty-mini" role="group" aria-label="{{ 'cart.quantity_for' | t: title: item.product.title }}">
+              <button type="button" data-qty-key="{{ item.key }}" data-qty="{{ item.quantity | minus: 1 }}" aria-label="{{ 'cart.decrease' | t }}">−</button>
+              <span>{{ item.quantity }}</span>
+              <button type="button" data-qty-key="{{ item.key }}" data-qty="{{ item.quantity | plus: 1 }}" aria-label="{{ 'cart.increase' | t }}">+</button>
+            </span>
+            <button class="meta rm" type="button" data-qty-key="{{ item.key }}" data-qty="0">{{ 'cart.remove' | t }}</button>
+          </div>
+          <span>{{ item.final_line_price | money }}</span>
+        </div>
+      {%- else -%}
+        <p class="empty">{{ s.empty_text | escape }}<br><a href="{{ settings.cart_empty_link | default: routes.all_products_collection_url }}" class="link" data-close>{{ s.empty_link_label | escape }}</a></p>
+      {%- endfor -%}
+    </div>
+  </div>
+  <div class="drawer-foot" data-cart-part="foot">
+    <div style="display:flex;justify-content:space-between;margin-bottom:4px"><span>{{ 'cart.subtotal' | t }}</span><strong style="font-weight:500">{{ cart.total_price | money }}</strong></div>
+    <p class="meta" style="margin:0 0 14px">{{ s.note | replace: '[days]', days }}</p>
+    <form action="{{ routes.cart_url }}" method="post">
+      <button type="submit" name="checkout" class="btn" style="width:100%"{% if cart.item_count == 0 %} disabled{% endif %}>{{ 'cart.checkout' | t }}</button>
+    </form>
+    {%- if s.show_cart_link -%}<p style="text-align:center;margin:10px 0 0"><a class="link meta" href="{{ routes.cart_url }}">{{ 'cart.view' | t }}</a></p>{%- endif -%}
+  </div>
+</aside>
+
+{% schema %}
+{
+  "name": "Cart drawer",
+  "tag": "div",
+  "class": "cart-drawer-section",
+  "settings": [
+    { "type": "text", "id": "title", "label": "Heading", "default": "Your bag" },
+    { "type": "text", "id": "note", "label": "Delivery note", "info": "[days] shows the delivery estimate for the visitor's country.", "default": "Arrives in [days] business days · Taxes calculated at checkout" },
+    { "type": "text", "id": "empty_text", "label": "Empty bag text", "default": "Your bag is empty." },
+    { "type": "text", "id": "empty_link_label", "label": "Empty bag link label", "default": "Explore the collection →" },
+    { "type": "checkbox", "id": "show_cart_link", "label": "Show “View bag” link", "default": false }
+  ]
+}
+{% endschema %}

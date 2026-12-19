@@ -1,0 +1,38 @@
+{% doc %}
+  Outputs the bundled @font-face rules and the global design tokens (colours, fonts, spacing) as CSS custom properties.
+
+  @example
+  {% render 'css-variables' %}
+{% enddoc %}
+{%- liquid
+  assign heading_stack = settings.font_heading_stack
+  assign body_stack = settings.font_body_stack
+  if settings.use_font_library
+    assign heading_stack = settings.font_heading.family | append: ', ' | append: settings.font_heading.fallback_families
+    assign body_stack = settings.font_body.family | append: ', ' | append: settings.font_body.fallback_families
+  endif
+  assign line_alpha = settings.line_opacity | divided_by: 100.0
+-%}
+{% style %}
+  @font-face{font-family:"Anton";src:url({{ 'anton-latin.woff2' | asset_url }}) format("woff2");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Inter";src:url({{ 'inter-latin.woff2' | asset_url }}) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+  {%- if settings.use_font_library %}
+    {{ settings.font_heading | font_face: font_display: 'swap' }}
+    {{ settings.font_body | font_face: font_display: 'swap' }}
+    {{ settings.font_body | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
+  {%- endif %}
+  {{ settings.font_accent | font_face: font_display: 'swap' }}
+  :root{
+    --accent-serif:{{ settings.font_accent.family }},{{ settings.font_accent.fallback_families }};
+    --ink:{{ settings.color_ink }};--oat:{{ settings.color_oat }};--linen:{{ settings.color_linen }};
+    --moss:{{ settings.color_moss }};--clay:{{ settings.color_clay }};--stone:{{ settings.color_stone }};
+    --line:{{ settings.color_stone | color_modify: 'alpha', line_alpha }};
+    --serif:{{ heading_stack }};--sans:{{ body_stack }};
+    --max:{{ settings.page_width }}px;--radius:{{ settings.radius }}px;--radius-sm:10px;
+    --sec:50px;--margin:{{ settings.margin_mobile }}px;--gap:16px;--head-gap:28px;
+    --body-scale:{{ settings.body_scale | divided_by: 100.0 }};
+  }
+  @media (min-width:768px){:root{--sec:60px;--margin:{{ settings.margin_tablet }}px;--gap:20px;--head-gap:36px}}
+  @media (min-width:1025px){:root{--sec:80px;--margin:{{ settings.margin_desktop }}px;--gap:24px;--head-gap:44px}}
+  html{font-size:calc(100% * var(--body-scale))}
+{% endstyle %}

@@ -1,0 +1,74 @@
+{{ 'about.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<section class="ab ab-proc block{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap ab-proc-g">
+    <div class="ab-media ab-proc-media reveal">
+      {%- if s.image != blank -%}
+        {{ s.image | image_url: width: 1200 | image_tag: class: 'ab-img', loading: 'lazy', sizes: '(min-width: 900px) 44vw, 92vw', widths: '500, 800, 1200' }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'ab-ph' }}
+      {%- endif -%}
+      {%- if s.card_title != blank -%}
+        <div class="ab-proc-card"><b>{{ s.card_title | escape }}</b><span>{{ s.card_text | escape }}</span></div>
+      {%- endif -%}
+    </div>
+    <div class="reveal">
+      {%- if s.eyebrow != blank -%}<p class="ab-eb">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      <h2 class="ab-h2">{{ s.heading | escape }}</h2>
+      {%- if s.text != blank -%}<p class="ab-proc-intro">{{ s.text | strip_html }}</p>{%- endif -%}
+      <ol class="ab-steps">
+        {%- for block in section.blocks -%}
+          <li class="ab-step" {{ block.shopify_attributes }}>
+            <span class="ab-step-n" aria-hidden="true">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+            <div>
+              <h3>{{ block.settings.title | escape }}</h3>
+              <p>{{ block.settings.text | escape }}</p>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About: process",
+  "tag": "div",
+  "class": "ab-sec",
+  "max_blocks": 6,
+  "settings": [
+    {"type": "image_picker", "id": "image", "label": "Image"},
+    {"type": "text", "id": "card_title", "label": "Image card title", "default": "Small collection. High standard."},
+    {"type": "text", "id": "card_text", "label": "Image card text", "default": "Every product passes the same careful checks before it joins Pikletly."},
+    {"type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Our approach"},
+    {"type": "text", "id": "heading", "label": "Heading", "default": "How we choose every product"},
+    {"type": "richtext", "id": "text", "label": "Intro text"},
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 120},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 64},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 64},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "blocks": [
+    {"type": "step", "name": "Step", "settings": [
+      {"type": "text", "id": "title", "label": "Title", "default": "Step"},
+      {"type": "textarea", "id": "text", "label": "Text"}
+    ]}
+  ],
+  "enabled_on": {"templates": ["page"]},
+  "presets": [{"name": "About: process", "blocks": [{"type": "step"}, {"type": "step"}, {"type": "step"}]}]
+}
+{% endschema %}

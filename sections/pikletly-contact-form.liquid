@@ -1,0 +1,110 @@
+<section id="pik-contact-form-{{ section.id }}" class="pik-contact-form" aria-label="{{ section.settings.accessible_label | escape }}">
+  <div id="pik-contact-form" class="pik-contact-container pik-contact-form__grid">
+    <div class="pik-contact-form__panel">
+      <p class="pik-contact-form__eyebrow"><span>{{ section.settings.eyebrow | escape }}</span></p>
+      <h2>{{ section.settings.heading | escape }}</h2>
+      <p class="pik-contact-form__intro">{{ section.settings.intro | escape }}</p>
+      {% assign contact_form_id = 'PikContactForm-' | append: section.id %}
+      {% form 'contact', id: contact_form_id, class: 'pik-contact-form__fields' %}
+        {% if form.posted_successfully? %}
+          <p class="pik-contact-form__success" role="status" aria-live="polite">{{ section.settings.success_message | escape }}</p>
+        {% endif %}
+        {% if form.errors %}
+          <div class="pik-contact-form__errors" role="alert" aria-live="assertive">
+            <p>{{ section.settings.error_message | escape }}</p>
+            {{ form.errors | default_errors }}
+          </div>
+        {% endif %}
+        <label class="pik-contact-visually-hidden" for="PikContactName-{{ section.id }}">{{ section.settings.name_placeholder | escape }}</label>
+        <input id="PikContactName-{{ section.id }}" type="text" name="contact[name]" placeholder="{{ section.settings.name_placeholder | escape }}" autocomplete="name" value="{{ form.name | escape }}" required>
+        <label class="pik-contact-visually-hidden" for="PikContactEmail-{{ section.id }}">{{ section.settings.email_placeholder | escape }}</label>
+        <input id="PikContactEmail-{{ section.id }}" type="email" name="contact[email]" placeholder="{{ section.settings.email_placeholder | escape }}" autocomplete="email" value="{{ form.email | escape }}" required>
+        <label class="pik-contact-visually-hidden" for="PikContactMessage-{{ section.id }}">{{ section.settings.message_placeholder | escape }}</label>
+        <textarea id="PikContactMessage-{{ section.id }}" name="contact[body]" placeholder="{{ section.settings.message_placeholder | escape }}" rows="5" required>{{ form.body | escape }}</textarea>
+        <button class="pik-contact-form__submit" type="submit" aria-label="{{ section.settings.button_label | escape }}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none"><path d="M3 6.5h18v12H3z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4 8 8 6 8-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          {{ section.settings.button_label | escape }} <span aria-hidden="true">→</span>
+        </button>
+      {% endform %}
+    </div>
+    <div class="pik-contact-form__photo">
+      {% if section.settings.contact_image != blank %}
+        {{ section.settings.contact_image | image_url: width: 1500 | image_tag: class: 'pik-contact-form__image', widths: '500, 700, 950, 1200, 1500', sizes: '(min-width: 901px) 50vw, 100vw', loading: 'lazy', alt: section.settings.image_alt }}
+      {% else %}
+        <img class="pik-contact-form__image" src="{{ 'contact-chair-reference.png' | asset_url }}" alt="{{ section.settings.image_alt | escape }}" loading="lazy" width="469" height="446">
+      {% endif %}
+      <div class="pik-contact-form__note">
+        <span>{{ section.settings.handwritten_text | escape }}</span>
+        <svg aria-hidden="true" viewBox="0 0 160 25"><path d="M5 18C47 2 110 2 155 12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% style %}
+  {{ section.settings.handwritten_font | font_face: font_display: 'swap' }}
+  #pik-contact-form-{{ section.id }} { --pik-contact-hand-font: {{ section.settings.handwritten_font.family }}, cursive; }
+{% endstyle %}
+
+<style>
+  #pik-contact-form-{{ section.id }} { padding: 0 0 28px; background: #151517; color: #CACACA; }
+  #pik-contact-form { scroll-margin-top: 24px; }
+  #pik-contact-form-{{ section.id }} .pik-contact-container { width: min(calc(100% - 68px), 1280px); margin: 0 auto; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__panel { box-sizing: border-box; min-height: 445px; padding: 20px 16px 20px 36px; border: 1px solid #edece3; border-radius: 14px; background: #FBFAF5; animation: pik-contact-left-{{ section.id }} .65s ease both; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__eyebrow { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 5px; font: 700 13px/1.4 Inter, sans-serif; letter-spacing: .04em; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__eyebrow::before, #pik-contact-form-{{ section.id }} .pik-contact-form__eyebrow::after { width: 14px; height: 1px; background: currentColor; content: ""; }
+  #pik-contact-form-{{ section.id }} h2 { margin: 0; color: #CACACA; font: 700 34px/1.2 Inter, sans-serif; letter-spacing: -.035em; text-transform: none; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__intro { margin: 4px 0 10px; color: #CDCDCD; font: 400 15px/1.4 Inter, sans-serif; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__fields { display: grid; gap: 9px; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__success, #pik-contact-form-{{ section.id }} .pik-contact-form__errors { grid-column: 1 / -1; margin: 0; border-radius: 12px; padding: 10px 12px; font: 500 12px/1.4 Inter, sans-serif; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__success { border: 1px solid #2E2E33; background: #161618; color: #CACACA; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__errors { border: 1px solid #b75b4b; background: #151517; color: #C0C0C0; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__errors p { margin: 0; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__errors ul { margin: 6px 0 0; padding-left: 18px; }
+  #pik-contact-form-{{ section.id }} input, #pik-contact-form-{{ section.id }} textarea { box-sizing: border-box; display: block; width: 100%; min-width: 0; border: 1px solid #2E2E33; border-radius: 13px; padding: 0 13px; background: #141416; color: #CACACA; font: 400 12px/1.4 Inter, sans-serif; }
+  #pik-contact-form-{{ section.id }} input { height: 42px; }
+  #pik-contact-form-{{ section.id }} textarea { height: 112px; padding-top: 11px; resize: none; }
+  #pik-contact-form-{{ section.id }} input::placeholder, #pik-contact-form-{{ section.id }} textarea::placeholder { color: #B6B6B6; opacity: 1; }
+  #pik-contact-form-{{ section.id }} input:focus, #pik-contact-form-{{ section.id }} textarea:focus { outline: 2px solid #2F5233; outline-offset: 2px; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__submit { display: flex; width: 100%; height: 43px; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: #1D1D1F; color: #fff; font: 600 12px/1 Inter, sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__submit:hover { background: #1F1F21; transform: translateY(-2px); }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__submit svg { width: 18px; height: 18px; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__photo { position: relative; min-width: 0; height: 445px; overflow: hidden; border-radius: 14px; background: #EEF1E4; animation: pik-contact-right-{{ section.id }} .65s ease both; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{ section.settings.image_position }}; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__note { position: absolute; top: 8%; right: 7%; display: grid; width: min(45%, 190px); justify-items: center; color: #CACACA; transform: rotate(-8deg); pointer-events: none; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__note span { font: 400 40px/.95 var(--pik-contact-hand-font); text-align: center; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__note svg { width: 84%; height: auto; margin-top: 6px; }
+  #pik-contact-form-{{ section.id }} .pik-contact-visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }
+  @keyframes pik-contact-left-{{ section.id }} { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes pik-contact-right-{{ section.id }} { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: translateX(0); } }
+  @media (max-width: 900px) { #pik-contact-form-{{ section.id }} .pik-contact-form__grid { grid-template-columns: 1fr; } #pik-contact-form-{{ section.id }} .pik-contact-form__panel { height: auto; min-height: 445px; } #pik-contact-form-{{ section.id }} .pik-contact-form__photo { height: 360px; } }
+  @media (max-width: 767px) { #pik-contact-form-{{ section.id }} { padding-bottom: 14px; } #pik-contact-form-{{ section.id }} .pik-contact-container { width: calc(100% - 32px); } #pik-contact-form-{{ section.id }} .pik-contact-form__panel { min-height: 0; padding: 22px 18px; } #pik-contact-form-{{ section.id }} .pik-contact-form__photo { height: 300px; } #pik-contact-form-{{ section.id }} .pik-contact-form__submit { height: 48px; } #pik-contact-form-{{ section.id }} .pik-contact-form__note span { font-size: 34px; } }
+  @media (prefers-reduced-motion: reduce) { #pik-contact-form-{{ section.id }} .pik-contact-form__panel, #pik-contact-form-{{ section.id }} .pik-contact-form__photo { animation: none; } #pik-contact-form-{{ section.id }} .pik-contact-form__submit { transition: none; } }
+</style>
+
+{% schema %}
+{
+  "name": "Pikletly contact form UI",
+  "settings": [
+    { "type": "text", "id": "accessible_label", "label": "Accessible label", "default": "Send us a message" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "SEND US A MESSAGE" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Drop Us a Line" },
+    { "type": "textarea", "id": "intro", "label": "Intro text", "default": "Fill out the form below and we’ll get back to you as soon as possible." },
+    { "type": "text", "id": "name_placeholder", "label": "Name placeholder", "default": "Your Name *" },
+    { "type": "text", "id": "email_placeholder", "label": "Email placeholder", "default": "Your Email *" },
+    { "type": "text", "id": "message_placeholder", "label": "Message placeholder", "default": "Your Message *" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Send Message" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thanks for contacting us. We’ll get back to you as soon as possible." },
+    { "type": "text", "id": "error_message", "label": "Error message", "default": "There was a problem sending your message. Please review the errors below." },
+    { "type": "image_picker", "id": "contact_image", "label": "Chair photograph" },
+    { "type": "text", "id": "image_alt", "label": "Chair image alt text", "default": "Cream armchair with a green cushion and a leafy plant" },
+    { "type": "text", "id": "handwritten_text", "label": "Handwritten note", "default": "We’re here to help!" },
+    { "type": "font_picker", "id": "handwritten_font", "label": "Handwritten font", "default": "caveat_n4" },
+    { "type": "select", "id": "image_position", "label": "Chair image position", "options": [
+      { "value": "center center", "label": "Center" }, { "value": "right center", "label": "Right" }, { "value": "center 35%", "label": "Center high" }
+    ], "default": "center center" }
+  ],
+  "presets": [{ "name": "Pikletly contact form UI" }]
+}
+{% endschema %}

@@ -1,0 +1,65 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "Header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Free shipping over $50 · Save up to $4.99 with matching sets",
+        "show_free": false,
+        "link": "/collections/sets"
+      }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "feat_1": {
+          "type": "feature",
+          "settings": {
+            "tag": "Hero product",
+            "title": "Seamless High-Waist Leggings",
+            "cta": "Shop now",
+            "link": "/products/seamless-high-waist-leggings"
+          }
+        },
+        "feat_2": {
+          "type": "feature",
+          "settings": {
+            "tag": "Bundle & save",
+            "title": "Matching sets from $29.99",
+            "cta": "Shop sets",
+            "link": "/collections/sets"
+          }
+        }
+      },
+      "block_order": [
+        "feat_1",
+        "feat_2"
+      ],
+      "settings": {
+        "menu": "main-menu",
+        "drawer_menu": "mobile-extra-links",
+        "mega_cats_label": "Shop by category",
+        "mega_all_label": "Shop all activewear",
+        "mega_empty_text": "New training gear landing soon.",
+        "foot_1": "Tracked delivery in [days] business days",
+        "foot_2": "Free shipping over $50",
+        "foot_3": "Size guide on every product",
+        "mega_products": 8
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

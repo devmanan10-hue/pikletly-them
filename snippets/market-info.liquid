@@ -1,0 +1,44 @@
+{% doc %}
+  Returns per-country delivery information for the visitor's current Shopify Market country,
+  using theme settings "Delivery & markets" (defaults + per-country overrides).
+
+  @param {string} field - One of: days, free_cents, free_money, country
+
+  @example
+  {% render 'market-info', field: 'days' %}
+{% enddoc %}
+{%- liquid
+  assign iso = localization.country.iso_code | upcase
+  assign out_days = settings.delivery_days
+  assign out_free = settings.free_shipping_threshold | default: 0
+  assign out_country = localization.country.name
+  assign rows = settings.market_overrides | newline_to_br | split: '<br />'
+  for row in rows
+    assign parts = row | strip_newlines | split: '|'
+    assign code = parts[0] | strip | upcase
+    if code == iso
+      assign d = parts[1] | strip
+      if d != blank
+        assign out_days = d
+      endif
+      assign f = parts[2] | strip
+      if f != blank
+        assign out_free = f | plus: 0
+      endif
+      assign c = parts[3] | strip
+      if c != blank
+        assign out_country = c
+      endif
+    endif
+  endfor
+  case field
+    when 'days'
+      echo out_days
+    when 'free_cents'
+      echo out_free | times: 100 | round
+    when 'free_money'
+      echo out_free | times: 100 | round | money_without_trailing_zeros
+    when 'country'
+      echo out_country
+  endcase
+-%}

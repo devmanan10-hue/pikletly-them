@@ -1,0 +1,547 @@
+{%- comment -%}
+  Navigation is 100% driven by Shopify Admin › Content › Menus:
+  - Desktop menu (default "main-menu"): top-level items. Items with sub-links open a mega menu (or a dropdown).
+  - Mega menu: level-2 links = categories (left column). Each category panel shows its level-3 links,
+    or, when the category links to a collection, that collection's products.
+  - Mobile drawer: same menu (+ optional extra links menu).
+  Theme blocks only add optional images (feature cards, category image overrides).
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign features = section.blocks | where: 'type', 'feature'
+  assign overrides = section.blocks | where: 'type', 'menu_image'
+  capture days
+    render 'market-info', field: 'days'
+  endcapture
+  assign cur = localization.country.currency
+  assign first_mega = nil
+  assign first_mega_index = 0
+  assign mega_urls = ''
+  for link in s.menu.links
+    if link.links.size > 0 and s.submenu_style == 'mega'
+      assign first_mega = link
+      assign first_mega_index = forloop.index
+      assign mega_urls = link.links | map: 'url' | join: '|' | prepend: '|' | append: '|'
+      break
+    endif
+  endfor
+-%}
+<header class="header" id="header" data-header style="{% render 'section-vars' %}{% if s.header_bg != blank %}--header-bg:{{ s.header_bg | color_modify: 'alpha', 0.94 }};{% endif %}--logo-h:{{ s.logo_height }}px;--logo-h-m:{{ s.logo_height_mobile }}px">
+  <div class="wrap header-inner">
+    <div class="left-utils">
+      <button class="icon-btn" type="button" aria-label="{{ 'header.open_menu' | t }}" aria-controls="menuDrawer" aria-expanded="false" data-open="menuDrawer"><svg><use href="#i-menu"/></svg></button>
+    </div>
+    <div class="h-mid">
+      <a href="{{ routes.root_url }}" class="logo" aria-label="{{ 'header.home' | t: shop: shop.name }}">{% render 'logo', height: s.logo_height %}</a>
+      <nav aria-label="{{ 'header.main_nav' | t }}">
+        <ul class="nav">
+          {%- for link in s.menu.links -%}
+            <li>
+              {%- if link.links.size > 0 and s.submenu_style == 'mega' -%}
+                <button class="nav-link" type="button" aria-expanded="false" aria-controls="mega-{{ forloop.index }}" data-mega-btn>{{ link.title | escape }}</button>
+              {%- elsif link.links.size > 0 -%}
+                <a class="nav-link" href="{{ link.url }}" aria-haspopup="true"{% if link.current or link.child_active %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                <ul class="nav-drop">
+                  {%- for child in link.links -%}
+                    <li><a href="{{ child.url }}"{% if child.current %} aria-current="page"{% endif %}>{{ child.title | escape }}</a></li>
+                    {%- for grand in child.links -%}<li><a href="{{ grand.url }}" style="padding-left:34px;color:var(--stone)">{{ grand.title | escape }}</a></li>{%- endfor -%}
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                <a class="nav-link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    </div>
+    <div class="utils">
+      {%- if s.show_market and localization.available_countries.size > 0 -%}
+        <div class="market-wrap">
+          <button class="market" type="button" aria-label="{{ 'header.change_country' | t }}" aria-expanded="false" aria-controls="marketPop" data-market-btn><span class="market-flag" data-flag-iso="{{ localization.country.iso_code }}"></span> <span>{{ cur.iso_code }} {{ cur.symbol }}</span></button>
+          <div class="market-pop" id="marketPop" data-market-pop>
+            {%- form 'localization', id: 'HeaderCountryForm' -%}
+              {%- for c in localization.available_countries -%}
+                <button type="submit" name="country_code" value="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} aria-current="true"{% endif %}><span><span data-flag-iso="{{ c.iso_code }}"></span> {{ c.name }}</span><span class="meta">{{ c.currency.iso_code }} {{ c.currency.symbol }}</span></button>
+              {%- endfor -%}
+            {%- endform -%}
+          </div>
+        </div>
+      {%- endif -%}
+      {%- if s.show_search -%}
+        <button class="icon-btn" type="button" aria-label="{{ 'search.title' | t }}" data-open-search><svg><use href="#i-search"/></svg></button>
+      {%- endif -%}
+      {%- if s.show_account and shop.customer_accounts_enabled -%}
+        <a class="icon-btn" href="{{ routes.account_url }}" aria-label="{{ 'header.account' | t }}"><svg><use href="#i-user"/></svg></a>
+      {%- endif -%}
+      {%- if settings.cart_type == 'drawer' -%}
+        <button class="icon-btn" type="button" aria-label="{{ 'cart.count' | t: count: cart.item_count }}" aria-controls="cartDrawer" aria-expanded="false" data-open="cartDrawer" id="cartBtn">
+      {%- else -%}
+        <a class="icon-btn" href="{{ routes.cart_url }}" aria-label="{{ 'cart.count' | t: count: cart.item_count }}" id="cartBtn">
+      {%- endif -%}
+        <svg><use href="#i-bag"/></svg><span class="count" data-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      {%- if settings.cart_type == 'drawer' -%}</button>{%- else -%}</a>{%- endif -%}
+    </div>
+  </div>
+
+  {%- if s.submenu_style == 'mega' -%}
+    {%- for top in s.menu.links -%}
+      {%- if top.links.size > 0 -%}
+        {%- liquid
+          assign mm_label = s.mega_cats_label
+          if top.title contains 'activity' or top.title contains 'Activity'
+            assign mm_label = top.title
+          endif
+        -%}
+        <div class="mega" id="mega-{{ forloop.index }}" role="region" aria-label="{{ top.title | escape }}" data-mega>
+          <div class="wrap mm">
+            <nav class="mm-cats" aria-label="{{ mm_label | escape }}">
+              <p class="mm-label">{{ mm_label | escape }}</p>
+              {%- for child in top.links -%}
+                <a class="mm-cat{% if forloop.first %} is-active{% endif %}" href="{{ child.url }}" data-cat="{{ forloop.parentloop.index }}-{{ forloop.index }}" style="--i:{{ forloop.index0 }}">
+                  <span class="mm-thumb">{%- render 'menu-image', link: child, overrides: overrides, width: 120, height: 120 -%}</span>
+                  <span class="mm-cat-txt"><span class="mm-cat-name">{{ child.title | escape }}</span><span class="mm-cat-count">
+                    {%- if child.type == 'collection_link' -%}{{ 'collections.products_count' | t: count: child.object.products_count }}{%- elsif child.links.size > 0 -%}{{ 'header.links_count' | t: count: child.links.size }}{%- endif -%}
+                  </span></span>
+                  <svg class="mm-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+              {%- endfor -%}
+              {%- if s.mega_all_label != blank -%}
+                <a class="mm-all" href="{{ top.url }}">{{ s.mega_all_label | escape }} <span aria-hidden="true">→</span></a>
+              {%- endif -%}
+            </nav>
+            <div class="mm-panels">
+              {%- for child in top.links -%}
+                <div class="mm-panel{% if forloop.first %} is-active{% endif %}" data-panel="{{ forloop.parentloop.index }}-{{ forloop.index }}">
+                  <div class="mm-panel-head"><p class="mm-label">{{ child.title | escape }}</p><a href="{{ child.url }}" class="mm-viewall">{{ 'general.view_all' | t }} <span aria-hidden="true">→</span></a></div>
+                  <ul class="mm-list">
+                    {%- if child.links.size > 0 -%}
+                      {%- for grand in child.links -%}
+                        <li style="--i:{{ forloop.index0 }}"><a href="{{ grand.url }}"><span class="mm-pthumb">{%- render 'menu-image', link: grand, overrides: overrides, width: 120, height: 150 -%}</span><span class="mm-ptxt"><span class="mm-pname">{{ grand.title | escape }}</span>
+                          {%- if grand.type == 'product_link' -%}<span class="mm-pprice">{{ grand.object.price | money }}</span>{%- elsif grand.type == 'collection_link' -%}<span class="mm-pprice">{{ 'collections.products_count' | t: count: grand.object.products_count }}</span>{%- endif -%}
+                        </span></a></li>
+                      {%- endfor -%}
+                    {%- elsif child.type == 'collection_link' and child.object.products_count > 0 -%}
+                      {%- for p in child.object.products limit: s.mega_products -%}
+                        <li style="--i:{{ forloop.index0 }}"><a href="{{ p.url }}"><span class="mm-pthumb">{% if p.featured_media %}{{ p.featured_media | image_url: width: 120, height: 150 | image_tag: alt: '', loading: 'lazy' }}{% endif %}</span><span class="mm-ptxt"><span class="mm-pname">{{ p.title | escape }}</span><span class="mm-pprice">{{ p.price | money }}</span></span></a></li>
+                      {%- endfor -%}
+                    {%- else -%}
+                      <li style="--i:0"><p class="mm-empty">{{ s.mega_empty_text | escape }}</p></li>
+                    {%- endif -%}
+                  </ul>
+                </div>
+              {%- endfor -%}
+            </div>
+            <div class="mm-feature">
+              {%- for f in features limit: 2 -%}
+                <a class="mm-fcard" href="{{ f.settings.link | default: top.url }}" {{ f.shopify_attributes }}>
+                  {%- liquid
+                    assign f_img = f.settings.image
+                    if f_img == blank and f.settings.link != blank
+                      assign f_handle = f.settings.link | split: '/' | last | split: '?' | first
+                      if f.settings.link contains '/products/'
+                        assign f_img = all_products[f_handle].featured_media
+                      elsif f.settings.link contains '/collections/'
+                        assign f_img = collections[f_handle].featured_image | default: collections[f_handle].products.first.featured_media
+                      endif
+                    endif
+                  -%}
+                  {%- if f_img -%}{{ f_img | image_url: width: 600 | image_tag: alt: '', loading: 'lazy', widths: '300, 450, 600', sizes: '17vw' }}{%- endif -%}
+                  <span class="mm-fshade"></span>
+                  <span class="mm-fbody"><span class="mm-ftag">{{ f.settings.tag | escape }}</span><span class="mm-ftitle">{{ f.settings.title | escape }}</span><span class="mm-fcta">{{ f.settings.cta | escape }} <span aria-hidden="true">→</span></span></span>
+                </a>
+              {%- endfor -%}
+            </div>
+          </div>
+          {%- if s.show_mega_foot -%}
+            <div class="mm-foot"><div class="wrap mm-foot-in">
+              {%- if s.foot_1 != blank -%}<span><svg><use href="#i-truck"/></svg>{{ s.foot_1 | replace: '[days]', days }}</span>{%- endif -%}
+              {%- if s.foot_2 != blank -%}<span><svg><use href="#i-check"/></svg>{{ s.foot_2 | escape }}</span>{%- endif -%}
+              {%- if s.foot_3 != blank -%}<span><svg><use href="#i-return"/></svg>{{ s.foot_3 | escape }}</span>{%- endif -%}
+              {%- if s.foot_link_label != blank -%}<a href="{{ s.foot_link | default: '#' }}">{{ s.foot_link_label | escape }}</a>{%- endif -%}
+            </div></div>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+</header>
+
+{%- comment -%} Mobile / tablet menu drawer (moved to <body> by theme.js so it sits above the sticky header) {%- endcomment -%}
+<aside class="drawer left" id="menuDrawer" aria-label="{{ 'header.menu' | t }}" aria-hidden="true" data-portal>
+  <div class="drawer-head"><span class="logo" style="justify-self:start">{% render 'logo', height: s.logo_height_mobile, loading: 'lazy' %}</span><button class="icon-btn" type="button" aria-label="{{ 'header.close_menu' | t }}" data-close><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer-body">
+    {%- if first_mega and s.drawer_show_tiles -%}
+      <p class="md-label">{{ s.mega_cats_label | escape }}</p>
+      <div class="md-cats">
+        {%- for child in first_mega.links -%}
+          <a class="md-cat" href="{{ child.url }}">{%- render 'menu-image', link: child, overrides: overrides, width: 300, height: 300 -%}<span>{{ child.title | escape }}</span></a>
+        {%- endfor -%}
+      </div>
+      <p class="md-label">{{ s.drawer_products_label | escape }}</p>
+    {%- endif -%}
+    <ul class="m-nav">
+      {%- for link in s.menu.links -%}
+        {%- if link.links.size > 0 -%}
+          {%- if forloop.index == first_mega_index and s.drawer_show_tiles -%}
+            {%- comment -%} Mega item: one accordion per category, listing its sub-links or collection products {%- endcomment -%}
+            {%- for child in link.links -%}
+              <li><details><summary>{{ child.title | escape }} <span>+</span></summary><ul class="sub">
+                {%- if child.links.size > 0 -%}
+                  {%- for grand in child.links -%}<li><a href="{{ grand.url }}">{{ grand.title | escape }}</a></li>{%- endfor -%}
+                {%- elsif child.type == 'collection_link' -%}
+                  {%- for p in child.object.products limit: s.mega_products -%}<li><a href="{{ p.url }}">{{ p.title | escape }}</a></li>{%- endfor -%}
+                {%- endif -%}
+                <li><a href="{{ child.url }}">{{ 'general.view_all' | t }} →</a></li>
+              </ul></details></li>
+            {%- endfor -%}
+          {%- else -%}
+            <li><details><summary>{{ link.title | escape }} <span>+</span></summary><ul class="sub">
+              {%- for child in link.links -%}
+                <li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>
+                {%- for grand in child.links -%}<li><a href="{{ grand.url }}" style="padding-left:16px;color:var(--stone)">{{ grand.title | escape }}</a></li>{%- endfor -%}
+              {%- endfor -%}
+              <li><a href="{{ link.url }}">{{ 'general.view_all' | t }} →</a></li>
+            </ul></details></li>
+          {%- endif -%}
+        {%- else -%}
+          {%- comment -%} Skip top-level links already listed as mega menu categories above {%- endcomment -%}
+          {%- assign needle = '|' | append: link.url | append: '|' -%}
+          {%- unless s.drawer_show_tiles and mega_urls contains needle -%}
+            <li><a href="{{ link.url }}" data-close>{{ link.title | escape }}</a></li>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- for link in s.drawer_menu.links -%}
+        {%- if link.links.size > 0 -%}
+          <li><details><summary>{{ link.title | escape }} <span>+</span></summary><ul class="sub">
+            {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title | escape }}</a></li>{%- endfor -%}
+          </ul></details></li>
+        {%- else -%}
+          <li><a href="{{ link.url }}" data-close>{{ link.title | escape }}</a></li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+  <div class="drawer-foot">
+    {%- if s.show_market and localization.available_countries.size > 0 -%}
+      {%- form 'localization', id: 'DrawerCountryForm' -%}
+        <label class="meta" for="mMarket" style="display:block">{{ 'general.country_currency' | t }}</label>
+        <select id="mMarket" class="select" name="country_code" data-autosubmit>
+          {%- for c in localization.available_countries -%}
+            <option value="{{ c.iso_code }}" data-flag-iso="{{ c.iso_code }}"{% if c.iso_code == localization.country.iso_code %} selected{% endif %}>{{ c.name }} · {{ c.currency.iso_code }} {{ c.currency.symbol }}</option>
+          {%- endfor -%}
+        </select>
+      {%- endform -%}
+    {%- endif -%}
+    <p class="meta" style="margin:14px 0 0">
+      {%- if s.drawer_contact != blank -%}{{ s.drawer_contact | escape }}{%- endif -%}
+      {%- if shop.customer_accounts_enabled %}{% if s.drawer_contact != blank %} · {% endif %}<a href="{{ routes.account_url }}">{{ 'header.account' | t }}</a>{% endif -%}
+    </p>
+  </div>
+</aside>
+
+{%- if s.show_search -%}
+  <div class="search" id="search" role="dialog" aria-modal="true" aria-label="{{ 'search.title' | t }}" data-portal data-search>
+    <div class="wrap">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="search-bar">
+        <svg width="22" height="22" aria-hidden="true"><use href="#i-search"/></svg>
+        <label for="q" class="sr-only">{{ 'search.label' | t }}</label>
+        <input id="q" type="search" name="q" placeholder="{{ settings.search_placeholder | escape }}" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="results" aria-autocomplete="list" data-search-input>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button class="icon-btn" type="button" aria-label="{{ 'search.close' | t }}" data-close-search><svg><use href="#i-x"/></svg></button>
+      </form>
+      {%- assign chips = settings.search_popular | split: ',' -%}
+      {%- if chips.size > 0 -%}
+        <div class="chips" data-chips><span class="meta" style="width:100%">{{ settings.search_popular_label | escape }}</span>
+          {%- for chip in chips -%}{%- assign c = chip | strip -%}{%- if c != blank -%}<button class="chip" type="button">{{ c | escape }}</button>{%- endif -%}{%- endfor -%}
+        </div>
+      {%- endif -%}
+      <div class="results" id="results" role="listbox" data-results></div>
+      <p class="sr-only" aria-live="polite" data-live></p>
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Header",
+  "tag": "div",
+  "class": "header-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Logo"
+    },
+    {
+      "type": "paragraph",
+      "content": "Upload the logo in Theme settings › Logo & favicon."
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "Logo height (desktop)",
+      "min": 24,
+      "max": 76,
+      "step": 1,
+      "unit": "px",
+      "default": 62
+    },
+    {
+      "type": "range",
+      "id": "logo_height_mobile",
+      "label": "Logo height (mobile)",
+      "min": 20,
+      "max": 56,
+      "step": 1,
+      "unit": "px",
+      "default": 46
+    },
+    {
+      "type": "header",
+      "content": "Navigation"
+    },
+    {
+      "type": "paragraph",
+      "content": "Edit labels, links and sub-menus in Shopify Admin › Content › Menus. Items with sub-links become the mega menu: level-2 links are the categories, level-3 links (or the products of a linked collection) fill each category panel."
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Main menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "select",
+      "id": "submenu_style",
+      "label": "Items with sub-links open as",
+      "options": [
+        {
+          "value": "mega",
+          "label": "Mega menu"
+        },
+        {
+          "value": "dropdown",
+          "label": "Dropdown"
+        }
+      ],
+      "default": "mega"
+    },
+    {
+      "type": "text",
+      "id": "mega_cats_label",
+      "label": "Mega menu categories heading",
+      "default": "Shop by category"
+    },
+    {
+      "type": "range",
+      "id": "mega_products",
+      "label": "Products shown per collection category",
+      "min": 2,
+      "max": 10,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "text",
+      "id": "mega_all_label",
+      "label": "“Shop all” link label",
+      "default": "Shop all products",
+      "info": "Links to the URL of the top-level menu item."
+    },
+    {
+      "type": "text",
+      "id": "mega_empty_text",
+      "label": "Empty category text",
+      "default": "New products arriving soon."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_mega_foot",
+      "label": "Show mega menu info bar",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "foot_1",
+      "label": "Info bar item 1",
+      "info": "[days] shows the delivery estimate for the visitor's country.",
+      "default": "Delivery in [days] business days"
+    },
+    {
+      "type": "text",
+      "id": "foot_2",
+      "label": "Info bar item 2",
+      "default": "Tracked on every order"
+    },
+    {
+      "type": "text",
+      "id": "foot_3",
+      "label": "Info bar item 3",
+      "default": "Easy returns"
+    },
+    {
+      "type": "text",
+      "id": "foot_link_label",
+      "label": "Info bar link label",
+      "default": "Track your order →"
+    },
+    {
+      "type": "url",
+      "id": "foot_link",
+      "label": "Info bar link"
+    },
+    {
+      "type": "header",
+      "content": "Mobile & tablet menu drawer"
+    },
+    {
+      "type": "checkbox",
+      "id": "drawer_show_tiles",
+      "label": "Show category tiles for the mega menu item",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "drawer_products_label",
+      "label": "Products heading",
+      "default": "Browse products"
+    },
+    {
+      "type": "link_list",
+      "id": "drawer_menu",
+      "label": "Extra links menu",
+      "info": "Shown below the main menu, e.g. Everyday Favourites, About Us, Track Your Order."
+    },
+    {
+      "type": "text",
+      "id": "drawer_contact",
+      "label": "Contact text",
+      "default": "hello@pikletly.com"
+    },
+    {
+      "type": "header",
+      "content": "Utilities"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_market",
+      "label": "Show country / currency selector",
+      "default": true,
+      "info": "Countries come from Settings › Markets."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search",
+      "label": "Show search",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_account",
+      "label": "Show account icon",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Header colours"
+    },
+    {
+      "type": "color",
+      "id": "header_bg",
+      "label": "Header background",
+      "info": "Shown at 94% opacity with blur, as in the design."
+    },
+    {
+      "type": "header",
+      "content": "Section colours"
+    },
+    {
+      "type": "paragraph",
+      "content": "Leave a colour empty to use the design default."
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text"
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum content width",
+      "min": 800,
+      "max": 1800,
+      "step": 20,
+      "unit": "px",
+      "default": 1320
+    }
+  ],
+  "blocks": [
+    {
+      "type": "feature",
+      "name": "Mega menu feature card",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "tag",
+          "label": "Tag",
+          "default": "Everyday favourite"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "RainReady Dog Coat"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Link label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    },
+    {
+      "type": "menu_image",
+      "name": "Menu item image",
+      "settings": [
+        {
+          "type": "paragraph",
+          "content": "Optional. Collections and products linked in the menu use their own image automatically; use this to set or replace the image for any menu item."
+        },
+        {
+          "type": "text",
+          "id": "menu_title",
+          "label": "Menu item title (exact match)",
+          "default": "Pet Essentials"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

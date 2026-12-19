@@ -1,0 +1,104 @@
+{%- liquid
+  assign s = section.settings
+  assign words = s.text | split: ' '
+-%}
+<section class="lx lx-manifesto{% render 'section-classes' %}" aria-label="{{ s.kicker | escape }}">
+  <div class="lx-wrap">
+    <p class="lx-kicker" data-lx-reveal>{{ s.kicker | escape }}</p>
+    <p class="lx-manifesto-text" data-lx-scrub>
+      {%- for w in words -%}
+        {%- if w == '[img1]' or w == '[img2]' -%}
+          {%- if w == '[img1]' -%}{%- assign pic = s.image_1 -%}{%- assign fb = 'lx-texture.webp' -%}{%- else -%}{%- assign pic = s.image_2 -%}{%- assign fb = 'lx-p4.webp' -%}{%- endif -%}
+          <span class="lx-chip" aria-hidden="true">{% render 'lx-img', image: pic, asset: fb, alt: '', sizes: '200px' %}</span>
+        {%- else -%}
+          <span class="lx-w">{{ w | escape }}</span>
+        {%- endif %} {% endfor -%}
+    </p>
+    <div class="lx-manifesto-foot" data-lx-reveal>
+      <span class="lx-sign"><em class="lx-serif">{{ s.signature | escape }}</em></span>
+      {%- if s.link_label != blank -%}<a class="lx-link" href="{{ s.link | default: '/pages/about-us' }}">{{ s.link_label | escape }} <i aria-hidden="true">→</i></a>{%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Luxe manifesto",
+  "tag": "div",
+  "class": "lx-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Label",
+      "default": "(The philosophy)"
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Statement",
+      "info": "Words light up as visitors scroll. Use [img1] and [img2] to place the two small images inside the text.",
+      "default": "We make fewer things [img1] and make them properly. Training gear with the cut of tailoring, the stretch to move and the quiet confidence [img2] to wear anywhere."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Inline image 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Inline image 2"
+    },
+    {
+      "type": "text",
+      "id": "signature",
+      "label": "Signature",
+      "default": "The Pikletly studio"
+    },
+    {
+      "type": "text",
+      "id": "link_label",
+      "label": "Link label",
+      "default": "Our story"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "Link"
+    },
+    {
+      "type": "header",
+      "content": "Visibility"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_mobile",
+      "label": "Hide on mobile",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_tablet",
+      "label": "Hide on tablet",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_desktop",
+      "label": "Hide on desktop",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "Luxe manifesto"
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

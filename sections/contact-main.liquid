@@ -1,0 +1,133 @@
+{%- liquid
+  assign s = section.settings
+  assign topics = s.topics | newline_to_br | split: '<br />'
+  assign phone_href = settings.contact_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')'
+  assign wa = settings.contact_whatsapp | remove: ' ' | remove: '-' | remove: '+' | remove: '(' | remove: ')'
+-%}
+<section class="sec-pad ct{% render 'section-classes' %}" style="{% render 'section-vars' %}">
+  <div class="wrap ct-grid">
+    <div class="ct-info">
+      {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
+      {%- if s.heading != blank -%}<h2 class="h2">{{ s.heading | escape }}</h2>{%- endif -%}
+      {%- if s.text != blank -%}<div class="ct-lede rte">{{ s.text }}</div>{%- endif -%}
+
+      <ul class="ct-cards">
+        {%- if settings.contact_email != blank -%}
+          <li><a class="ct-card" href="mailto:{{ settings.contact_email }}">
+            <span class="ct-ic" aria-hidden="true">{% render 'contact-icon', name: 'mail' %}</span>
+            <span class="ct-body"><span class="ct-k">{{ 'contact.email_us' | t }}</span><span class="ct-v">{{ settings.contact_email | escape }}</span>{%- if s.email_note != blank -%}<span class="ct-note">{{ s.email_note | escape }}</span>{%- endif -%}</span>
+            <span class="ct-go" aria-hidden="true">→</span>
+          </a></li>
+        {%- endif -%}
+        {%- if settings.contact_phone != blank -%}
+          <li><a class="ct-card" href="tel:{{ phone_href }}">
+            <span class="ct-ic" aria-hidden="true">{% render 'contact-icon', name: 'phone' %}</span>
+            <span class="ct-body"><span class="ct-k">{{ 'contact.call_us' | t }}</span><span class="ct-v">{{ settings.contact_phone | escape }}</span>{%- if s.phone_note != blank -%}<span class="ct-note">{{ s.phone_note | escape }}</span>{%- endif -%}</span>
+            <span class="ct-go" aria-hidden="true">→</span>
+          </a></li>
+        {%- endif -%}
+        {%- if wa != blank -%}
+          <li><a class="ct-card" href="https://wa.me/{{ wa }}" target="_blank" rel="noopener">
+            <span class="ct-ic" aria-hidden="true">{% render 'contact-icon', name: 'chat' %}</span>
+            <span class="ct-body"><span class="ct-k">{{ 'contact.whatsapp' | t }}</span><span class="ct-v">{{ settings.contact_whatsapp | escape }}</span></span>
+            <span class="ct-go" aria-hidden="true">→</span>
+          </a></li>
+        {%- endif -%}
+        {%- if settings.contact_hours != blank -%}
+          <li><div class="ct-card">
+            <span class="ct-ic" aria-hidden="true">{% render 'contact-icon', name: 'clock' %}</span>
+            <span class="ct-body"><span class="ct-k">{{ 'contact.hours' | t }}</span><span class="ct-v">{{ settings.contact_hours | escape }}</span></span>
+          </div></li>
+        {%- endif -%}
+      </ul>
+      {%- if settings.contact_response != blank -%}<p class="ct-resp"><span class="pgh-badge-dot" aria-hidden="true"></span>{{ settings.contact_response | escape }}</p>{%- endif -%}
+
+      {%- if s.help_menu != blank and s.help_menu.links.size > 0 -%}
+        <div class="ct-help">
+          <p class="ct-help-h">{{ s.help_heading | default: s.help_menu.title | escape }}</p>
+          <ul>
+            {%- for link in s.help_menu.links -%}<li><a href="{{ link.url }}">{{ link.title | escape }} <span aria-hidden="true">→</span></a></li>{%- endfor -%}
+          </ul>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="ct-form-wrap" id="contact-form">
+      {%- if s.form_heading != blank -%}<h2 class="ct-form-h">{{ s.form_heading | escape }}</h2>{%- endif -%}
+      {%- if s.form_text != blank -%}<p class="ct-form-p">{{ s.form_text | escape }}</p>{%- endif -%}
+      {%- form 'contact', class: 'ct-form', id: 'ContactForm' -%}
+        {%- if form.posted_successfully? -%}
+          <div class="form-ok ct-ok" role="status" tabindex="-1"><svg aria-hidden="true"><use href="#i-check"/></svg><span>{{ s.success | escape }}</span></div>
+        {%- endif -%}
+        {%- if form.errors -%}<div class="form-bad" role="alert">{{ form.errors | default_errors }}</div>{%- endif -%}
+        <div class="ct-row">
+          <label class="ct-f"><span>{{ 'contact.name' | t }} *</span><input type="text" name="contact[name]" autocomplete="name" required value="{{ form.name }}"></label>
+          <label class="ct-f"><span>{{ 'contact.email' | t }} *</span><input type="email" name="contact[email]" autocomplete="email" required spellcheck="false" autocapitalize="off" value="{{ form.email }}"></label>
+        </div>
+        <div class="ct-row">
+          <label class="ct-f"><span>{{ 'contact.phone' | t }}</span><input type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}"></label>
+          <label class="ct-f"><span>{{ 'contact.order_number' | t }}</span><input type="text" name="contact[{{ 'contact.order_number' | t }}]" placeholder="#1001"></label>
+        </div>
+        {%- if topics.size > 0 and s.topics != blank -%}
+          <label class="ct-f"><span>{{ 'contact.topic' | t }}</span>
+            <select name="contact[{{ 'contact.topic' | t }}]">
+              {%- for t in topics -%}{%- assign tt = t | strip -%}{%- if tt != blank -%}<option>{{ tt | escape }}</option>{%- endif -%}{%- endfor -%}
+            </select>
+          </label>
+        {%- endif -%}
+        <label class="ct-f"><span>{{ 'contact.message' | t }} *</span><textarea name="contact[body]" rows="6" required>{{ form.body }}</textarea></label>
+        <div class="ct-submit">
+          <button type="submit" class="btn2">{{ 'contact.send' | t }} <span aria-hidden="true">→</span></button>
+          {%- if s.privacy_note != blank -%}<p class="ct-priv">{{ s.privacy_note }}</p>{%- endif -%}
+        </div>
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact details & form",
+  "tag": "div",
+  "settings": [
+    { "type": "paragraph", "content": "Email, phone, WhatsApp, hours and response time are edited in Theme settings › Contact information, so they stay the same everywhere on the site. Empty details are hidden." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Contact details" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Talk to our team" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "email_note", "label": "Email note" },
+    { "type": "text", "id": "phone_note", "label": "Phone note" },
+    { "type": "header", "content": "Quick help" },
+    { "type": "link_list", "id": "help_menu", "label": "Menu", "info": "Edit these links in Shopify Admin › Content › Menus." },
+    { "type": "text", "id": "help_heading", "label": "Heading", "info": "Leave empty to use the menu title." },
+    { "type": "header", "content": "Form" },
+    { "type": "text", "id": "form_heading", "label": "Heading", "default": "Send us a message" },
+    { "type": "text", "id": "form_text", "label": "Text" },
+    { "type": "textarea", "id": "topics", "label": "Topics", "info": "One per line. Leave empty to hide the topic field." },
+    { "type": "inline_richtext", "id": "privacy_note", "label": "Privacy note" },
+    { "type": "text", "id": "success", "label": "Success message", "default": "Thanks for getting in touch. We'll get back to you as soon as we can." },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "color", "id": "btn_bg", "label": "Button background"},
+    {"type": "color", "id": "btn_fg", "label": "Button text"},
+    {"type": "color", "id": "btn_hover", "label": "Button hover background"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 96},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 72},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 40},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 56},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
+  ],
+  "presets": [{ "name": "Contact details & form" }]
+}
+{% endschema %}

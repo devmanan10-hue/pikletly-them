@@ -1,0 +1,83 @@
+{%- assign s = section.settings -%}
+<section class="lx lx-acta{% render 'section-classes' %}" aria-labelledby="lxa-{{ section.id }}">
+  <div class="lx-wrap">
+    <div class="lx-acta-panel" data-lx-reveal>
+      <div class="lx-acta-copy">
+        {%- if s.kicker != blank -%}<p class="lx-kicker">{{ s.kicker | escape }}</p>{%- endif -%}
+        <h2 id="lxa-{{ section.id }}" class="lx-display lx-acta-title">{{ s.heading | escape }} <em class="lx-serif">{{ s.heading_serif | escape }}</em></h2>
+        {%- if s.text != blank -%}<div class="lx-acta-text">{{ s.text }}</div>{%- endif -%}
+        {%- if s.btn_label != blank -%}
+          <div class="lx-btns"><a class="lx-btn" data-lx-magnet href="{{ s.btn_link | default: routes.all_products_collection_url }}"><span>{{ s.btn_label | escape }}</span><i aria-hidden="true">→</i></a></div>
+        {%- endif -%}
+      </div>
+      <nav class="lx-acta-links" aria-label="{{ s.links_label | escape }}">
+        {%- if s.links_label != blank -%}<p class="lx-acta-label">{{ s.links_label | escape }}</p>{%- endif -%}
+        {%- for block in section.blocks -%}
+          {%- assign c = block.settings.collection -%}
+          {%- assign t = block.settings.title | default: c.title -%}
+          <a class="lx-acta-row" href="{{ c.url | default: block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+            <span class="lx-acta-thumb">{%- assign im = c.featured_image | default: c.products.first.featured_media -%}{%- if im -%}{{ im | image_url: width: 160, height: 160 | image_tag: alt: '', loading: 'lazy' }}{%- endif -%}</span>
+            <span class="lx-acta-rt"><span class="lx-acta-rn">{{ t | escape }}</span>{%- if block.settings.text != blank -%}<span class="lx-acta-rd">{{ block.settings.text | escape }}</span>{%- endif -%}</span>
+            <span class="lx-acta-arrow" aria-hidden="true">→</span>
+          </a>
+        {%- endfor -%}
+      </nav>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .lx-acta-panel{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,96px);align-items:center;padding:clamp(32px,5vw,88px);border:1px solid var(--lx-line);border-radius:clamp(20px,2vw,32px);background:radial-gradient(120% 120% at 0% 0%,#1a1a1a 0%,#0e0e0e 55%,#0a0a0a 100%)}
+  .lx-acta-copy{display:grid;gap:clamp(20px,2.2vw,30px);justify-items:start}
+  .lx-acta-copy .lx-kicker{margin:0}
+  .lx-acta-title:not(#_):not(#__){margin:0;font-size:clamp(2.8rem,1.6rem + 4.4vw,6.4rem)!important;line-height:.98!important}
+  .lx-acta-title em{display:block}
+  .lx-acta-text{color:var(--lx-soft);max-width:44ch;line-height:1.7}
+  .lx-acta-text p{margin:0}
+  .lx-acta-links{display:grid}
+  .lx-acta-label{margin:0 0 10px;font:500 .68rem/1.4 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--lx-mute)}
+  .lx-acta-row{display:grid;grid-template-columns:64px 1fr auto;align-items:center;gap:18px;padding:16px 0;border-top:1px solid var(--lx-line);color:var(--lx-fg);text-decoration:none}
+  .lx-acta-row:last-child{border-bottom:1px solid var(--lx-line)}
+  .lx-acta-thumb{width:64px;height:64px;border-radius:14px;overflow:hidden;background:#161616}
+  .lx-acta-thumb img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .5s,transform .8s var(--lx-ease)}
+  .lx-acta-rt{display:grid;gap:4px}
+  .lx-acta-rn{font:400 clamp(1.5rem,1.1rem + 1vw,2.2rem)/1 var(--lx-display);text-transform:uppercase;transition:transform .6s var(--lx-ease)}
+  .lx-acta-rd{font-size:.88rem;color:var(--lx-mute)}
+  .lx-acta-arrow{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--lx-line);transition:background .4s,color .4s,transform .6s var(--lx-ease)}
+  .lx-acta-row:hover .lx-acta-thumb img{filter:none;transform:scale(1.08)}
+  .lx-acta-row:hover .lx-acta-rn{transform:translateX(8px)}
+  .lx-acta-row:hover .lx-acta-arrow{background:var(--lx-fg);color:#0A0A0A;transform:rotate(-45deg)}
+  @media (max-width:1024px){.lx-acta-panel{grid-template-columns:1fr}}
+  @media (max-width:767px){.lx-acta-panel{padding:28px 20px}.lx-acta-row{grid-template-columns:52px 1fr auto;gap:14px}.lx-acta-thumb{width:52px;height:52px}.lx-acta-arrow{width:38px;height:38px}}
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Luxe where-to-start",
+  "tag": "div",
+  "enabled_on": { "templates": ["page"] },
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Label", "default": "(Start here)" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Start with" },
+    { "type": "text", "id": "heading_serif", "label": "Second line (italic serif)", "default": "one set" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "btn_label", "label": "Button", "default": "Shop the collection" },
+    { "type": "url", "id": "btn_link", "label": "Button link" },
+    { "type": "text", "id": "links_label", "label": "Links label", "default": "Where to start" }
+  ],
+  "blocks": [
+    {
+      "type": "link",
+      "name": "Collection link",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Leave empty to use the collection title." },
+        { "type": "text", "id": "text", "label": "Short description" },
+        { "type": "url", "id": "link", "label": "Link if no collection" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Luxe where-to-start", "blocks": [{ "type": "link" }, { "type": "link" }, { "type": "link" }] }]
+}
+{% endschema %}

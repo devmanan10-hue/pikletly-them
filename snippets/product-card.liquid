@@ -1,0 +1,120 @@
+{% doc %}
+  Product card from the Pikletly design (.pc). Shows hover image, badge, quick add (single variant)
+  or a "Choose size" sheet (multi-variant), category, benefit, price and option count.
+
+  @param {product} product - The product to render
+  @param {number} [index] - Position in the grid, used for the placeholder tone and stagger
+  @param {string} [heading] - Heading tag for the product title (h2 on collection and search grids, h3 under a section heading)
+
+  @example
+  {% render 'product-card', product: product, index: forloop.index0 %}
+{% enddoc %}
+{%- liquid
+  assign idx = index | default: 0
+  assign t = idx | modulo: 4
+  case t
+    when 0
+      assign tone = 'moss'
+    when 1
+      assign tone = 'clay'
+    when 2
+      assign tone = ''
+    else
+      assign tone = 'dusk'
+  endcase
+
+  assign size_opt = nil
+  for o in product.options_with_values
+    assign on = o.name | downcase
+    if on == 'size' or on == 'sizes'
+      assign size_opt = o
+      break
+    endif
+  endfor
+
+  assign badge = product.metafields.custom.badge.value
+  if badge == blank
+    for tag in product.tags
+      if tag contains 'badge:'
+        assign badge = tag | split: ':' | last | strip
+        break
+      endif
+    endfor
+  endif
+  if product.available == false
+    assign badge = 'products.sold_out' | t
+  elsif badge == blank and product.compare_at_price > product.price
+    assign badge = 'products.sale' | t
+  endif
+
+  assign benefit = product.metafields.custom.benefit.value
+  if benefit == blank
+    assign benefit = product.description | strip_html | truncate: 110
+  endif
+
+  assign category = product.metafields.custom.category.value
+  if category == blank
+    assign category = product.type
+  endif
+  if category == blank
+    assign category = product.collections.first.title
+  endif
+
+  assign guide = product.metafields.custom.size_guide.value
+  assign variant = product.selected_or_first_available_variant
+-%}
+<article class="pc reveal in" style="--i:{{ idx | modulo: 5 }}">
+  <div class="pc-frame ph {{ tone }}">
+    <a href="{{ product.url }}" class="pc-media" tabindex="-1" aria-hidden="true">
+      {%- if product.featured_media -%}
+        {{ product.featured_media | image_url: width: 800 | image_tag: class: 'pc-img', alt: '', loading: 'lazy', widths: '300, 400, 600, 800', sizes: '(min-width:1280px) 20vw, (min-width:1025px) 25vw, (min-width:768px) 33vw, 50vw' }}
+      {%- endif -%}
+      {%- if settings.card_hover_image and product.media.size > 1 -%}
+        {{ product.media[1] | image_url: width: 800 | image_tag: class: 'pc-img2', alt: '', loading: 'lazy', widths: '300, 400, 600, 800', sizes: '(min-width:1280px) 20vw, (min-width:1025px) 25vw, (min-width:768px) 33vw, 50vw' }}
+      {%- endif -%}
+    </a>
+    {%- if badge != blank -%}<span class="pc-badge">{{ badge | escape }}</span>{%- endif -%}
+    {%- if settings.card_quick_add -%}
+      {%- if product.available == false -%}
+        <button class="pc-add" type="button" disabled aria-label="{{ 'products.sold_out' | t }}: {{ product.title | escape }}"><span>{{ 'products.sold_out' | t }}</span></button>
+      {%- elsif product.has_only_default_variant -%}
+        <button class="pc-add" type="button" data-add-variant="{{ variant.id }}" aria-label="{{ 'products.add_to_bag' | t }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>{{ 'products.add_to_bag' | t }}</span></button>
+      {%- else -%}
+        {%- if size_opt -%}{%- assign choose = 'products.choose_size' | t -%}{%- else -%}{%- assign choose = 'products.choose_option' | t -%}{%- endif -%}
+        <button class="pc-add" type="button" data-quick aria-label="{{ choose }}: {{ product.title | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>{{ choose }}</span></button>
+        <script type="application/json" data-quick-json>
+          {
+            "title": {{ product.title | json }},
+            "url": {{ product.url | json }},
+            "price": {{ product.price | money | json }},
+            "label": {{ choose | json }},
+            "guide": {% if guide != blank %}{{ guide | json }}{% else %}null{% endif %},
+            "variants": [
+              {%- for v in product.variants -%}
+                {"id": {{ v.id }}, "title": {{ v.title | json }}, "available": {{ v.available | json }}, "price": {{ v.price | money | json }}}{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        </script>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+  <div class="pc-info">
+    {%- if settings.card_show_category and category != blank -%}<p class="pc-cat">{{ category | escape }}</p>{%- endif -%}
+    {%- assign htag = heading | default: 'h3' -%}
+    <{{ htag }} class="pc-name"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ htag }}>
+    {%- if settings.card_show_benefit and benefit != blank -%}<p class="pc-benefit">{{ benefit | escape }}</p>{%- endif -%}
+    <div class="pc-row">
+      <span class="pc-price">
+        {%- if product.price_varies -%}<span class="pc-from">{{ 'products.from' | t }}</span> {% endif -%}
+        {{ product.price | money }}
+        {%- if product.compare_at_price > product.price %} <s class="pc-from">{{ product.compare_at_price | money }}</s>{% endif -%}
+      </span>
+      {%- if size_opt -%}
+        <span class="pc-opt">{{ 'products.sizes_count' | t: count: size_opt.values.size }}</span>
+      {%- elsif product.variants.size > 1 -%}
+        <span class="pc-opt">{{ 'products.options_count' | t: count: product.variants.size }}</span>
+      {%- endif -%}
+    </div>
+  </div>
+</article>
