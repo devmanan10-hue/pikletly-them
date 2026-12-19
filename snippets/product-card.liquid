@@ -4,7 +4,6 @@
 
   @param {product} product - The product to render
   @param {number} [index] - Position in the grid, used for the placeholder tone and stagger
-  @param {string} [heading] - Heading tag for the product title (h2 on collection and search grids, h3 under a section heading)
 
   @example
   {% render 'product-card', product: product, index: forloop.index0 %}
@@ -101,8 +100,7 @@
   </div>
   <div class="pc-info">
     {%- if settings.card_show_category and category != blank -%}<p class="pc-cat">{{ category | escape }}</p>{%- endif -%}
-    {%- assign htag = heading | default: 'h3' -%}
-    <{{ htag }} class="pc-name"><a href="{{ product.url }}">{{ product.title | escape }}</a></{{ htag }}>
+    <h3 class="pc-name"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
     {%- if settings.card_show_benefit and benefit != blank -%}<p class="pc-benefit">{{ benefit | escape }}</p>{%- endif -%}
     <div class="pc-row">
       <span class="pc-price">

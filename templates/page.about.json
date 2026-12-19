@@ -9,226 +9,134 @@
  */
 {
   "sections": {
-    "hero": {
-      "type": "lx-page-hero",
+    "about_hero": {
+      "type": "pikletly-about-hero",
       "settings": {
-        "layout": "split",
-        "kicker": "(About) Pikletly studio",
-        "heading": "Built for the way",
-        "heading_serif": "you train",
-        "text": "<p>Activewear for the gym, the road and the mat: fourteen training essentials and four matching sets, chosen for stretch, comfort and fit.</p>",
-        "btn_label": "Shop the collection",
-        "btn_link": "/collections/all",
-        "asset": "lx-sets.webp",
-        "image_alt": "Athlete in a dark gym",
-        "caption": "Collection 01 — Gym · Run · Yoga"
+        "eyebrow": "ABOUT US",
+        "heading": "About Us",
+        "subheading": "A Better Kind of Living.",
+        "description": "<p>At Pikletly, we believe everyday essentials should make life simpler, brighter and more beautiful.</p>",
+        "button_label": "Discover Our Story",
+        "button_link": "",
+        "hero_image": "shopify://shop_images/About_hero.webp",
+        "image_alt": "Elegant living room with green sofa and flowers",
+        "image_position": "center center",
+        "mobile_image_position": "center center",
+        "desktop_height": 700,
+        "tablet_height": 500,
+        "mobile_image_height": 320,
+        "background_color": "#f5efe6",
+        "text_color": "#14231d",
+        "button_color": "#31513e",
+        "button_text_color": "#ffffff"
       }
     },
-    "story": {
-      "type": "lx-story",
-      "blocks": {
-        "s1": {
-          "type": "stat",
-          "settings": {
-            "value": 14,
-            "label": "Training essentials"
-          }
-        },
-        "s2": {
-          "type": "stat",
-          "settings": {
-            "value": 4,
-            "label": "Matching sets"
-          }
-        },
-        "s3": {
-          "type": "stat",
-          "settings": {
-            "value": 3,
-            "label": "Disciplines"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3"
-      ],
+    "our_story": {
+      "type": "pikletly-our-story",
       "settings": {
-        "asset": "lx-gym.webp",
-        "image_alt": "Deadlift in a dark gym",
-        "caption": "Every piece is tested before it's listed",
-        "kicker": "(02) Our story",
-        "heading": "One niche,",
-        "heading_serif": "done properly",
-        "text": "<p>Every Pikletly piece was chosen from proven, highly rated styles, then grouped into simple categories (Women, Men, Accessories and Sets) and collections for the gym, running and yoga.</p><p>Each product page has an honest description, real colour and size options, and a size chart in cm and inches, because activewear only works if it fits.</p>"
+        "eyebrow": "OUR STORY",
+        "heading": "Welcome to Pikletly",
+        "description_one": "<p>We are more than just an online store. We are a lifestyle brand built around quality, comfort and everyday joy.</p>",
+        "description_two": "<p>From home and kitchen to travel and pet care, Pikletly brings you carefully selected products that fit your life.</p>",
+        "button_label": "Learn More About Us",
+        "button_link": "",
+        "story_image": "shopify://shop_images/OUR_STORY.webp",
+        "image_alt": "Woman relaxing on a sofa holding a coffee cup",
+        "image_position": "center center",
+        "vertical_padding": 65,
+        "horizontal_padding": 100,
+        "background_color": "#f8f6f1",
+        "text_color": "#151c18",
+        "button_color": "#31513e",
+        "button_text_color": "#ffffff"
       }
     },
-    "values": {
-      "type": "lx-values",
-      "blocks": {
-        "v1": {
-          "type": "item",
-          "settings": {
-            "title": "Fewer, better pieces",
-            "text": "A focused range where every product earns its place in your training bag."
-          }
-        },
-        "v2": {
-          "type": "item",
-          "settings": {
-            "title": "Fit you can trust",
-            "text": "Size charts in cm and inches on every product, plus a fit note when styles run small."
-          }
-        },
-        "v3": {
-          "type": "item",
-          "settings": {
-            "title": "Sets that save",
-            "text": "Every leggings style has a matching bra and every jogger a tee. Buy the set, pay less."
-          }
-        },
-        "v4": {
-          "type": "item",
-          "settings": {
-            "title": "Tracked to your door",
-            "text": "Tracked shipping to Australia and the US, free on orders over $50."
-          }
-        }
-      },
-      "block_order": [
-        "v1",
-        "v2",
-        "v3",
-        "v4"
-      ],
+    "experience_stats": {
+      "type": "pikletly-experience-stats",
       "settings": {
-        "kicker": "(03) What we stand for",
-        "heading": "Made to",
-        "heading_serif": "move"
+        "eyebrow": "OUR EXPERIENCE",
+        "heading": "A Glance at Our Journey",
+        "value_1": "10+",
+        "label_1": "Years of Quality Service",
+        "prefix_2": "Trusted by",
+        "value_2": "100K+",
+        "label_2": "Happy Customers",
+        "prefix_3": "Available in",
+        "value_3": "USA, AU and EU",
+        "label_3": "Worldwide",
+        "prefix_4": "A Growing",
+        "value_4": "Community",
+        "label_4": "of Loyal Shoppers",
+        "background_color": "#f8f6f1",
+        "card_color": "#f4f0e7",
+        "text_color": "#18211c",
+        "divider_color": "#d6d0c5",
+        "section_padding": 45
       }
     },
-    "letter": {
-      "type": "lx-about-letter",
+    "more_than_store": {
+      "type": "more-than-store",
       "settings": {
-        "kicker": "(01) A letter from the studio",
-        "asset": "lx-p3.webp",
-        "image_alt": "Athlete training in a dark gym",
-        "caption": "Pikletly studio, 2026",
-        "lead": "We didn't want to sell a bit of everything. We wanted to make the things you actually train in, and make them properly.",
-        "text": "<p>Pikletly started with a long list of a hundred products and one question: what do people wear, week in and week out, when they train? The answer was simple. Leggings that stay opaque when you squat. Joggers that fit. A tee that dries before the cool-down. Socks you don't think about.</p><p>So we cut everything else. We kept the styles thousands of people already train in, checked them again, paired them into sets that cost less than the pieces on their own, and put a size chart in cm and inches on every page. Fewer pieces, better fit, honest information.</p>",
-        "signature": "The Pikletly studio",
-        "role": "Gym · Run · Yoga"
+        "image": "shopify://shop_images/Personal_Approach.webp",
+        "eyebrow": "A Personal Approach",
+        "heading": "More Than a Store",
+        "description": "<p>We value our customers and strive to provide an exceptional shopping experience. Our team is here to help, inspire and ensure you find exactly what you need.</p>",
+        "button_label": "Shop with Confidence",
+        "button_link": "",
+        "background": "#f8f6f1",
+        "text_color": "#171d1a",
+        "button_color": "#294b37",
+        "button_text_color": "#ffffff",
+        "padding_top": 56,
+        "padding_bottom": 56
       }
     },
-    "timeline": {
-      "type": "lx-timeline",
+    "our_values": {
+      "type": "our-values",
       "settings": {
-        "kicker": "(04) How a style gets in",
-        "heading": "From shortlist",
-        "heading_serif": "to your bag",
-        "text": "<p>Every piece in the range goes through the same five steps before it reaches you, and keeps being checked once it does.</p>"
-      },
-      "blocks": {
-        "t1": {
-          "type": "step",
-          "settings": {
-            "title": "Proven styles only",
-            "text": "We start with highly rated styles that thousands of people already train in."
-          }
-        },
-        "t2": {
-          "type": "step",
-          "settings": {
-            "title": "Live supplier check",
-            "text": "Store rating, current price and delivery time to Australia and the US, checked live."
-          }
-        },
-        "t3": {
-          "type": "step",
-          "settings": {
-            "title": "Sample and test",
-            "text": "We order samples and check fabric weight, opacity, waistbands and stitching."
-          }
-        },
-        "t4": {
-          "type": "step",
-          "settings": {
-            "title": "Fit and sizing",
-            "text": "Supplier sizing compared against US and AU sizes, with a clear chart in cm and inches."
-          }
-        },
-        "t5": {
-          "type": "step",
-          "settings": {
-            "title": "Built into sets",
-            "text": "Pieces that work together are paired, so a full outfit costs less."
-          }
-        }
-      },
-      "block_order": [
-        "t1",
-        "t2",
-        "t3",
-        "t4",
-        "t5"
-      ]
+        "eyebrow": "Our Values",
+        "heading": "Rooted in Quality. Driven by You.",
+        "title_1": "Premium Quality",
+        "text_1": "Only the best for you",
+        "title_2": "Customer First",
+        "text_2": "Your happiness matters",
+        "title_3": "Fast & Reliable",
+        "text_3": "Delivered with care",
+        "title_4": "A Better Living",
+        "text_4": "Every day",
+        "background": "#f8f6f1",
+        "card_background": "#f3f0e8",
+        "text_color": "#171d1a",
+        "icon_color": "#294b37",
+        "padding_top": 40,
+        "padding_bottom": 40
+      }
     },
-    "start": {
-      "type": "lx-about-cta",
+    "join_our_journey": {
+      "type": "join-our-journey",
       "settings": {
-        "kicker": "(05) Start here",
-        "heading": "Start with",
-        "heading_serif": "one set",
-        "text": "<p>New to Pikletly? Most people start with a matching set: leggings and a sports bra, or joggers and a training tee, for less than the pieces bought separately.</p>",
-        "btn_label": "Shop the collection",
-        "btn_link": "/collections/all",
-        "links_label": "Where to start"
-      },
-      "blocks": {
-        "l1": {
-          "type": "link",
-          "settings": {
-            "collection": "sets",
-            "text": "Matching outfits that save up to $4.99"
-          }
-        },
-        "l2": {
-          "type": "link",
-          "settings": {
-            "collection": "women",
-            "text": "Leggings, sports bras and tanks"
-          }
-        },
-        "l3": {
-          "type": "link",
-          "settings": {
-            "collection": "men",
-            "text": "Joggers, tees, shorts and layers"
-          }
-        },
-        "l4": {
-          "type": "link",
-          "settings": {
-            "collection": "accessories",
-            "text": "Socks, caps and run safety"
-          }
-        }
-      },
-      "block_order": [
-        "l1",
-        "l2",
-        "l3",
-        "l4"
-      ]
+        "image": "shopify://shop_images/Join_Our_Journey.webp",
+        "eyebrow": "Join Our Journey",
+        "heading": "Let’s Make Everyday Better Together",
+        "description": "<p>Explore our collection and experience the Pikletly difference.</p>",
+        "button_label": "Start Shopping",
+        "button_link": "",
+        "background": "#f8f6f1",
+        "content_background": "#f0eadf",
+        "text_color": "#17201b",
+        "button_background": "#294b37",
+        "button_text_color": "#ffffff",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
     }
   },
   "order": [
-    "hero",
-    "letter",
-    "story",
-    "values",
-    "timeline",
-    "start"
+    "about_hero",
+    "our_story",
+    "experience_stats",
+    "more_than_store",
+    "our_values",
+    "join_our_journey"
   ]
 }

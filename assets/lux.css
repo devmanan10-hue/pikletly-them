@@ -63,12 +63,12 @@
 .lx-hero-top .lx-kicker{color:var(--lx-soft)}
 .lx-hero-body{display:grid;gap:clamp(28px,4vw,56px);align-items:end;margin-top:auto;padding-top:40px}
 @media (min-width:1025px){.lx-hero-body{grid-template-columns:1fr minmax(300px,380px)}}
-.lx .lx-hero-title:not(#_){font-size:clamp(4.2rem,1.4rem + 12.4vw,14.5rem)!important;line-height:.98!important;letter-spacing:-.005em}
+.lx .lx-hero-title:not(#_){font-size:clamp(4.2rem,1.4rem + 12.4vw,14.5rem)!important;line-height:.98!important;letter-spacing:-.005em;color:#E10600}
 .lx-line{display:block;overflow:hidden;padding:.04em 0 .06em}
 .lx-line-in{display:inline-block;transform:translateY(110%) rotate(4deg);transform-origin:0 100%;transition:transform 1.4s var(--lx-ease);transition-delay:var(--d,0s)}
 .lx-ready .lx-line-in{transform:none}
 .lx-line--serif{padding-left:clamp(.6em,9vw,1.6em)}
-.lx-line--serif .lx-serif{font-size:.82em;color:var(--lx-fg)}
+.lx-line--serif .lx-serif{font-size:.82em;color:#E10600}
 .lx-hero-side{display:grid;gap:28px;padding-bottom:clamp(6px,1.4vw,22px)}
 .lx-hero-foot{display:flex;justify-content:space-between;align-items:flex-end;padding-top:clamp(28px,4vw,48px);padding-bottom:clamp(20px,3vw,36px)}
 .lx-scrollcue{display:inline-flex;align-items:center;gap:14px;font:500 .68rem/1 var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--lx-soft)}

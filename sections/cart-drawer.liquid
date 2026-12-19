@@ -12,7 +12,7 @@
   endcapture
 -%}
 <aside class="drawer right" id="cartDrawer" aria-label="{{ 'cart.title' | t }}" aria-hidden="true" data-cart-drawer data-cart-count="{{ cart.item_count }}">
-  <div class="drawer-head"><div class="drawer-title" style="font-size:1.5rem">{{ s.title | escape }}</div><button class="icon-btn" type="button" aria-label="{{ 'cart.close' | t }}" data-close><svg><use href="#i-x"/></svg></button></div>
+  <div class="drawer-head"><h2 style="font-size:1.5rem">{{ s.title | escape }}</h2><button class="icon-btn" type="button" aria-label="{{ 'cart.close' | t }}" data-close><svg><use href="#i-x"/></svg></button></div>
   <div class="drawer-body" data-cart-part="body">
     {%- if settings.cart_show_progress and free_cents > 0 -%}
       {%- liquid

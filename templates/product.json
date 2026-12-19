@@ -38,11 +38,7 @@
         },
         "delivery": {
           "type": "delivery",
-          "settings": {
-            "line_1": "Tracked delivery in [days] business days to [country]",
-            "line_2": "Size guide in cm & inches below",
-            "line_3": "Secure checkout"
-          }
+          "settings": {}
         },
         "desc": {
           "type": "description",
@@ -50,17 +46,6 @@
         },
         "ship": {
           "type": "collapsible",
-          "settings": {
-            "heading": "Shipping & returns",
-            "content": "<p>Tracked shipping to Australia and the US, usually 8 to 15 business days. Orders over $50 ship free. Items from one order may arrive in separate parcels.</p><p>See our shipping and returns policies for full details.</p>"
-          }
-        },
-        "set": {
-          "type": "set_upsell",
-          "settings": {}
-        },
-        "size": {
-          "type": "size_chart",
           "settings": {}
         }
       },
@@ -71,72 +56,29 @@
         "benefit",
         "variants",
         "buy",
-        "set",
         "delivery",
         "desc",
-        "size",
         "ship"
       ],
       "settings": {}
     },
     "related": {
-      "type": "related-products",
+      "type": "featured-products",
       "settings": {
-        "eyebrow": "(Complete the look)",
-        "heading": "Train in the full kit",
-        "limit": 4,
-        "use_recommendations": true,
-        "columns_desktop": "4"
+        "eyebrow": "You may also like",
+        "heading": "More Everyday Favourites",
+        "text": "",
+        "limit": 5
       }
     },
-    "promise": {
-      "type": "lx-promise",
-      "blocks": {
-        "i1": {
-          "type": "item",
-          "settings": {
-            "icon": "truck",
-            "title": "Tracked delivery",
-            "text": "8 to 15 business days to AU & US."
-          }
-        },
-        "i2": {
-          "type": "item",
-          "settings": {
-            "icon": "layers",
-            "title": "Sets that save",
-            "text": "Pair it and save up to $4.99."
-          }
-        },
-        "i3": {
-          "type": "item",
-          "settings": {
-            "icon": "ruler",
-            "title": "Clear sizing",
-            "text": "Size chart in cm & inches."
-          }
-        },
-        "i4": {
-          "type": "item",
-          "settings": {
-            "icon": "lock",
-            "title": "Secure checkout",
-            "text": "Encrypted, trusted payments."
-          }
-        }
-      },
-      "block_order": [
-        "i1",
-        "i2",
-        "i3",
-        "i4"
-      ],
+    "newsletter": {
+      "type": "newsletter",
       "settings": {}
     }
   },
   "order": [
     "main",
-    "promise",
-    "related"
+    "related",
+    "newsletter"
   ]
 }

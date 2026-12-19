@@ -1,0 +1,781 @@
+
+{% comment %}
+  Section: More Than a Store
+  File: more-than-store.liquid
+  Responsive Shopify Liquid Section
+  Reference-matched typography, colors and layout
+  Scroll reveal animation included
+{% endcomment %}
+
+<section
+  id="MoreStore-{{ section.id }}"
+  class="more-store"
+  style="
+    --more-store-bg: {{ section.settings.background }};
+    --more-store-text: {{ section.settings.text_color }};
+    --more-store-button: {{ section.settings.button_color }};
+    --more-store-button-text: {{ section.settings.button_text_color }};
+  "
+>
+  <div class="more-store__inner">
+
+    <!-- LEFT IMAGE -->
+
+    <div class="more-store__visual">
+
+      {% if section.settings.image != blank %}
+
+        {{
+          section.settings.image
+          | image_url: width: 2000
+          | image_tag:
+            class: 'more-store__image',
+            widths: '480, 720, 960, 1200, 1600, 2000',
+            sizes: '(min-width: 1200px) 46vw, (min-width: 768px) 46vw, 100vw',
+            loading: 'lazy',
+            alt: section.settings.image.alt
+        }}
+
+      {% else %}
+
+        <div class="more-store__placeholder">
+          Select your original image in the Theme Editor.
+        </div>
+
+      {% endif %}
+
+    </div>
+
+    <!-- RIGHT CONTENT -->
+
+    <div class="more-store__content">
+
+      {% if section.settings.eyebrow != blank %}
+
+        <div class="more-store__eyebrow">
+
+          <span class="more-store__eyebrow-line"></span>
+
+          <span>{{ section.settings.eyebrow | escape }}</span>
+
+        </div>
+
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+
+        <h2 class="more-store__heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+
+      {% endif %}
+
+      {% if section.settings.description != blank %}
+
+        <div class="more-store__description">
+          {{ section.settings.description }}
+        </div>
+
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+
+        <a
+          class="more-store__button"
+          href="{{ section.settings.button_link | default: routes.all_products_collection_url }}"
+        >
+
+          <span>{{ section.settings.button_label | escape }}</span>
+
+          <svg
+            class="more-store__arrow"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M5 12H19M13 6L19 12L13 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+
+        </a>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+#MoreStore-{{ section.id }} {
+  width: 100%;
+  background: var(--more-store-bg);
+  color: var(--more-store-text);
+
+  padding: 56px 20px 56px;
+
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+#MoreStore-{{ section.id }} *,
+#MoreStore-{{ section.id }} *::before,
+#MoreStore-{{ section.id }} *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   CONTAINER
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 1.08fr);
+
+  align-items: center;
+
+  gap: clamp(44px, 5.1vw, 100px);
+}
+
+/* =========================================
+   LEFT IMAGE
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__visual {
+  width: 100%;
+  min-width: 0;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  opacity: 0;
+  transform: translateX(-35px);
+
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+#MoreStore-{{ section.id }} .more-store__image {
+  display: block;
+
+  width: 100%;
+  height: auto;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform: scale(1);
+
+  transition:
+    transform .7s cubic-bezier(.2,.7,.2,1);
+}
+
+#MoreStore-{{ section.id }} .more-store__visual:hover .more-store__image {
+  transform: scale(1.025);
+}
+
+/* =========================================
+   RIGHT CONTENT
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__content {
+  width: 100%;
+  min-width: 0;
+  max-width: 790px;
+
+  opacity: 0;
+  transform: translateX(35px);
+
+  transition:
+    opacity .9s ease .12s,
+    transform .9s cubic-bezier(.2,.7,.2,1) .12s;
+}
+
+/* =========================================
+   EYEBROW
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__eyebrow {
+  display: flex;
+  align-items: center;
+
+  gap: 12px;
+
+  margin: 0 0 22px;
+
+  color: var(--more-store-text);
+
+  font-size: 16px;
+  font-weight: 600;
+
+  line-height: 1.3;
+
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+#MoreStore-{{ section.id }} .more-store__eyebrow-line {
+  display: inline-block;
+
+  width: 22px;
+  height: 2px;
+
+  flex: 0 0 22px;
+
+  background: currentColor;
+  opacity: .7;
+}
+
+/* =========================================
+   HEADING
+   MATCH REFERENCE IMAGE
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__heading {
+  margin: 0 0 24px;
+  padding: 0;
+
+  color: var(--more-store-text);
+
+  font-family: inherit;
+
+  font-size: 60px;
+  font-weight: 700;
+
+  line-height: 1.08;
+
+  letter-spacing: -1.8px;
+
+  text-transform: none;
+
+  max-width: 100%;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__description {
+  width: 100%;
+  max-width: 790px;
+
+  margin: 0;
+
+  color: var(--more-store-text);
+
+  font-family: inherit;
+
+  font-size: 27px;
+  font-weight: 400;
+
+  line-height: 1.48;
+
+  letter-spacing: -.35px;
+}
+
+#MoreStore-{{ section.id }} .more-store__description p {
+  margin: 0;
+}
+
+#MoreStore-{{ section.id }} .more-store__description p + p {
+  margin-top: 18px;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 28px;
+
+  min-height: 60px;
+
+  margin-top: 34px;
+
+  padding: 15px 29px 15px 34px;
+
+  border-radius: 999px;
+
+  background: var(--more-store-button);
+  color: var(--more-store-button-text);
+
+  font-family: inherit;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  line-height: 1.2;
+
+  text-decoration: none;
+
+  border: none;
+
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    background-color .25s ease;
+}
+
+#MoreStore-{{ section.id }} .more-store__button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 24px rgba(18, 35, 25, .14);
+}
+
+#MoreStore-{{ section.id }} .more-store__arrow {
+  width: 21px;
+  height: 21px;
+
+  flex: 0 0 21px;
+
+  transition: transform .25s ease;
+}
+
+#MoreStore-{{ section.id }} .more-store__button:hover .more-store__arrow {
+  transform: translateX(4px);
+}
+
+/* =========================================
+   IMAGE PLACEHOLDER
+========================================= */
+
+#MoreStore-{{ section.id }} .more-store__placeholder {
+  width: 100%;
+  min-height: 300px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: #e7e4dd;
+  color: #555;
+
+  text-align: center;
+
+  border-radius: 18px;
+}
+
+/* =========================================
+   SCROLL REVEAL ANIMATION
+========================================= */
+
+#MoreStore-{{ section.id }}.more-store--visible .more-store__visual {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+#MoreStore-{{ section.id }}.more-store--visible .more-store__content {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media screen and (min-width: 768px) and (max-width: 1100px) {
+
+  #MoreStore-{{ section.id }} {
+    padding:
+      {{ section.settings.padding_top | times: 0.75 | round }}px
+      4%
+      {{ section.settings.padding_bottom | times: 0.75 | round }}px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__inner {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 1fr);
+
+    gap: 34px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__visual {
+    border-radius: 14px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__content {
+    max-width: 100%;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__eyebrow {
+    font-size: 13px;
+    margin-bottom: 17px;
+    gap: 10px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__eyebrow-line {
+    width: 19px;
+    flex-basis: 19px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__heading {
+    font-size: clamp(34px, 4.3vw, 47px);
+    line-height: 1.1;
+    letter-spacing: -1.3px;
+    margin-bottom: 19px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__description {
+    font-size: clamp(17px, 2vw, 21px);
+    line-height: 1.5;
+    letter-spacing: -.2px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__button {
+    min-height: 54px;
+    margin-top: 25px;
+    padding: 13px 24px 13px 27px;
+    gap: 22px;
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media screen and (max-width: 767px) {
+
+  #MoreStore-{{ section.id }} {
+    padding:
+      {{ section.settings.padding_top | times: 0.55 | round }}px
+      20px
+      {{ section.settings.padding_bottom | times: 0.65 | round }}px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__inner {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr);
+
+    gap: 30px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__visual {
+    width: 100%;
+
+    border-radius: 12px;
+
+    transform: translateY(25px);
+  }
+
+  #MoreStore-{{ section.id }} .more-store__content {
+    max-width: 100%;
+
+    transform: translateY(25px);
+  }
+
+  #MoreStore-{{ section.id }}.more-store--visible .more-store__visual,
+  #MoreStore-{{ section.id }}.more-store--visible .more-store__content {
+    transform: translateY(0);
+  }
+
+  #MoreStore-{{ section.id }} .more-store__eyebrow {
+    gap: 10px;
+
+    margin-bottom: 15px;
+
+    font-size: 11px;
+    font-weight: 600;
+
+    letter-spacing: .12em;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__eyebrow-line {
+    width: 18px;
+    flex-basis: 18px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__heading {
+    margin-bottom: 16px;
+
+    font-size: clamp(30px, 8vw, 39px);
+
+    font-weight: 700;
+
+    line-height: 1.12;
+
+    letter-spacing: -1px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__description {
+    font-size: 16px;
+    font-weight: 400;
+
+    line-height: 1.55;
+
+    letter-spacing: 0;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__description p + p {
+    margin-top: 15px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__button {
+    width: fit-content;
+    max-width: 100%;
+
+    min-height: 50px;
+
+    margin-top: 24px;
+
+    padding: 13px 21px 13px 24px;
+
+    gap: 22px;
+
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__arrow {
+    width: 19px;
+    height: 19px;
+    flex-basis: 19px;
+  }
+
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+  #MoreStore-{{ section.id }} {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__inner {
+    gap: 25px;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__heading {
+    font-size: 30px;
+    line-height: 1.15;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__description {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__button {
+    font-size: 13px;
+    padding-left: 20px;
+    padding-right: 18px;
+    gap: 16px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #MoreStore-{{ section.id }} .more-store__visual,
+  #MoreStore-{{ section.id }} .more-store__content {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  #MoreStore-{{ section.id }} .more-store__image,
+  #MoreStore-{{ section.id }} .more-store__button,
+  #MoreStore-{{ section.id }} .more-store__arrow {
+    transition: none;
+  }
+
+}
+
+</style>
+
+<script>
+(function () {
+
+  function initMoreStore(section) {
+
+    if (!section || section.dataset.moreStoreInit === 'true') {
+      return;
+    }
+
+    section.dataset.moreStoreInit = 'true';
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.classList.add('more-store--visible');
+      return;
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      section.classList.add('more-store--visible');
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      function (entries) {
+
+        entries.forEach(function (entry) {
+
+          if (entry.isIntersecting) {
+
+            entry.target.classList.add('more-store--visible');
+
+            observer.unobserve(entry.target);
+
+          }
+
+        });
+
+      },
+      {
+        threshold: 0.15
+      }
+    );
+
+    observer.observe(section);
+
+  }
+
+  const currentSection = document.getElementById(
+    'MoreStore-{{ section.id }}'
+  );
+
+  initMoreStore(currentSection);
+
+  document.addEventListener('shopify:section:load', function (event) {
+
+    const loadedSection = event.target.querySelector(
+      '#MoreStore-{{ section.id }}'
+    );
+
+    if (loadedSection) {
+      initMoreStore(loadedSection);
+    }
+
+  });
+
+})();
+</script>
+
+{% schema %}
+{
+  "name": "More Than a Store",
+  "tag": "section",
+  "class": "section-more-than-store",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Original section image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "A Personal Approach"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "More Than a Store"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description",
+      "default": "<p>We value our customers and strive to provide an exceptional shopping experience. Our team is here to help, inspire and ensure you find exactly what you need.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop with Confidence"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background",
+      "default": "#F8F6F1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#171D1A"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button background",
+      "default": "#294B37"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button text color",
+      "default": "#FFFFFF"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    }
+  ],
+  "presets": [
+    {
+      "name": "More Than a Store"
+    }
+  ]
+}
+{% endschema %}

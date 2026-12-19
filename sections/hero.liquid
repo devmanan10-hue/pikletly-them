@@ -7,42 +7,9 @@
   assign card_title = c.card_title | default: p.title
   assign card_chip = c.card_chip
   if card_chip == blank and p
-    assign card_chip = p.metafields.custom.category.value | default: p.type | default: p.collections.first.title
+    assign card_chip = p.type
   endif
   assign card_img = c.card_image | default: p.featured_media
-
-  comment
-    Meta line and colour dots come from the product's own options when a product is selected.
-  endcomment
-  assign card_meta = c.card_meta
-  assign colour_opt = nil
-  if p
-    assign size_txt = ''
-    assign colour_count = 0
-    for opt in p.options_with_values
-      assign oname = opt.name | downcase
-      if oname contains 'colo'
-        assign colour_opt = opt
-        assign colour_count = opt.values.size
-      elsif oname contains 'size'
-        if opt.values.size > 1
-          assign size_txt = opt.values.first | split: ' (' | first | append: ' to ' | append: opt.values.last
-          assign size_txt = size_txt | split: ' (' | first
-        else
-          assign size_txt = opt.values.first
-        endif
-      endif
-    endfor
-    if card_meta == blank
-      if colour_count > 1 and size_txt != blank
-        assign card_meta = 'hero.card_colours' | t: count: colour_count | append: ' · ' | append: size_txt
-      elsif size_txt != blank
-        assign card_meta = 'hero.card_sizes' | t: sizes: size_txt
-      elsif colour_count > 1
-        assign card_meta = 'hero.card_colours' | t: count: colour_count
-      endif
-    endif
-  endif
 -%}
 <section class="h3ro{% render 'section-classes' %}" aria-labelledby="heroTitle-{{ section.id }}" data-hero data-scale-d="{{ s.title_scale_d | divided_by: 100.0 }}" data-scale-m="{{ s.title_scale_m | divided_by: 100.0 }}" data-animate="{{ s.animate }}"
   style="{% render 'section-vars' %}
@@ -52,10 +19,14 @@
     {%- if s.bg_2 != blank %}--hero-bg2:{{ s.bg_2 }};{% endif -%}
     {%- if s.bg_3 != blank %}--hero-bg3:{{ s.bg_3 }};{% endif -%}
     {%- if s.glow != blank %}--hero-glow:{{ s.glow }};{% endif -%}
+    {%- if s.star_color != blank %}--hero-star:{{ s.star_color }};{% endif -%}
     {%- if s.btn2_bg != blank %}--btn2-bg:{{ s.btn2_bg }};{% endif -%}
     {%- if s.btn2_fg != blank %}--btn2-fg:{{ s.btn2_fg }};{% endif -%}
     {%- if s.btn2_hover != blank %}--btn2-hover:{{ s.btn2_hover }};{% endif -%}
     --subj-x:{{ s.subject_x }}%;--subj-y:{{ s.subject_y }}%;--subj-w:{{ s.subject_w }}%;--subj-w-m:{{ s.subject_w_m }}%;{% if card %}--card-x:{{ c.card_x }}%;--card-y:{{ c.card_y }}%{% endif %}">
+  {%- if s.show_star -%}
+    <svg class="h3-star" viewBox="0 0 200 200" aria-hidden="true"><g fill="currentColor"><rect x="88" y="0" width="24" height="200" rx="12"/><rect x="88" y="0" width="24" height="200" rx="12" transform="rotate(45 100 100)"/><rect x="88" y="0" width="24" height="200" rx="12" transform="rotate(90 100 100)"/><rect x="88" y="0" width="24" height="200" rx="12" transform="rotate(135 100 100)"/></g></svg>
+  {%- endif -%}
   <div class="wrap">
     <div class="h3-stage">
       <h1 id="heroTitle-{{ section.id }}" class="h3-title"><span class="h3-fit">{{ s.title | escape }}</span>{% if s.title_suffix != blank %}<span class="sr-only">. {{ s.title_suffix | escape }}</span>{% endif %}</h1>
@@ -85,7 +56,7 @@
           <span class="h3c-media">
             {%- if card_chip != blank -%}<span class="h3c-chip">{{ card_chip | escape }}</span>{%- endif -%}
             {%- if card_img -%}
-              {{ card_img | image_url: width: 600 | image_tag: alt: '', loading: 'eager', class: c.card_image_fit, widths: '300, 450, 600', sizes: '(min-width:1025px) 280px, 42vw', style: c.card_image_position }}
+              {{ card_img | image_url: width: 520 | image_tag: alt: '', loading: 'lazy', class: c.card_image_fit, widths: '260, 390, 520', sizes: '(min-width:1025px) 260px, 38vw' }}
             {%- else -%}
               <svg viewBox="0 0 120 120" aria-hidden="true"><defs><linearGradient id="cg-{{ section.id }}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5E705C"/><stop offset="1" stop-color="#3F4E3E"/></linearGradient></defs>
                 <path d="M22 52c6-16 22-26 40-26h16c12 0 22 8 24 20l2 10-10 4-4-8v40c0 6-4 10-10 10H40c-8 0-14-6-14-14V64l-6 4-6-8z" fill="url(#cg-{{ section.id }})"/>
@@ -94,29 +65,14 @@
             {%- endif -%}
           </span>
           <span class="h3c-body">
-            {%- if card_meta != blank -%}<span class="h3c-meta">{{ card_meta | escape }}</span>{%- endif -%}
+            {%- if c.card_meta != blank -%}<span class="h3c-meta">{{ c.card_meta | escape }}</span>{%- endif -%}
             <span class="h3c-name">{{ card_title | escape }}</span>
             <span class="h3c-row">
-              <span class="h3c-price">
-                {%- if p -%}
-                  {%- if p.price_varies -%}<small>{{ 'products.from' | t }}</small> {% endif -%}
-                  {{ p.price | money }}
-                  {%- if p.compare_at_price > p.price %} <s>{{ p.compare_at_price | money }}</s>{%- endif -%}
-                {%- else -%}
-                  {{ c.card_price | escape }}
-                {%- endif -%}
-              </span>
+              <span class="h3c-price">{% if p %}{{ p.price | money }}{% else %}{{ c.card_price | escape }}{% endif %}</span>
               <span class="h3c-dots" aria-hidden="true">
-                {%- if colour_opt -%}
-                  {%- for v in colour_opt.values limit: 4 -%}
-                    {%- capture hex %}{% render 'colour-swatch', name: v, value: v %}{% endcapture -%}
-                    {%- if hex != blank -%}<i style="background:{{ hex | strip }}"></i>{%- endif -%}
-                  {%- endfor -%}
-                {%- else -%}
-                  {%- if c.dot_1 != blank %}<i style="background:{{ c.dot_1 }}"></i>{% endif -%}
-                  {%- if c.dot_2 != blank %}<i style="background:{{ c.dot_2 }}"></i>{% endif -%}
-                  {%- if c.dot_3 != blank %}<i style="background:{{ c.dot_3 }}"></i>{% endif -%}
-                {%- endif -%}
+                {%- if c.dot_1 != blank %}<i style="background:{{ c.dot_1 }}"></i>{% endif -%}
+                {%- if c.dot_2 != blank %}<i style="background:{{ c.dot_2 }}"></i>{% endif -%}
+                {%- if c.dot_3 != blank %}<i style="background:{{ c.dot_3 }}"></i>{% endif -%}
               </span>
               <span class="h3c-go" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
             </span>
@@ -157,7 +113,7 @@
     {
       "type": "range",
       "id": "title_scale_d",
-      "label": "Headline vertical stretch (desktop)",
+      "label": "Headline vertical stretch — desktop",
       "min": 100,
       "max": 160,
       "step": 2,
@@ -167,7 +123,7 @@
     {
       "type": "range",
       "id": "title_scale_m",
-      "label": "Headline vertical stretch (mobile)",
+      "label": "Headline vertical stretch — mobile",
       "min": 100,
       "max": 160,
       "step": 2,
@@ -220,7 +176,7 @@
     {
       "type": "range",
       "id": "subject_w",
-      "label": "Image width (desktop)",
+      "label": "Image width — desktop",
       "min": 20,
       "max": 70,
       "step": 1,
@@ -230,7 +186,7 @@
     {
       "type": "range",
       "id": "subject_x",
-      "label": "Image horizontal position (desktop)",
+      "label": "Image horizontal position — desktop",
       "min": 20,
       "max": 80,
       "step": 1,
@@ -240,7 +196,7 @@
     {
       "type": "range",
       "id": "subject_y",
-      "label": "Image vertical offset (desktop)",
+      "label": "Image vertical offset — desktop",
       "min": -20,
       "max": 40,
       "step": 1,
@@ -250,7 +206,7 @@
     {
       "type": "range",
       "id": "subject_w_m",
-      "label": "Image width (mobile)",
+      "label": "Image width — mobile",
       "min": 40,
       "max": 100,
       "step": 1,
@@ -319,22 +275,33 @@
     {
       "type": "color",
       "id": "bg_1",
-      "label": "Background gradient (top)"
+      "label": "Background gradient — top"
     },
     {
       "type": "color",
       "id": "bg_2",
-      "label": "Background gradient (middle)"
+      "label": "Background gradient — middle"
     },
     {
       "type": "color",
       "id": "bg_3",
-      "label": "Background gradient (bottom)"
+      "label": "Background gradient — bottom"
     },
     {
       "type": "color",
       "id": "glow",
       "label": "Centre glow colour"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_star",
+      "label": "Show decorative star",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "star_color",
+      "label": "Star colour"
     },
     {
       "type": "checkbox",
@@ -448,40 +415,28 @@
           "default": ""
         },
         {
-          "type": "select",
-          "id": "card_image_position",
-          "label": "Image focal point (fill frame)",
-          "default": "object-position:50% 50%",
-          "options": [
-            {"value": "object-position:50% 50%", "label": "Center"},
-            {"value": "object-position:25% 50%", "label": "Left"},
-            {"value": "object-position:75% 50%", "label": "Right"},
-            {"value": "object-position:50% 25%", "label": "Top"},
-            {"value": "object-position:50% 75%", "label": "Bottom"}
-          ]
-        },
-        {
           "type": "text",
           "id": "card_chip",
           "label": "Chip label",
-          "info": "Leave empty to use the product category"
+          "default": "Pet Essentials"
         },
         {
           "type": "text",
           "id": "card_meta",
           "label": "Meta line",
-          "info": "Leave empty to show the product colours and sizes"
+          "default": "Waterproof · XS–2XL"
         },
         {
           "type": "text",
           "id": "card_title",
           "label": "Title override",
-          "info": "Leave empty to use the product title"
+          "default": "RainReady Dog Coat"
         },
         {
           "type": "text",
           "id": "card_price",
-          "label": "Price text (when no product is selected)"
+          "label": "Price text (when no product is selected)",
+          "default": "£28.95"
         },
         {
           "type": "url",
@@ -492,7 +447,6 @@
           "type": "color",
           "id": "dot_1",
           "label": "Colour dot 1",
-          "info": "Used when the product has no colour option",
           "default": "#4B5D4A"
         },
         {
@@ -510,7 +464,7 @@
         {
           "type": "range",
           "id": "card_x",
-          "label": "Card horizontal position (desktop)",
+          "label": "Card horizontal position — desktop",
           "min": 40,
           "max": 80,
           "step": 1,
@@ -520,7 +474,7 @@
         {
           "type": "range",
           "id": "card_y",
-          "label": "Card vertical position (desktop)",
+          "label": "Card vertical position — desktop",
           "min": 0,
           "max": 60,
           "step": 1,

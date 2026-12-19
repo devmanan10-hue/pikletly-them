@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}" style="background:#0A0A0B">
+<html lang="{{ request.locale.iso_code }}">
   <head>
     {%- render 'meta-tags' -%}
     {%- if settings.favicon != blank -%}
@@ -11,11 +11,6 @@
     {{ 'inter-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
     {%- render 'css-variables' -%}
     {{ 'theme.css' | asset_url | stylesheet_tag }}
-    {{ 'gym.css' | asset_url | stylesheet_tag }}
-    {{ 'lux.css' | asset_url | stylesheet_tag }}
-  {{ 'lx-site.css' | asset_url | stylesheet_tag }}
-  {%- if template.name == 'index' -%}<link rel="preload" as="image" href="{{ 'lx-hero.webp' | asset_url }}" fetchpriority="high">{%- endif -%}
-  <script src="{{ 'lux.js' | asset_url }}" defer></script>
     <script>document.documentElement.classList.add("js")</script>
     <script>
       window.theme = {
@@ -47,7 +42,7 @@
     {{ content_for_header }}
   </head>
 
-  <body class="lx-site template-{{ template.name }}{% if template.suffix %} template-{{ template.name }}-{{ template.suffix }}{% endif %}{% if settings.global_spacing %} g-space{% endif %}{% if settings.global_typography %} g-type{% endif %}{% unless settings.enable_reveal %} no-reveal{% endunless %}{% if request.design_mode %} shopify-design-mode{% endif %}">
+  <body class="template-{{ template.name }}{% unless settings.enable_reveal %} no-reveal{% endunless %}{% if request.design_mode %} shopify-design-mode{% endif %}">
     <a class="skip" href="#main">{{ 'general.skip_to_content' | t }}</a>
     {%- render 'icon-sprite' -%}
 
@@ -67,7 +62,7 @@
     <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
       <div style="display:flex;justify-content:space-between;align-items:start">
         <div>
-          <div id="sheetTitle" class="sheet-title">{{ 'products.choose_size' | t }}</div>
+          <h3 id="sheetTitle">{{ 'products.choose_size' | t }}</h3>
           <p class="meta" style="margin:4px 0 0" data-sheet-price></p>
         </div>
         <button class="icon-btn" type="button" aria-label="{{ 'general.close' | t }}" data-close-sheet><svg><use href="#i-x"/></svg></button>

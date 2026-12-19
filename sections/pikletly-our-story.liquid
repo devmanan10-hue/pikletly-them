@@ -1,0 +1,630 @@
+
+{% comment %}
+  PIKLETLY OUR STORY SECTION
+  File: pikletly-our-story.liquid
+  Responsive Shopify Liquid section
+  No entrance or loading animation
+{% endcomment %}
+
+<section
+  id="PikletlyOurStory-{{ section.id }}"
+  class="pikletly-story"
+  style="
+    --story-bg: {{ section.settings.background_color }};
+    --story-text: {{ section.settings.text_color }};
+    --story-button: {{ section.settings.button_color }};
+    --story-button-text: {{ section.settings.button_text_color }};
+  "
+>
+  <div class="story-container">
+
+    <!-- LEFT CONTENT -->
+    <div class="story-content">
+
+      {% if section.settings.eyebrow != blank %}
+        <div class="story-eyebrow">
+          <span class="story-line"></span>
+          <span>{{ section.settings.eyebrow | escape }}</span>
+        </div>
+      {% endif %}
+
+      {% if section.settings.heading != blank %}
+        <h2 class="story-heading">
+          {{ section.settings.heading | escape }}
+        </h2>
+      {% endif %}
+
+      {% if section.settings.description_one != blank %}
+        <div class="story-description story-description-one">
+          {{ section.settings.description_one }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.description_two != blank %}
+        <div class="story-description story-description-two">
+          {{ section.settings.description_two }}
+        </div>
+      {% endif %}
+
+      {% if section.settings.button_label != blank %}
+        <a
+          href="{{ section.settings.button_link | default: '#' }}"
+          class="story-button"
+        >
+          <span>{{ section.settings.button_label | escape }}</span>
+
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path
+              d="M5 12H19M13 6L19 12L13 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+      {% endif %}
+
+    </div>
+
+    <!-- RIGHT IMAGE -->
+    <div class="story-image-wrapper">
+
+      {% if section.settings.story_image != blank %}
+
+        {{
+          section.settings.story_image
+          | image_url: width: 2000
+          | image_tag:
+            class: 'story-image',
+            widths: '550, 750, 1000, 1300, 1600, 2000',
+            sizes: '(min-width: 990px) 45vw, 100vw',
+            loading: 'eager',
+            alt: section.settings.image_alt
+        }}
+
+      {% else %}
+
+        <div class="story-image-placeholder">
+          Select your Our Story image in the Theme Editor.
+        </div>
+
+      {% endif %}
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+/* =====================================
+   MAIN SECTION
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} {
+  width: 100%;
+  background: var(--story-bg);
+  color: var(--story-text);
+  overflow: hidden;
+}
+
+#PikletlyOurStory-{{ section.id }} *,
+#PikletlyOurStory-{{ section.id }} *::before,
+#PikletlyOurStory-{{ section.id }} *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================
+   DESKTOP LAYOUT
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} .story-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+
+  padding: 65px 20px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(45px, 5vw, 95px);
+}
+
+/* =====================================
+   LEFT CONTENT
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} .story-content {
+  width: 100%;
+  max-width: 760px;
+}
+
+/* EYEBROW */
+
+#PikletlyOurStory-{{ section.id }} .story-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  margin: 0 0 24px;
+
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.3;
+  font-weight: 650;
+
+  letter-spacing: .12em;
+  text-transform: uppercase;
+
+  color: var(--story-text);
+}
+
+#PikletlyOurStory-{{ section.id }} .story-line {
+  display: inline-block;
+
+  width: 23px;
+  height: 2px;
+
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* =====================================
+   MAIN HEADING
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} .story-heading {
+  margin: 0 0 28px;
+  padding: 0;
+
+  font-family: inherit;
+
+  font-size: clamp(44px, 3.65vw, 64px);
+  font-weight: 750;
+  line-height: 1.12;
+
+  letter-spacing: -.035em;
+
+  color: var(--story-text);
+
+  text-wrap: balance;
+}
+
+/* =====================================
+   DESCRIPTION
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} .story-description {
+  width: 100%;
+  max-width: 760px;
+
+  font-family: inherit;
+
+  font-size: clamp(19px, 1.5vw, 26px);
+  font-weight: 400;
+  line-height: 1.48;
+
+  letter-spacing: -.015em;
+
+  color: var(--story-text);
+}
+
+#PikletlyOurStory-{{ section.id }} .story-description p {
+  margin: 0;
+  padding: 0;
+}
+
+#PikletlyOurStory-{{ section.id }} .story-description-one {
+  margin-bottom: 28px;
+}
+
+#PikletlyOurStory-{{ section.id }} .story-description-two {
+  margin-bottom: 30px;
+}
+
+/* =====================================
+   BUTTON
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} .story-button {
+  min-height: 62px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 25px;
+
+  padding: 0 32px 0 35px;
+
+  border-radius: 100px;
+
+  background: var(--story-button);
+  color: var(--story-button-text);
+
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+
+  text-decoration: none;
+  border: none;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+#PikletlyOurStory-{{ section.id }} .story-button:hover {
+  transform: translateY(-3px);
+
+  box-shadow: 0 9px 20px rgba(0, 0, 0, .13);
+}
+
+#PikletlyOurStory-{{ section.id }} .story-button svg {
+  width: 21px;
+  height: 21px;
+
+  flex-shrink: 0;
+
+  transition: transform .3s ease;
+}
+
+#PikletlyOurStory-{{ section.id }} .story-button:hover svg {
+  transform: translateX(5px);
+}
+
+/* =====================================
+   RIGHT IMAGE
+===================================== */
+
+#PikletlyOurStory-{{ section.id }} .story-image-wrapper {
+  width: 100%;
+
+  aspect-ratio: 1.30 / 1;
+
+  position: relative;
+  overflow: hidden;
+
+  border-radius: 22px;
+}
+
+#PikletlyOurStory-{{ section.id }} .story-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: {{ section.settings.image_position }};
+
+  transition: transform .7s ease;
+}
+
+@media (hover: hover) {
+
+  #PikletlyOurStory-{{ section.id }} .story-image-wrapper:hover .story-image {
+    transform: scale(1.025);
+  }
+
+}
+
+#PikletlyOurStory-{{ section.id }} .story-image-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 25px;
+
+  background: #eae6dd;
+  color: #25352c;
+
+  text-align: center;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media screen and (min-width: 750px) and (max-width: 1100px) {
+
+  #PikletlyOurStory-{{ section.id }} .story-container {
+    gap: 35px;
+    padding: 55px 35px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-heading {
+    font-size: clamp(38px, 4.8vw, 52px);
+    line-height: 1.13;
+    margin-bottom: 25px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-eyebrow {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description {
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description-one {
+    margin-bottom: 22px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description-two {
+    margin-bottom: 25px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-button {
+    min-height: 54px;
+    padding: 0 24px;
+    font-size: 16px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-image-wrapper {
+    border-radius: 17px;
+  }
+
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media screen and (max-width: 749px) {
+
+  #PikletlyOurStory-{{ section.id }} .story-container {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+
+    gap: 30px;
+
+    padding: 42px 20px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-content {
+    max-width: 100%;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-eyebrow {
+    font-size: 12px;
+    gap: 10px;
+
+    margin-bottom: 18px;
+
+    letter-spacing: .11em;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-line {
+    width: 19px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-heading {
+    font-size: clamp(36px, 8.5vw, 48px);
+
+    line-height: 1.12;
+    letter-spacing: -.035em;
+
+    margin-bottom: 22px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description-one {
+    margin-bottom: 20px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description-two {
+    margin-bottom: 25px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-button {
+    min-height: 52px;
+
+    padding: 0 23px;
+
+    gap: 18px;
+
+    font-size: 15px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-image-wrapper {
+    width: 100%;
+
+    aspect-ratio: 1.15 / 1;
+
+    border-radius: 16px;
+  }
+
+}
+
+/* =====================================
+   SMALL MOBILE
+===================================== */
+
+@media screen and (max-width: 380px) {
+
+  #PikletlyOurStory-{{ section.id }} .story-container {
+    padding: 35px 16px;
+    gap: 25px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-heading {
+    font-size: 35px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-description {
+    font-size: 16px;
+  }
+
+  #PikletlyOurStory-{{ section.id }} .story-button {
+    min-height: 49px;
+    font-size: 14px;
+  }
+
+}
+
+/* =====================================
+   REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #PikletlyOurStory-{{ section.id }} *,
+  #PikletlyOurStory-{{ section.id }} *::before,
+  #PikletlyOurStory-{{ section.id }} *::after {
+
+    animation: none !important;
+    transition: none !important;
+
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Pikletly Our Story",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "OUR STORY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main Heading",
+      "default": "Welcome to Pikletly"
+    },
+    {
+      "type": "richtext",
+      "id": "description_one",
+      "label": "First Paragraph",
+      "default": "<p>We are more than just an online store. We are a lifestyle brand built around quality, comfort and everyday joy.</p>"
+    },
+    {
+      "type": "richtext",
+      "id": "description_two",
+      "label": "Second Paragraph",
+      "default": "<p>From home and kitchen to travel and pet care, Pikletly brings you carefully selected products that fit your life.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Text",
+      "default": "Learn More About Us"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button Link"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Our Story Image"
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Image Alt Text",
+      "default": "Woman relaxing on a sofa holding a coffee cup"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "default": "center center",
+      "options": [
+        {
+          "value": "center center",
+          "label": "Center"
+        },
+        {
+          "value": "center top",
+          "label": "Top"
+        },
+        {
+          "value": "center bottom",
+          "label": "Bottom"
+        },
+        {
+          "value": "left center",
+          "label": "Left"
+        },
+        {
+          "value": "right center",
+          "label": "Right"
+        }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "vertical_padding",
+      "label": "Desktop Vertical Padding",
+      "min": 30,
+      "max": 120,
+      "step": 5,
+      "default": 65,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "horizontal_padding",
+      "label": "Desktop Horizontal Padding",
+      "min": 20,
+      "max": 180,
+      "step": 5,
+      "default": 100,
+      "unit": "px"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background Color",
+      "default": "#F8F6F1"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#151C18"
+    },
+    {
+      "type": "color",
+      "id": "button_color",
+      "label": "Button Background",
+      "default": "#31513E"
+    },
+    {
+      "type": "color",
+      "id": "button_text_color",
+      "label": "Button Text Color",
+      "default": "#FFFFFF"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pikletly Our Story"
+    }
+  ]
+}
+{% endschema %}

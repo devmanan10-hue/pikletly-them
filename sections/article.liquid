@@ -1,6 +1,7 @@
 <article class="sec-pad{% render 'section-classes' %}" style="{% render 'section-vars' %}">
   <div class="wrap" style="max-width:860px">
     <div class="page-head" style="padding-top:0">
+      <ol class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><li><a href="{{ blog.url }}">{{ blog.title | escape }}</a></li><li>{{ article.published_at | time_tag: format: 'date' }}</li></ol>
       <h1 class="h1">{{ article.title | escape }}</h1>
     </div>
     {%- if article.image -%}<div class="story-media" style="aspect-ratio:16/9;margin-bottom:32px">{{ article.image | image_url: width: 1600 | image_tag: class: 'story-img', alt: article.image.alt, widths: '600, 900, 1200, 1600', sizes: '(min-width:900px) 860px, 100vw' }}</div>{%- endif -%}
@@ -35,12 +36,12 @@
     {"type": "color", "id": "text_color", "label": "Text"},
     {"type": "color", "id": "heading_color", "label": "Headings"},
     {"type": "header", "content": "Spacing"},
-    {"type": "range", "id": "pad_top_d", "label": "Top padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
-    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding (desktop)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
-    {"type": "range", "id": "pad_top_t", "label": "Top padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
-    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding (tablet)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
-    {"type": "range", "id": "pad_top_m", "label": "Top padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
-    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding (mobile)", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding — desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding — desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding — tablet", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding — tablet", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding — mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding — mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
     {"type": "header", "content": "Visibility"},
     {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
     {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},

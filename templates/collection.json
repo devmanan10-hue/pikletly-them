@@ -11,32 +11,10 @@
   "sections": {
     "main": {
       "type": "collection",
-      "settings": {
-        "categories": [
-          "women",
-          "men",
-          "accessories",
-          "sets"
-        ]
-      }
-    },
-    "explore": {
-      "type": "lx-collection-nav",
-      "settings": {
-        "collections": [
-          "women",
-          "men",
-          "accessories",
-          "sets",
-          "gym",
-          "run",
-          "yoga"
-        ]
-      }
+      "settings": {}
     }
   },
   "order": [
-    "main",
-    "explore"
+    "main"
   ]
 }

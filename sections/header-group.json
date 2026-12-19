@@ -13,48 +13,102 @@
   "sections": {
     "announcement": {
       "type": "announcement-bar",
+      "blocks": {
+        "shipping": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "text": "Free Shipping Worldwide"
+          }
+        },
+        "payments": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "text": "Secure Payments"
+          }
+        },
+        "support": {
+          "type": "benefit",
+          "settings": {
+            "icon": "support",
+            "text": "24/7 Support"
+          }
+        }
+      },
+      "block_order": ["shipping", "payments", "support"],
       "settings": {
-        "text": "Free shipping over $50 · Save up to $4.99 with matching sets",
-        "show_free": false,
-        "link": "/collections/sets"
+        "height": 29,
+        "show_free": false
       }
     },
     "header": {
       "type": "header",
       "blocks": {
+        "cat_pet": {
+          "type": "category",
+          "settings": {
+            "title": "Pet Essentials",
+            "count_text": "5 products"
+          }
+        },
+        "cat_personal": {
+          "type": "category",
+          "settings": {
+            "title": "Personal Care",
+            "count_text": "2 products"
+          }
+        },
+        "cat_travel": {
+          "type": "category",
+          "settings": {
+            "title": "Travel & Outdoor",
+            "count_text": "3 products"
+          }
+        },
+        "cat_home": {
+          "type": "category",
+          "settings": {
+            "title": "Home & Lifestyle",
+            "count_text": "1 product"
+          }
+        },
         "feat_1": {
           "type": "feature",
           "settings": {
-            "tag": "Hero product",
-            "title": "Seamless High-Waist Leggings",
+            "tag": "Everyday favourite",
+            "title": "RainReady Dog Coat",
             "cta": "Shop now",
-            "link": "/products/seamless-high-waist-leggings"
+            "link": "/collections/all"
           }
         },
         "feat_2": {
           "type": "feature",
           "settings": {
-            "tag": "Bundle & save",
-            "title": "Matching sets from $29.99",
-            "cta": "Shop sets",
-            "link": "/collections/sets"
+            "tag": "Our story",
+            "title": "Made for the way you live",
+            "cta": "Discover Pikletly",
+            "link": "/#story"
           }
         }
       },
       "block_order": [
+        "cat_pet",
+        "cat_personal",
+        "cat_travel",
+        "cat_home",
         "feat_1",
         "feat_2"
       ],
       "settings": {
         "menu": "main-menu",
-        "drawer_menu": "mobile-extra-links",
-        "mega_cats_label": "Shop by category",
-        "mega_all_label": "Shop all activewear",
-        "mega_empty_text": "New training gear landing soon.",
-        "foot_1": "Tracked delivery in [days] business days",
-        "foot_2": "Free shipping over $50",
-        "foot_3": "Size guide on every product",
-        "mega_products": 8
+        "logo_height": 42,
+        "logo_height_mobile": 36,
+        "header_bg": "#FAF8F2",
+        "text_color": "#1F3A26",
+        "show_market": false,
+        "show_search": true,
+        "show_account": true
       }
     }
   },

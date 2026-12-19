@@ -1,21 +1,4 @@
-{%- liquid
-  assign s = section.settings
-  assign cats = s.menu.links
-  assign total = 0
-  if s.menu != blank
-    assign total = cats.size | at_most: s.limit
-  endif
-  assign big_layout = false
-  if total == 3 or total == 4 or total == 5
-    assign big_layout = true
-  endif
-  assign smalls = total
-  if big_layout
-    assign smalls = total | minus: 1
-  endif
-  assign tail = smalls | modulo: 2
--%}
-{%- if total > 0 -%}
+{%- assign s = section.settings -%}
 <section class="block cats-sec{% render 'section-classes' %}" id="collections" aria-labelledby="colTitle-{{ section.id }}" style="{% render 'section-vars' %}">
   <div class="wrap">
     <div class="sec-head split reveal">
@@ -25,85 +8,41 @@
       </div>
       {%- if s.link_label != blank -%}<a href="{{ s.link | default: routes.all_products_collection_url }}" class="sec-link">{{ s.link_label | escape }} <span aria-hidden="true">→</span></a>{%- endif -%}
     </div>
-    <div class="cat-grid cat-grid--{{ total }}{% if tail == 1 %} cat-grid--tail{% endif %}">
-      {%- for link in cats limit: total -%}
+    <div class="cat-grid">
+      {%- for block in section.blocks -%}
         {%- liquid
-          assign col = nil
-          if link.type == 'collection_link'
-            assign col = link.object
-          elsif link.type == 'catalog_link'
-            assign col = collections.all
+          assign b = block.settings
+          assign col = b.collection
+          assign ttl = b.title | default: col.title
+          assign url = b.link | default: col.url | default: routes.all_products_collection_url
+          assign img = b.image | default: col.featured_image
+          assign desc = b.description
+          if desc == blank and col
+            assign desc = col.description | strip_html | truncate: 140
           endif
-          assign ttl = link.title
-          if col and s.use_menu_titles == false
-            assign ttl = col.title
-          endif
-          assign img = nil
-          if col
-            assign img = col.featured_image
-          elsif link.type == 'product_link'
-            assign img = link.object.featured_image
-          elsif link.type == 'page_link' or link.type == 'blog_link'
-            assign img = link.object.image
-          endif
-          assign desc = ''
-          if s.show_description and col
-            assign desc = col.description | strip_html | strip | truncate: 140
-          endif
-          assign cta = s.cta | default: '[title]' | replace: '[title]', ttl
-          assign tone = forloop.index0 | modulo: 4
+          assign cta = b.cta | default: 'Shop [title]' | replace: '[title]', ttl
+          assign i = forloop.index0 | modulo: 4
         -%}
-        <a class="cat tone--{{ tone }}{% if big_layout and forloop.first %} is-big{% endif %} reveal" href="{{ link.url }}" aria-labelledby="cat-{{ section.id }}-{{ forloop.index }}" style="--i:{{ forloop.index0 }}">
-          {%- if img -%}
-            {%- if forloop.first -%}{%- assign sz = '(min-width:1025px) 45vw, (min-width:768px) 100vw, 82vw' -%}{%- else -%}{%- assign sz = '(min-width:1025px) 30vw, (min-width:768px) 50vw, 82vw' -%}{%- endif -%}
-            {{ img | image_url: width: 1600 | image_tag: class: 'cat-img', alt: img.alt, loading: 'lazy', widths: '400, 600, 800, 1000, 1300, 1600', sizes: sz }}
-          {%- endif -%}
+        <a class="cat cat--{{ i }} reveal" href="{{ url }}" aria-labelledby="cat-{{ block.id }}" {{ block.shopify_attributes }}>
+          {%- if img -%}{{ img | image_url: width: 1400 | image_tag: class: 'cat-img', alt: '', loading: 'lazy', widths: '400, 600, 800, 1000, 1400', sizes: '(min-width:1025px) 40vw, (min-width:768px) 100vw, 82vw' }}{%- endif -%}
           <span class="cat-shade" aria-hidden="true"></span>
           <span class="cat-body">
-            {%- if s.show_count and col and col.products_count > 0 -%}<span class="cat-count">{{ 'collections.products_count' | t: count: col.products_count }}</span>{%- endif -%}
-            <h3 id="cat-{{ section.id }}-{{ forloop.index }}" class="cat-name">{{ ttl | escape }}</h3>
+            {%- if b.count_text != blank -%}<span class="cat-count">{{ b.count_text | escape }}</span>{%- elsif col and b.show_count -%}<span class="cat-count">{{ 'collections.products_count' | t: count: col.products_count }}</span>{%- endif -%}
+            <h3 id="cat-{{ block.id }}" class="cat-name">{{ ttl | escape }}</h3>
             {%- if desc != blank -%}<span class="cat-desc">{{ desc | escape }}</span>{%- endif -%}
-            {%- if cta != blank -%}<span class="cat-cta">{{ cta | escape }} <span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>{%- endif -%}
+            <span class="cat-cta">{{ cta | escape }} <span class="cat-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></span>
           </span>
         </a>
       {%- endfor -%}
     </div>
   </div>
 </section>
-{%- elsif request.design_mode -%}
-<section class="block cats-sec{% render 'section-classes' %}" style="{% render 'section-vars' %}">
-  <div class="wrap">
-    <div class="fp-editor-note">
-      <p class="eyebrow">{{ s.heading | escape }}</p>
-      <p>Choose a category menu in this section's settings, then add collections to it in Shopify Admin › Content › Menus. This section is hidden from customers until the menu has items.</p>
-    </div>
-  </div>
-</section>
-{%- endif -%}
 
 {% schema %}
 {
   "name": "Shop by category",
   "tag": "div",
   "settings": [
-    {
-      "type": "paragraph",
-      "content": "Categories come from a menu in Shopify Admin › Content › Menus. Add, remove or reorder collections there. Each card uses the collection's own title, image and description from Admin › Products › Collections."
-    },
-    {
-      "type": "link_list",
-      "id": "menu",
-      "label": "Category menu"
-    },
-    {
-      "type": "range",
-      "id": "limit",
-      "label": "Maximum categories",
-      "min": 1,
-      "max": 8,
-      "step": 1,
-      "default": 8
-    },
     {
       "type": "text",
       "id": "eyebrow",
@@ -114,7 +53,7 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Find what fits your everyday"
+      "default": "Find What Fits Your Everyday"
     },
     {
       "type": "text",
@@ -128,35 +67,8 @@
       "label": "Link"
     },
     {
-      "type": "header",
-      "content": "Cards"
-    },
-    {
-      "type": "checkbox",
-      "id": "use_menu_titles",
-      "label": "Use menu item names",
-      "default": false,
-      "info": "Off: cards show the collection title. On: cards show the name typed in the menu."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_count",
-      "label": "Show product count",
-      "default": true,
-      "info": "Hidden for empty collections."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_description",
-      "label": "Show collection description",
-      "default": true
-    },
-    {
-      "type": "text",
-      "id": "cta",
-      "label": "Card button text",
-      "default": "Shop [title]",
-      "info": "[title] is replaced with the category name."
+      "type": "paragraph",
+      "content": "The first four categories use the design's mosaic layout (large tile, two squares, wide tile)."
     },
     {
       "type": "header",
@@ -193,7 +105,7 @@
     {
       "type": "range",
       "id": "pad_top_d",
-      "label": "Top padding (desktop)",
+      "label": "Top padding — desktop",
       "min": 0,
       "max": 200,
       "step": 2,
@@ -203,7 +115,7 @@
     {
       "type": "range",
       "id": "pad_bottom_d",
-      "label": "Bottom padding (desktop)",
+      "label": "Bottom padding — desktop",
       "min": 0,
       "max": 200,
       "step": 2,
@@ -213,7 +125,7 @@
     {
       "type": "range",
       "id": "pad_top_t",
-      "label": "Top padding (tablet)",
+      "label": "Top padding — tablet",
       "min": 0,
       "max": 200,
       "step": 2,
@@ -223,7 +135,7 @@
     {
       "type": "range",
       "id": "pad_bottom_t",
-      "label": "Bottom padding (tablet)",
+      "label": "Bottom padding — tablet",
       "min": 0,
       "max": 200,
       "step": 2,
@@ -233,7 +145,7 @@
     {
       "type": "range",
       "id": "pad_top_m",
-      "label": "Top padding (mobile)",
+      "label": "Top padding — mobile",
       "min": 0,
       "max": 200,
       "step": 2,
@@ -243,7 +155,7 @@
     {
       "type": "range",
       "id": "pad_bottom_m",
-      "label": "Bottom padding (mobile)",
+      "label": "Bottom padding — mobile",
       "min": 0,
       "max": 200,
       "step": 2,
@@ -287,9 +199,84 @@
       "default": false
     }
   ],
+  "blocks": [
+    {
+      "type": "category",
+      "name": "Category",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "info": "Defaults to the collection title."
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "info": "Defaults to the collection description."
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Defaults to the collection image."
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom link"
+        },
+        {
+          "type": "text",
+          "id": "cta",
+          "label": "Button text",
+          "default": "Shop [title]",
+          "info": "[title] is replaced with the category title."
+        },
+        {
+          "type": "checkbox",
+          "id": "show_count",
+          "label": "Show product count",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "count_text",
+          "label": "Count label override"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  },
   "presets": [
     {
-      "name": "Shop by category"
+      "name": "Shop by category",
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        }
+      ]
     }
   ]
 }

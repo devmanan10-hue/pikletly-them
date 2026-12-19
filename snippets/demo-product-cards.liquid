@@ -1,0 +1,31 @@
+{% doc %}
+  Onboarding preview shown only while the store has no products: the ten products from the approved
+  Pikletly design, rendered with the real card markup. Disappears automatically once products exist.
+
+  @param {number} [limit] - Maximum number of cards
+
+  @example
+  {% render 'demo-product-cards', limit: 10 %}
+{% enddoc %}
+{%- liquid
+  assign rows = "Pet Essentials|EasyClean Grooming Brush|A practical grooming essential designed to make brushing and everyday coat care easier.|1795||0|moss;Personal Care|SoftDry Hair Towel Wrap|A convenient microfibre towel wrap for a more comfortable post-wash routine.|1695|2-pack|0|clay;Travel & Outdoor|ReadyGo Waterproof Dry Bag|Keeps your essentials organised during travel and outdoor activities.|2195||3|;Pet Essentials|PawFresh Cleaning Cup|Helps clean muddy paws after outdoor adventures.|1895||3|moss;Personal Care|CoolComfort Towel Set|A practical two-pack of cooling towels for everyday comfort and outdoor activities.|1595|2-pack|0|dusk;Home & Lifestyle|DriveOrganised Seat Back Organiser|Keeps everyday essentials within reach and makes better use of car space.|2095||0|;Pet Essentials|RainReady Dog Coat|A waterproof outer layer for your dog's outdoor adventures.|2895|Size guide|6|clay;Travel & Outdoor|OutdoorEscape Picnic Blanket|A waterproof picnic blanket for relaxing days and time spent together.|3895||0|dusk;Pet Essentials|CleanSpace Cat Litter Mat|A double-layer mat that makes the area around the litter tray easier to manage.|2395|Large|0|moss;Pet Essentials|CoolRest Pet Mat|A cooling mat that gives your pet a more comfortable place to rest.|3395||4|" | split: ';'
+  assign max = limit | default: 10
+-%}
+{%- for row in rows limit: max -%}
+  {%- assign p = row | split: '|' -%}
+  {%- assign sizes = p[5] | plus: 0 -%}
+  <article class="pc reveal in" style="--i:{{ forloop.index0 | modulo: 5 }}">
+    <div class="pc-frame ph {{ p[6] }}">
+      <a href="{{ routes.all_products_collection_url }}" class="pc-media" tabindex="-1" aria-hidden="true"></a>
+      {%- if p[4] != blank -%}<span class="pc-badge">{{ p[4] }}</span>{%- endif -%}
+      <a class="pc-add" href="{{ routes.all_products_collection_url }}" aria-label="{{ p[1] }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>{% if sizes > 0 %}{{ 'products.choose_size' | t }}{% else %}{{ 'products.add_to_bag' | t }}{% endif %}</span></a>
+    </div>
+    <div class="pc-info">
+      <p class="pc-cat">{{ p[0] }}</p>
+      <h3 class="pc-name"><a href="{{ routes.all_products_collection_url }}">{{ p[1] }}</a></h3>
+      <p class="pc-benefit">{{ p[2] }}</p>
+      <div class="pc-row"><span class="pc-price">{% if sizes > 0 %}<span class="pc-from">{{ 'products.from' | t }}</span> {% endif %}{{ p[3] | plus: 0 | money }}</span>{% if sizes > 0 %}<span class="pc-opt">{{ 'products.sizes_count' | t: count: sizes }}</span>{% endif %}</div>
+    </div>
+  </article>
+{%- endfor -%}
+

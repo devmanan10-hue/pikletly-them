@@ -1,0 +1,700 @@
+
+{% comment %}
+  PIKLETLY EXPERIENCE STATS SECTION
+  File: pikletly-experience-stats.liquid
+  HTML + CSS + JavaScript + Shopify Schema
+{% endcomment %}
+
+<section
+  id="PikletlyExperience-{{ section.id }}"
+  class="pikletly-experience"
+  style="
+    --exp-bg: {{ section.settings.background_color }};
+    --exp-card: {{ section.settings.card_color }};
+    --exp-text: {{ section.settings.text_color }};
+    --exp-divider: {{ section.settings.divider_color }};
+  "
+>
+  <div class="exp-container">
+
+    <div class="exp-card">
+
+      <!-- SECTION HEADER -->
+      <div class="exp-header">
+
+        {% if section.settings.eyebrow != blank %}
+          <div class="exp-eyebrow">
+            <span class="exp-line"></span>
+            {{ section.settings.eyebrow | escape }}
+            <span class="exp-line"></span>
+          </div>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="exp-heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {% endif %}
+
+      </div>
+
+      <!-- STATISTICS -->
+      <div class="exp-grid">
+
+        <!-- ITEM 1 -->
+        <div class="exp-item">
+
+          <div class="exp-value">
+            {{ section.settings.value_1 | escape }}
+          </div>
+
+          <div class="exp-label">
+            {{ section.settings.label_1 | escape }}
+          </div>
+
+        </div>
+
+        <!-- ITEM 2 -->
+        <div class="exp-item">
+
+          <div class="exp-prefix">
+            {{ section.settings.prefix_2 | escape }}
+          </div>
+
+          <div class="exp-value">
+            {{ section.settings.value_2 | escape }}
+          </div>
+
+          <div class="exp-label">
+            {{ section.settings.label_2 | escape }}
+          </div>
+
+        </div>
+
+        <!-- ITEM 3 -->
+        <div class="exp-item">
+
+          <div class="exp-prefix">
+            {{ section.settings.prefix_3 | escape }}
+          </div>
+
+          <div class="exp-value exp-value-small">
+            {{ section.settings.value_3 | escape }}
+          </div>
+
+          <div class="exp-label">
+            {{ section.settings.label_3 | escape }}
+          </div>
+
+        </div>
+
+        <!-- ITEM 4 -->
+        <div class="exp-item">
+
+          <div class="exp-prefix">
+            {{ section.settings.prefix_4 | escape }}
+          </div>
+
+          <div class="exp-value exp-value-small">
+            {{ section.settings.value_4 | escape }}
+          </div>
+
+          <div class="exp-label">
+            {{ section.settings.label_4 | escape }}
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+
+/* =========================================
+   MAIN SECTION
+========================================= */
+
+#PikletlyExperience-{{ section.id }} {
+  width: 100%;
+  background: var(--exp-bg);
+  color: var(--exp-text);
+
+  /* Desktop horizontal alignment matching header */
+  padding: 0 20px 30px;
+
+  overflow: hidden;
+}
+
+#PikletlyExperience-{{ section.id }} *,
+#PikletlyExperience-{{ section.id }} *::before,
+#PikletlyExperience-{{ section.id }} *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   OUTER CONTAINER
+========================================= */
+
+#PikletlyExperience-{{ section.id }} .exp-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   CREAM CARD
+========================================= */
+
+#PikletlyExperience-{{ section.id }} .exp-card {
+  width: 100%;
+  background: var(--exp-card);
+
+  border-radius: 28px;
+
+  padding: 38px 35px 42px;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+#PikletlyExperience-{{ section.id }} .exp-header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+/* EYEBROW */
+
+#PikletlyExperience-{{ section.id }} .exp-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 12px;
+  margin-bottom: 17px;
+
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+
+  letter-spacing: .14em;
+  text-transform: uppercase;
+
+  color: var(--exp-text);
+}
+
+#PikletlyExperience-{{ section.id }} .exp-line {
+  display: inline-block;
+
+  width: 24px;
+  height: 2px;
+
+  flex-shrink: 0;
+
+  background: currentColor;
+  opacity: .8;
+}
+
+/* MAIN HEADING */
+
+#PikletlyExperience-{{ section.id }} .exp-heading {
+  margin: 0;
+  padding: 0;
+
+  color: var(--exp-text);
+
+  font-family: inherit;
+  font-size: clamp(34px, 3.3vw, 56px);
+  font-weight: 750;
+
+  line-height: 1.15;
+  letter-spacing: -.04em;
+
+  text-align: center;
+}
+
+/* =========================================
+   STATISTICS GRID
+========================================= */
+
+#PikletlyExperience-{{ section.id }} .exp-grid {
+  display: grid;
+
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+
+  align-items: center;
+
+  width: 100%;
+}
+
+/* =========================================
+   STAT ITEM
+========================================= */
+
+#PikletlyExperience-{{ section.id }} .exp-item {
+  min-width: 0;
+  min-height: 130px;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  padding: 5px 22px;
+
+  border-right: 2px solid var(--exp-divider);
+}
+
+#PikletlyExperience-{{ section.id }} .exp-item:last-child {
+  border-right: none;
+}
+
+/* PREFIX TEXT */
+
+#PikletlyExperience-{{ section.id }} .exp-prefix {
+  color: var(--exp-text);
+
+  font-family: inherit;
+  font-size: 21px;
+  font-weight: 400;
+
+  line-height: 1.3;
+
+  margin-bottom: 2px;
+}
+
+/* STAT VALUE */
+
+#PikletlyExperience-{{ section.id }} .exp-value {
+  color: var(--exp-text);
+
+  font-family: inherit;
+  font-size: clamp(38px, 3.2vw, 58px);
+  font-weight: 750;
+
+  line-height: 1.08;
+  letter-spacing: -.035em;
+
+  white-space: nowrap;
+}
+
+#PikletlyExperience-{{ section.id }} .exp-value-small {
+  font-size: clamp(25px, 2.3vw, 39px);
+  letter-spacing: -.025em;
+}
+
+/* DESCRIPTION */
+
+#PikletlyExperience-{{ section.id }} .exp-label {
+  color: var(--exp-text);
+
+  font-family: inherit;
+  font-size: clamp(16px, 1.3vw, 22px);
+  font-weight: 400;
+
+  line-height: 1.4;
+
+  margin-top: 12px;
+}
+
+/* =========================================
+   ANIMATION INITIAL STATE
+========================================= */
+
+#PikletlyExperience-{{ section.id }}.exp-animated .exp-header,
+#PikletlyExperience-{{ section.id }}.exp-animated .exp-item {
+  opacity: 0;
+  transform: translateY(24px);
+
+  transition:
+    opacity .75s ease,
+    transform .75s cubic-bezier(.2,.7,.3,1);
+}
+
+/* =========================================
+   ANIMATION VISIBLE STATE
+========================================= */
+
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-header,
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADER */
+
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-header {
+  transition-delay: .05s;
+}
+
+/* STAGGER ANIMATION */
+
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-item:nth-child(1) {
+  transition-delay: .15s;
+}
+
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-item:nth-child(2) {
+  transition-delay: .28s;
+}
+
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-item:nth-child(3) {
+  transition-delay: .41s;
+}
+
+#PikletlyExperience-{{ section.id }}.exp-visible .exp-item:nth-child(4) {
+  transition-delay: .54s;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media screen and (min-width: 750px) and (max-width: 1050px) {
+
+  #PikletlyExperience-{{ section.id }} {
+    padding: 45px 4.2vw;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-card {
+    padding: 35px 20px;
+    border-radius: 23px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-header {
+    margin-bottom: 30px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-eyebrow {
+    font-size: 14px;
+    margin-bottom: 15px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-heading {
+    font-size: 40px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-item {
+    min-height: 115px;
+    padding: 5px 12px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-value {
+    font-size: 39px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-value-small {
+    font-size: 26px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-prefix {
+    font-size: 17px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-label {
+    font-size: 15px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media screen and (max-width: 749px) {
+
+  #PikletlyExperience-{{ section.id }} {
+    padding: 35px 20px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-card {
+    padding: 32px 15px;
+    border-radius: 20px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-header {
+    margin-bottom: 27px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-eyebrow {
+    font-size: 12px;
+    gap: 9px;
+    margin-bottom: 13px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-line {
+    width: 18px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-heading {
+    font-size: clamp(27px, 7vw, 36px);
+    line-height: 1.2;
+    letter-spacing: -.04em;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-item {
+    min-height: 120px;
+
+    padding: 15px 8px;
+
+    border-right: 1px solid var(--exp-divider);
+    border-bottom: 1px solid var(--exp-divider);
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-item:nth-last-child(-n+2) {
+    border-bottom: none;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-value {
+    font-size: 38px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-value-small {
+    font-size: clamp(21px, 5.5vw, 29px);
+    white-space: normal;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-prefix {
+    font-size: 15px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-label {
+    font-size: 14px;
+    line-height: 1.4;
+    margin-top: 9px;
+  }
+
+}
+
+/* =========================================
+   EXTRA SMALL MOBILE
+========================================= */
+
+@media screen and (max-width: 380px) {
+
+  #PikletlyExperience-{{ section.id }} {
+    padding: 30px 15px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-card {
+    padding: 27px 10px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-value {
+    font-size: 33px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-value-small {
+    font-size: 21px;
+  }
+
+  #PikletlyExperience-{{ section.id }} .exp-label {
+    font-size: 12px;
+  }
+
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #PikletlyExperience-{{ section.id }} *,
+  #PikletlyExperience-{{ section.id }} *::before,
+  #PikletlyExperience-{{ section.id }} *::after {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+}
+
+</style>
+
+{% schema %}
+{
+  "name": "Pikletly Experience Stats",
+  "settings": [
+
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "OUR EXPERIENCE"
+    },
+
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "A Glance at Our Journey"
+    },
+
+    {
+      "type": "header",
+      "content": "Statistic 1"
+    },
+
+    {
+      "type": "text",
+      "id": "value_1",
+      "label": "Value",
+      "default": "10+"
+    },
+
+    {
+      "type": "text",
+      "id": "label_1",
+      "label": "Description",
+      "default": "Years of Quality Service"
+    },
+
+    {
+      "type": "header",
+      "content": "Statistic 2"
+    },
+
+    {
+      "type": "text",
+      "id": "prefix_2",
+      "label": "Top Text",
+      "default": "Trusted by"
+    },
+
+    {
+      "type": "text",
+      "id": "value_2",
+      "label": "Value",
+      "default": "100K+"
+    },
+
+    {
+      "type": "text",
+      "id": "label_2",
+      "label": "Description",
+      "default": "Happy Customers"
+    },
+
+    {
+      "type": "header",
+      "content": "Statistic 3"
+    },
+
+    {
+      "type": "text",
+      "id": "prefix_3",
+      "label": "Top Text",
+      "default": "Available in"
+    },
+
+    {
+      "type": "text",
+      "id": "value_3",
+      "label": "Value",
+      "default": "USA, AU and EU"
+    },
+
+    {
+      "type": "text",
+      "id": "label_3",
+      "label": "Description",
+      "default": "Worldwide"
+    },
+
+    {
+      "type": "header",
+      "content": "Statistic 4"
+    },
+
+    {
+      "type": "text",
+      "id": "prefix_4",
+      "label": "Top Text",
+      "default": "A Growing"
+    },
+
+    {
+      "type": "text",
+      "id": "value_4",
+      "label": "Value",
+      "default": "Community"
+    },
+
+    {
+      "type": "text",
+      "id": "label_4",
+      "label": "Description",
+      "default": "of Loyal Shoppers"
+    },
+
+    {
+      "type": "header",
+      "content": "Design Settings"
+    },
+
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Section Background",
+      "default": "#F8F6F1"
+    },
+
+    {
+      "type": "color",
+      "id": "card_color",
+      "label": "Card Background",
+      "default": "#F4F0E7"
+    },
+
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#18211C"
+    },
+
+    {
+      "type": "color",
+      "id": "divider_color",
+      "label": "Divider Color",
+      "default": "#D6D0C5"
+    },
+
+    {
+      "type": "range",
+      "id": "section_padding",
+      "label": "Section Vertical Padding",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "default": 45,
+      "unit": "px"
+    }
+
+  ],
+
+  "presets": [
+    {
+      "name": "Pikletly Experience Stats"
+    }
+  ]
+}
+{% endschema %}

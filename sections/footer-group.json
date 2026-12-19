@@ -17,19 +17,39 @@
         "quick": {
           "type": "links",
           "settings": {
-            "menu": "footer"
+            "heading": "Quick Links",
+            "menu": "",
+            "link_1_label": "Home",
+            "link_1_url": "/",
+            "link_2_label": "Shop",
+            "link_2_url": "/collections/all",
+            "link_3_label": "About Us",
+            "link_3_url": "/pages/about",
+            "link_4_label": "FAQs",
+            "link_4_url": "/pages/faqs",
+            "link_5_label": "Contact",
+            "link_5_url": "/pages/contact"
           }
         },
         "support": {
           "type": "links",
           "settings": {
-            "menu": "customer-support"
+            "heading": "Customer Care",
+            "menu": "",
+            "link_1_label": "Shipping Policy",
+            "link_1_url": "/policies/shipping-policy",
+            "link_2_label": "Return Policy",
+            "link_2_url": "/policies/refund-policy",
+            "link_3_label": "FAQs",
+            "link_3_url": "/pages/faqs",
+            "link_4_label": "Support",
+            "link_4_url": "mailto:hello@pikletly.com"
           }
         },
         "news": {
-          "type": "text",
+          "type": "social",
           "settings": {
-            "heading": "Join the crew"
+            "heading": "Stay Connected"
           }
         }
       },
@@ -39,21 +59,26 @@
         "news"
       ],
       "settings": {
-        "text": "Pikletly Activewear: training gear for the gym, running and yoga. Built to move, priced to repeat."
-      }
-    },
-    "newsletter": {
-      "type": "newsletter",
-      "settings": {
-        "eyebrow": "Join the crew",
-        "heading": "Get first access to new drops",
-        "text": "New colours, restocks and set offers, straight to your inbox. No spam, just training gear.",
-        "btn_label": "Sign me up"
+        "text": "Shop Smart. Live Better.",
+        "bottom_text": "Shop Smart. Live Better.",
+        "copyright": "© 2026 Pikletly. All rights reserved.",
+        "logo_height": 56,
+        "show_social": false,
+        "show_market": false,
+        "payment_style": "none",
+        "bg_color": "#1F3A26",
+        "text_color": "#FAF8F2",
+        "body_color": "#FAF8F2",
+        "pad_top_d": 24,
+        "pad_bottom_d": 16,
+        "pad_top_t": 24,
+        "pad_bottom_t": 16,
+        "pad_top_m": 20,
+        "pad_bottom_m": 16
       }
     }
   },
   "order": [
-    "newsletter",
     "footer"
   ]
 }

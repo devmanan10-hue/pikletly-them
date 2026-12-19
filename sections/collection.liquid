@@ -1,164 +1,76 @@
-{%- liquid
-  assign s = section.settings
-  assign sort_value = collection.sort_by | default: 'best-selling'
-  assign has_products = false
-  if collection.all_products_count > 0
-    assign has_products = true
-  endif
--%}
-<section class="sec-pad shop{% render 'section-classes' %}" style="{% render 'section-vars' %}--cols:{{ s.columns_desktop }}" data-shop>
+{%- assign s = section.settings -%}
+<section class="sec-pad{% render 'section-classes' %}" style="{% render 'section-vars' %}">
   <div class="wrap">
     <div class="page-head" style="padding-top:0">
+      <ol class="crumbs" aria-label="{{ 'general.breadcrumbs' | t }}"><li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li><li aria-current="page">{{ collection.title | escape }}</li></ol>
       {%- if s.show_image and collection.image -%}
         <div class="coll-banner">{{ collection.image | image_url: width: 2000 | image_tag: alt: collection.image.alt, widths: '600, 900, 1200, 1600, 2000', sizes: '100vw' }}</div>
       {%- endif -%}
       {%- if s.eyebrow != blank -%}<p class="eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
-      <h1 class="h1">{%- if collection.handle == 'all' -%}{{ 'collections.all_title' | t }}{%- else -%}{{ collection.title | escape }}{%- endif -%}</h1>
+      <h1 class="h1">{{ collection.title | escape }}</h1>
       {%- if s.show_description and collection.description != blank -%}<div class="lede rte">{{ collection.description }}</div>{%- endif -%}
     </div>
 
-    {%- if has_products -%}
-      {%- liquid
-        assign f_any = false
-        if s.show_categories or s.show_price or s.show_sale
-          assign f_any = true
-        endif
-      -%}
-      <div class="shop-layout{% unless f_any %} shop-layout--full{% endunless %}">
-        {%- if f_any -%}
-          <aside class="sf" id="sf-{{ section.id }}" aria-label="{{ 'collections.filters' | t }}" data-sf-panel>
-            <div class="sf-head">
-              <p class="sf-title">{{ 'collections.filters' | t }}</p>
-              <button type="button" class="sf-reset" data-sf-reset hidden>{{ 'collections.reset_all' | t }}</button>
-              <button type="button" class="icon-btn sf-close" data-sf-close aria-label="{{ 'collections.close_filters' | t }}"><svg><use href="#i-x"/></svg></button>
-            </div>
-            <div class="sf-body">
-              {%- if s.show_categories -%}
-                <details class="sf-group" open data-sf-group="cat">
-                  <summary>{{ 'collections.category' | t }} <span aria-hidden="true"></span></summary>
-                  <div class="sf-cats" data-sf-cats role="group" aria-label="{{ 'collections.category' | t }}"></div>
+    {%- paginate collection.products by s.per_page -%}
+      <form class="toolbar" method="get" action="{{ collection.url }}" data-collection-form>
+        <div class="filters">
+          {%- if s.show_filters -%}
+            {%- for filter in collection.filters -%}
+              {%- if filter.type == 'list' or filter.type == 'boolean' -%}
+                <details>
+                  <summary>{{ filter.label | escape }}{% if filter.active_values.size > 0 %} ({{ filter.active_values.size }}){% endif %} <span aria-hidden="true">+</span></summary>
+                  <div class="f-pop">
+                    {%- for v in filter.values -%}
+                      <label><input type="checkbox" name="{{ v.param_name }}" value="{{ v.value }}"{% if v.active %} checked{% endif %}{% if v.count == 0 and v.active == false %} disabled{% endif %}> {{ v.label | escape }} <span class="meta">({{ v.count }})</span></label>
+                    {%- endfor -%}
+                    <div class="f-actions"><a href="{{ filter.url_to_remove }}" class="meta">{{ 'collections.clear' | t }}</a><button type="submit" class="chip">{{ 'collections.apply' | t }}</button></div>
+                  </div>
                 </details>
-              {%- endif -%}
-              {%- if s.show_price -%}
-                <details class="sf-group" open data-sf-group="price">
-                  <summary>{{ 'collections.price' | t }} <span aria-hidden="true"></span></summary>
-                  <div class="sf-price" data-sf-price>
-                    <div class="sf-range">
-                      <div class="sf-track"><span class="sf-fill" data-sf-fill></span></div>
-                      <input type="range" data-sf-lo aria-label="{{ 'collections.min_price' | t }}">
-                      <input type="range" data-sf-hi aria-label="{{ 'collections.max_price' | t }}">
-                    </div>
-                    <div class="sf-inputs">
-                      <label><span>{{ 'collections.min' | t }}</span><input type="number" inputmode="decimal" data-sf-lo-n min="0"></label>
-                      <span class="sf-dash" aria-hidden="true">to</span>
-                      <label><span>{{ 'collections.max' | t }}</span><input type="number" inputmode="decimal" data-sf-hi-n min="0"></label>
-                    </div>
+              {%- elsif filter.type == 'price_range' -%}
+                <details>
+                  <summary>{{ filter.label | escape }} <span aria-hidden="true">+</span></summary>
+                  <div class="f-pop">
+                    <label>{{ 'collections.from' | t }} <input class="input" type="number" style="min-height:40px" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}" placeholder="0" min="0"></label>
+                    <label>{{ 'collections.to' | t }} <input class="input" type="number" style="min-height:40px" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}" min="0"></label>
+                    <div class="f-actions"><a href="{{ filter.url_to_remove }}" class="meta">{{ 'collections.clear' | t }}</a><button type="submit" class="chip">{{ 'collections.apply' | t }}</button></div>
                   </div>
                 </details>
               {%- endif -%}
-              {%- if s.show_sale -%}
-                <details class="sf-group" open data-sf-group="sale">
-                  <summary>{{ 'collections.offers' | t }} <span aria-hidden="true"></span></summary>
-                  <label class="sf-switch">
-                    <input type="checkbox" data-sf-sale>
-                    <span class="sf-switch-ui" aria-hidden="true"></span>
-                    <span class="sf-switch-label">{{ 'collections.on_sale' | t }}</span>
-                    <span class="sf-n" data-sf-sale-n></span>
-                  </label>
-                </details>
-              {%- endif -%}
-            </div>
-            <div class="sf-foot">
-              <button type="button" class="btn2 sf-apply" data-sf-close>{{ 'collections.show_results' | t }} <span data-sf-total></span></button>
-            </div>
-          </aside>
-          <div class="sf-scrim" data-sf-scrim></div>
-        {%- endif -%}
-
-        <div class="shop-main">
-          <form class="shop-bar" method="get" action="{{ collection.url }}" role="search" data-sf-bar>
-            {%- if s.show_search -%}
-              <label class="sf-search">
-                <svg aria-hidden="true"><use href="#i-search"/></svg>
-                <span class="sr-only">{{ 'collections.search_label' | t }}</span>
-                <input type="search" name="q" placeholder="{{ 'collections.search_placeholder' | t }}" autocomplete="off" data-sf-q>
-                <button type="button" class="sf-q-clear" data-sf-q-clear aria-label="{{ 'collections.clear_search' | t }}" hidden><svg><use href="#i-x"/></svg></button>
-              </label>
-            {%- endif -%}
-            <div class="shop-bar-r">
-              {%- if f_any -%}
-                <button type="button" class="sf-open" data-sf-open aria-controls="sf-{{ section.id }}" aria-expanded="false">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>
-                  {{ 'collections.filters' | t }} <span class="sf-badge" data-sf-badge hidden></span>
-                </button>
-              {%- endif -%}
-              <p class="sf-count" aria-live="polite" data-sf-count>{{ 'collections.products_count' | t: count: collection.products_count }}</p>
-              {%- if s.show_sort -%}
-                <label class="sf-sort">
-                  <span>{{ 'collections.sort_by' | t }}</span>
-                  <select name="sort_by" data-sf-sort>
-                    <option value="best-selling"{% if sort_value == 'best-selling' %} selected{% endif %}>{{ 'collections.sort.popular' | t }}</option>
-                    <option value="created-descending"{% if sort_value == 'created-descending' %} selected{% endif %}>{{ 'collections.sort.newest' | t }}</option>
-                    <option value="price-ascending"{% if sort_value == 'price-ascending' %} selected{% endif %}>{{ 'collections.sort.price_asc' | t }}</option>
-                    <option value="price-descending"{% if sort_value == 'price-descending' %} selected{% endif %}>{{ 'collections.sort.price_desc' | t }}</option>
-                  </select>
-                </label>
-                <noscript><button type="submit" class="chip">{{ 'collections.apply' | t }}</button></noscript>
-              {%- endif -%}
-            </div>
-          </form>
-          <div class="sf-chips" data-sf-chips hidden></div>
-
-          {%- paginate collection.products by s.per_page -%}
-            <div class="pgrid pgrid-m--{{ s.columns_mobile }}" data-sf-grid>
-              {%- for product in collection.products -%}
-                {% render 'product-card', product: product, index: forloop.index0, heading: 'h2' %}
-              {%- endfor -%}
-            </div>
-            <div data-sf-native>{%- render 'pagination', paginate: paginate -%}</div>
-          {%- endpaginate -%}
-
-          <div class="sf-empty" data-sf-empty hidden>
-            <p class="sf-empty-h">{{ 'collections.no_match_title' | t }}</p>
-            <p>{{ 'collections.no_match_text' | t }}</p>
-            <button type="button" class="btn2" data-sf-reset>{{ 'collections.reset_all' | t }}</button>
-          </div>
-          <div class="sf-more" data-sf-more-wrap hidden>
-            <p class="meta" data-sf-progress></p>
-            <div class="sf-progress" aria-hidden="true"><span data-sf-bar-fill></span></div>
-            <button type="button" class="btn2 sf-more-btn" data-sf-more>{{ 'collections.load_more' | t }}</button>
-          </div>
+            {%- endfor -%}
+          {%- endif -%}
+          <span style="align-self:center">{{ 'collections.products_count' | t: count: collection.products_count }}</span>
         </div>
-      </div>
+        {%- if s.show_sort -%}
+          <label style="display:flex;align-items:center;gap:10px">{{ 'collections.sort_by' | t }}
+            <select name="sort_by" data-autosubmit>
+              {%- assign sort_by = collection.sort_by | default: collection.default_sort_by -%}
+              {%- for option in collection.sort_options -%}<option value="{{ option.value }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name }}</option>{%- endfor -%}
+            </select>
+          </label>
+        {%- endif -%}
+      </form>
+      {%- assign active = 0 -%}
+      {%- for filter in collection.filters -%}{%- assign active = active | plus: filter.active_values.size -%}{%- endfor -%}
+      {%- if active > 0 -%}
+        <div class="active-filters">
+          {%- for filter in collection.filters -%}{%- for v in filter.active_values -%}<a href="{{ v.url_to_remove }}">{{ v.label | escape }} ×</a>{%- endfor -%}{%- endfor -%}
+          <a href="{{ collection.url }}?sort_by={{ collection.sort_by }}">{{ 'collections.clear_all' | t }}</a>
+        </div>
+      {%- endif -%}
 
-      {%- capture cats_json -%}
-        [{%- for c in s.categories -%}{%- unless c.handle == collection.handle -%}{"h":{{ c.handle | json }},"t":{{ c.title | json }}},{%- endunless -%}{%- endfor -%}null]
-      {%- endcapture -%}
-      <script type="application/json" data-sf-config>
-        {
-          "url": {{ collection.url | json }},
-          "per": {{ s.per_page }},
-          "sort": {{ sort_value | json }},
-          "money": {{ shop.money_format | json }},
-          "cats": {{ cats_json | strip }},
-          "strings": {
-            "count_one": {{ 'collections.products_count.one' | t: count: '[n]' | json }},
-            "count_other": {{ 'collections.products_count.other' | t: count: '[n]' | json }},
-            "showing": {{ 'collections.showing' | t: shown: '[a]', total: '[b]' | json }},
-            "on_sale": {{ 'collections.on_sale' | t | json }},
-            "search": {{ 'collections.search_chip' | t: terms: '[q]' | json }},
-            "remove": {{ 'collections.remove_filter' | t: filter: '[f]' | json }},
-            "reset": {{ 'collections.reset_all' | t | json }}
-          }
-        }
-      </script>
-      <script src="{{ 'shop-filters.js' | asset_url }}" defer="defer"></script>
-    {%- else -%}
-      <div class="empty-state">
-        <p>{{ 'collections.empty' | t }}</p>
-        <a class="btn2" href="{{ routes.all_products_collection_url }}">{{ 'collections.shop_all' | t }} <span aria-hidden="true">→</span></a>
+      <div class="pgrid pgrid--{{ s.columns_desktop }} pgrid-m--{{ s.columns_mobile }}">
+        {%- for product in collection.products -%}
+          {% render 'product-card', product: product, index: forloop.index0 %}
+        {%- endfor -%}
       </div>
-    {%- endif -%}
+      {%- if collection.products.size == 0 -%}
+        <div class="empty-state">
+          <p>{{ 'collections.empty' | t }}</p>
+          <a class="btn2" href="{{ routes.all_products_collection_url }}">{{ 'collections.shop_all' | t }} <span aria-hidden="true">→</span></a>
+        </div>
+      {%- endif -%}
+      {%- render 'pagination', paginate: paginate -%}
+    {%- endpaginate -%}
   </div>
 </section>
 
@@ -167,247 +79,34 @@
   "name": "Collection",
   "tag": "div",
   "settings": [
-    {
-      "type": "text",
-      "id": "eyebrow",
-      "label": "Eyebrow",
-      "default": "Shop"
-    },
-    {
-      "type": "checkbox",
-      "id": "show_image",
-      "label": "Show collection image",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_description",
-      "label": "Show collection description",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Shop filters"
-    },
-    {
-      "type": "paragraph",
-      "content": "Filters update the products instantly, without reloading the page. Category, price and sale counts are calculated from the products in this collection."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_search",
-      "label": "Show product search",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_categories",
-      "label": "Show category filter",
-      "default": true
-    },
-    {
-      "type": "collection_list",
-      "id": "categories",
-      "label": "Categories",
-      "limit": 12,
-      "info": "Collections shown in the category filter. Leave empty to use product types."
-    },
-    {
-      "type": "checkbox",
-      "id": "show_price",
-      "label": "Show price range filter",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_sale",
-      "label": "Show on-sale filter",
-      "default": true
-    },
-    {
-      "type": "checkbox",
-      "id": "show_sort",
-      "label": "Show sorting",
-      "default": true
-    },
-    {
-      "type": "header",
-      "content": "Product grid"
-    },
-    {
-      "type": "range",
-      "id": "per_page",
-      "label": "Products shown before “Load more”",
-      "min": 8,
-      "max": 48,
-      "step": 4,
-      "default": 12
-    },
-    {
-      "type": "select",
-      "id": "columns_desktop",
-      "label": "Columns on large desktop",
-      "options": [
-        {
-          "value": "3",
-          "label": "3"
-        },
-        {
-          "value": "4",
-          "label": "4"
-        }
-      ],
-      "default": "3"
-    },
-    {
-      "type": "select",
-      "id": "columns_mobile",
-      "label": "Columns on mobile",
-      "options": [
-        {
-          "value": "1",
-          "label": "1"
-        },
-        {
-          "value": "2",
-          "label": "2"
-        }
-      ],
-      "default": "2"
-    },
-    {
-      "type": "header",
-      "content": "Section colours"
-    },
-    {
-      "type": "paragraph",
-      "content": "Leave a colour empty to use the design default."
-    },
-    {
-      "type": "color",
-      "id": "bg_color",
-      "label": "Background"
-    },
-    {
-      "type": "color",
-      "id": "text_color",
-      "label": "Text"
-    },
-    {
-      "type": "color",
-      "id": "body_color",
-      "label": "Body text"
-    },
-    {
-      "type": "color",
-      "id": "heading_color",
-      "label": "Headings"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Eyebrow / accent"
-    },
-    {
-      "type": "header",
-      "content": "Spacing"
-    },
-    {
-      "type": "range",
-      "id": "pad_top_d",
-      "label": "Top padding (desktop)",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 24
-    },
-    {
-      "type": "range",
-      "id": "pad_bottom_d",
-      "label": "Bottom padding (desktop)",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 80
-    },
-    {
-      "type": "range",
-      "id": "pad_top_t",
-      "label": "Top padding (tablet)",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 20
-    },
-    {
-      "type": "range",
-      "id": "pad_bottom_t",
-      "label": "Bottom padding (tablet)",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 60
-    },
-    {
-      "type": "range",
-      "id": "pad_top_m",
-      "label": "Top padding (mobile)",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 16
-    },
-    {
-      "type": "range",
-      "id": "pad_bottom_m",
-      "label": "Bottom padding (mobile)",
-      "min": 0,
-      "max": 200,
-      "step": 2,
-      "unit": "px",
-      "default": 50
-    },
-    {
-      "type": "header",
-      "content": "Layout"
-    },
-    {
-      "type": "range",
-      "id": "max_width",
-      "label": "Maximum content width",
-      "min": 800,
-      "max": 1800,
-      "step": 20,
-      "unit": "px",
-      "default": 1320
-    },
-    {
-      "type": "header",
-      "content": "Visibility"
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_mobile",
-      "label": "Hide on mobile",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_tablet",
-      "label": "Hide on tablet",
-      "default": false
-    },
-    {
-      "type": "checkbox",
-      "id": "hide_desktop",
-      "label": "Hide on desktop",
-      "default": false
-    }
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Shop" },
+    { "type": "checkbox", "id": "show_image", "label": "Show collection image", "default": true },
+    { "type": "checkbox", "id": "show_description", "label": "Show collection description", "default": true },
+    { "type": "checkbox", "id": "show_filters", "label": "Show filters", "default": true, "info": "Configure filters in the Shopify Search & Discovery app." },
+    { "type": "checkbox", "id": "show_sort", "label": "Show sorting", "default": true },
+    { "type": "range", "id": "per_page", "label": "Products per page", "min": 8, "max": 48, "step": 4, "default": 20 },
+    { "type": "select", "id": "columns_desktop", "label": "Columns on large desktop", "options": [{ "value": "3", "label": "3" }, { "value": "4", "label": "4" }, { "value": "5", "label": "5" }], "default": "4" },
+    { "type": "select", "id": "columns_mobile", "label": "Columns on mobile", "options": [{ "value": "1", "label": "1" }, { "value": "2", "label": "2" }], "default": "2" },
+    {"type": "header", "content": "Section colours"},
+    {"type": "paragraph", "content": "Leave a colour empty to use the design default."},
+    {"type": "color", "id": "bg_color", "label": "Background"},
+    {"type": "color", "id": "text_color", "label": "Text"},
+    {"type": "color", "id": "body_color", "label": "Body text"},
+    {"type": "color", "id": "heading_color", "label": "Headings"},
+    {"type": "color", "id": "accent_color", "label": "Eyebrow / accent"},
+    {"type": "header", "content": "Spacing"},
+    {"type": "range", "id": "pad_top_d", "label": "Top padding — desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 24},
+    {"type": "range", "id": "pad_bottom_d", "label": "Bottom padding — desktop", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 80},
+    {"type": "range", "id": "pad_top_t", "label": "Top padding — tablet", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 20},
+    {"type": "range", "id": "pad_bottom_t", "label": "Bottom padding — tablet", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 60},
+    {"type": "range", "id": "pad_top_m", "label": "Top padding — mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 16},
+    {"type": "range", "id": "pad_bottom_m", "label": "Bottom padding — mobile", "min": 0, "max": 200, "step": 2, "unit": "px", "default": 50},
+    {"type": "header", "content": "Layout"},
+    {"type": "range", "id": "max_width", "label": "Maximum content width", "min": 800, "max": 1800, "step": 20, "unit": "px", "default": 1320},
+    {"type": "header", "content": "Visibility"},
+    {"type": "checkbox", "id": "hide_mobile", "label": "Hide on mobile", "default": false},
+    {"type": "checkbox", "id": "hide_tablet", "label": "Hide on tablet", "default": false},
+    {"type": "checkbox", "id": "hide_desktop", "label": "Hide on desktop", "default": false}
   ]
 }
 {% endschema %}

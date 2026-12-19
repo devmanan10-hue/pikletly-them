@@ -47,32 +47,32 @@
 {% endstyle %}
 
 <style>
-  #pik-contact-form-{{ section.id }} { padding: 0 0 28px; background: #151517; color: #CACACA; }
+  #pik-contact-form-{{ section.id }} { padding: 0 0 28px; background: #FAF8F2; color: #1F3A26; }
   #pik-contact-form { scroll-margin-top: 24px; }
   #pik-contact-form-{{ section.id }} .pik-contact-container { width: min(calc(100% - 68px), 1280px); margin: 0 auto; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__panel { box-sizing: border-box; min-height: 445px; padding: 20px 16px 20px 36px; border: 1px solid #edece3; border-radius: 14px; background: #FBFAF5; animation: pik-contact-left-{{ section.id }} .65s ease both; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__eyebrow { display: flex; align-items: center; justify-content: flex-start; gap: 8px; margin: 0 0 5px; font: 700 13px/1.4 Inter, sans-serif; letter-spacing: .04em; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__eyebrow::before, #pik-contact-form-{{ section.id }} .pik-contact-form__eyebrow::after { width: 14px; height: 1px; background: currentColor; content: ""; }
-  #pik-contact-form-{{ section.id }} h2 { margin: 0; color: #CACACA; font: 700 34px/1.2 Inter, sans-serif; letter-spacing: -.035em; text-transform: none; }
-  #pik-contact-form-{{ section.id }} .pik-contact-form__intro { margin: 4px 0 10px; color: #CDCDCD; font: 400 15px/1.4 Inter, sans-serif; }
+  #pik-contact-form-{{ section.id }} h2 { margin: 0; color: #1F3A26; font: 700 34px/1.2 Inter, sans-serif; letter-spacing: -.035em; text-transform: none; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__intro { margin: 4px 0 10px; color: #26332A; font: 400 15px/1.4 Inter, sans-serif; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__fields { display: grid; gap: 9px; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__success, #pik-contact-form-{{ section.id }} .pik-contact-form__errors { grid-column: 1 / -1; margin: 0; border-radius: 12px; padding: 10px 12px; font: 500 12px/1.4 Inter, sans-serif; }
-  #pik-contact-form-{{ section.id }} .pik-contact-form__success { border: 1px solid #2E2E33; background: #161618; color: #CACACA; }
-  #pik-contact-form-{{ section.id }} .pik-contact-form__errors { border: 1px solid #b75b4b; background: #151517; color: #C0C0C0; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__success { border: 1px solid #9eb49c; background: #eef5eb; color: #1f3a26; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__errors { border: 1px solid #b75b4b; background: #fff3f0; color: #702f26; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__errors p { margin: 0; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__errors ul { margin: 6px 0 0; padding-left: 18px; }
-  #pik-contact-form-{{ section.id }} input, #pik-contact-form-{{ section.id }} textarea { box-sizing: border-box; display: block; width: 100%; min-width: 0; border: 1px solid #2E2E33; border-radius: 13px; padding: 0 13px; background: #141416; color: #CACACA; font: 400 12px/1.4 Inter, sans-serif; }
+  #pik-contact-form-{{ section.id }} input, #pik-contact-form-{{ section.id }} textarea { box-sizing: border-box; display: block; width: 100%; min-width: 0; border: 1px solid #E1E1D8; border-radius: 13px; padding: 0 13px; background: #FDFCF8; color: #1F3A26; font: 400 12px/1.4 Inter, sans-serif; }
   #pik-contact-form-{{ section.id }} input { height: 42px; }
   #pik-contact-form-{{ section.id }} textarea { height: 112px; padding-top: 11px; resize: none; }
-  #pik-contact-form-{{ section.id }} input::placeholder, #pik-contact-form-{{ section.id }} textarea::placeholder { color: #B6B6B6; opacity: 1; }
+  #pik-contact-form-{{ section.id }} input::placeholder, #pik-contact-form-{{ section.id }} textarea::placeholder { color: #424740; opacity: 1; }
   #pik-contact-form-{{ section.id }} input:focus, #pik-contact-form-{{ section.id }} textarea:focus { outline: 2px solid #2F5233; outline-offset: 2px; }
-  #pik-contact-form-{{ section.id }} .pik-contact-form__submit { display: flex; width: 100%; height: 43px; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: #1D1D1F; color: #fff; font: 600 12px/1 Inter, sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
-  #pik-contact-form-{{ section.id }} .pik-contact-form__submit:hover { background: #1F1F21; transform: translateY(-2px); }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__submit { display: flex; width: 100%; height: 43px; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: #2F5233; color: #fff; font: 600 12px/1 Inter, sans-serif; cursor: pointer; transition: background .2s ease, transform .2s ease; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__submit:hover { background: #1F3A26; transform: translateY(-2px); }
   #pik-contact-form-{{ section.id }} .pik-contact-form__submit svg { width: 18px; height: 18px; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__photo { position: relative; min-width: 0; height: 445px; overflow: hidden; border-radius: 14px; background: #EEF1E4; animation: pik-contact-right-{{ section.id }} .65s ease both; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__image { display: block; width: 100%; height: 100%; object-fit: cover; object-position: {{ section.settings.image_position }}; }
-  #pik-contact-form-{{ section.id }} .pik-contact-form__note { position: absolute; top: 8%; right: 7%; display: grid; width: min(45%, 190px); justify-items: center; color: #CACACA; transform: rotate(-8deg); pointer-events: none; }
+  #pik-contact-form-{{ section.id }} .pik-contact-form__note { position: absolute; top: 8%; right: 7%; display: grid; width: min(45%, 190px); justify-items: center; color: #1F3A26; transform: rotate(-8deg); pointer-events: none; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__note span { font: 400 40px/.95 var(--pik-contact-hand-font); text-align: center; }
   #pik-contact-form-{{ section.id }} .pik-contact-form__note svg { width: 84%; height: auto; margin-top: 6px; }
   #pik-contact-form-{{ section.id }} .pik-contact-visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; border: 0 !important; }

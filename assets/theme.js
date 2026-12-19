@@ -1,4 +1,4 @@
-/* Pikletly theme: interactions ported from pikletly-homepage-v12.html and wired to native Shopify APIs. */
+/* Pikletly theme — interactions ported from pikletly-homepage-v12.html and wired to native Shopify APIs. */
 (() => {
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
@@ -231,43 +231,30 @@
     if (open) { pop.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
   });
 
-  /* ---------- Mega menus (one per top-level menu item with sub-links) ---------- */
+  /* ---------- Mega menu ---------- */
   const header = () => $('[data-header]');
-  const megaFor = (btn) => btn && document.getElementById(btn.getAttribute('aria-controls'));
-  function openMega(m) {
-    if (!m) return;
-    $$('[data-mega].open').forEach((x) => { if (x !== m) x.classList.remove('open'); });
-    m.classList.add('open');
-    $$('[data-mega-btn]').forEach((b) => b.setAttribute('aria-expanded', String(megaFor(b) === m)));
-  }
-  function closeMega() {
-    $$('[data-mega].open').forEach((x) => x.classList.remove('open'));
-    $$('[data-mega-btn]').forEach((b) => b.setAttribute('aria-expanded', 'false'));
-  }
-  function activateCat(m, id) {
-    $$('.mm-cat', m).forEach((x) => x.classList.toggle('is-active', x.dataset.cat === id));
-    $$('.mm-panel', m).forEach((p) => p.classList.toggle('is-active', p.dataset.panel === id));
+  const megaBtn = () => $('[data-mega-btn]');
+  const mega = () => $('[data-mega]');
+  function openMega() { const m = mega(); if (!m) return; m.classList.add('open'); megaBtn()?.setAttribute('aria-expanded', 'true'); }
+  function closeMega() { const m = mega(); if (!m) return; m.classList.remove('open'); megaBtn()?.setAttribute('aria-expanded', 'false'); }
+  function activateCat(id) {
+    $$('.mm-cat').forEach((x) => x.classList.toggle('is-active', x.dataset.cat === id));
+    $$('.mm-panel').forEach((p) => p.classList.toggle('is-active', p.dataset.panel === id));
   }
   function initMega() {
-    const h = header();
-    const hover = matchMedia('(hover:hover)').matches;
-    let t;
-    $$('[data-mega-btn]').forEach((btn) => {
-      const m = megaFor(btn);
-      if (!m || btn.dataset.init) return;
-      btn.dataset.init = 1;
-      btn.addEventListener('click', () => (m.classList.contains('open') ? closeMega() : openMega(m)));
-      if (hover) {
-        [btn, m].forEach((el) => {
-          el.addEventListener('mouseenter', () => { clearTimeout(t); if (!h || !h.classList.contains('hide')) openMega(m); });
-          el.addEventListener('mouseleave', () => { t = setTimeout(closeMega, 160); });
-        });
-      }
-      $$('.mm-cat', m).forEach((c) => { const act = () => activateCat(m, c.dataset.cat); c.addEventListener('mouseenter', act); c.addEventListener('focus', act); });
-      m.addEventListener('click', (e) => { if (e.target.closest('a')) closeMega(); });
-    });
-    // close when the pointer moves to another top-level link
-    $$('.nav > li > a.nav-link').forEach((a) => { if (!a.dataset.init) { a.dataset.init = 1; a.addEventListener('mouseenter', () => { clearTimeout(t); closeMega(); }); } });
+    const btn = megaBtn(), m = mega(), h = header();
+    if (!btn || !m || btn.dataset.init) return;
+    btn.dataset.init = 1;
+    btn.addEventListener('click', () => (m.classList.contains('open') ? closeMega() : openMega()));
+    if (matchMedia('(hover:hover)').matches) {
+      let t;
+      [btn, m].forEach((el) => {
+        el.addEventListener('mouseenter', () => { clearTimeout(t); if (!h.classList.contains('hide')) openMega(); });
+        el.addEventListener('mouseleave', () => { t = setTimeout(closeMega, 160); });
+      });
+    }
+    $$('.mm-cat', m).forEach((c) => { const act = () => activateCat(c.dataset.cat); c.addEventListener('mouseenter', act); c.addEventListener('focus', act); });
+    m.addEventListener('click', (e) => { if (e.target.closest('a')) closeMega(); });
   }
 
   /* ---------- Search overlay + predictive search ---------- */
@@ -320,8 +307,8 @@
   /* ---------- Header hide on scroll ---------- */
   let lastY = 0;
   addEventListener('scroll', () => {
-    const y = scrollY, h = header();
-    if ($('[data-mega].open') && Math.abs(y - lastY) > 2) closeMega();
+    const y = scrollY, h = header(), m = mega();
+    if (m && m.classList.contains('open') && Math.abs(y - lastY) > 2) closeMega();
     if (h && T.hideHeader) h.classList.toggle('hide', y > lastY && y > 240);
     lastY = y;
   }, { passive: true });
@@ -346,7 +333,7 @@
 
   /* ---------- Footer accordions closed by default on mobile ---------- */
   function footerAccordions(scope = document) {
-    // Footer columns stay open by default on every screen size.
+    if (innerWidth < 768) $$('.foot-col', scope).forEach((d) => d.removeAttribute('open'));
   }
 
   /* ---------- Hero (fit headline, character sequence, ambience, parallax) ---------- */
@@ -420,8 +407,7 @@
         const i = +b.dataset.optIndex;
         const test = sel.slice(); test[i] = b.dataset.value;
         const ok = variants.some((x) => x.available && x.options.every((o, k) => o === test[k]));
-        b.classList.toggle('is-unavail', !ok);
-        if (!b.classList.contains('vo-btn')) b.style.opacity = ok ? '' : '.45';
+        b.style.opacity = ok ? '' : '.45';
       });
       if (!v) {
         if (addBtn) { addBtn.disabled = true; addLabel.textContent = S.unavailable; }
@@ -477,110 +463,8 @@
   });
   document.addEventListener('shopify:block:select', (e) => {
     const el = e.target;
-    if (el.classList.contains('mm-fcard')) openMega(el.closest('[data-mega]'));
+    if (el.classList.contains('mm-cat')) { openMega(); activateCat(el.dataset.cat); }
+    if (el.classList.contains('mm-fcard')) openMega();
   });
   document.addEventListener('shopify:block:deselect', () => closeMega());
-})();
-
-/* header-height var */
-(() => {
-  const set = () => {
-    let h = 0;
-    document.querySelectorAll('.shopify-section-group-header-group').forEach((el) => {
-      if (getComputedStyle(el).position !== 'fixed') h += el.getBoundingClientRect().height;
-    });
-    document.documentElement.style.setProperty('--hh', Math.round(h) + 'px');
-  };
-  set();
-  addEventListener('resize', set, { passive: true });
-  if ('ResizeObserver' in window) {
-    const ro = new ResizeObserver(set);
-    document.querySelectorAll('.shopify-section-group-header-group').forEach((el) => ro.observe(el));
-  }
-  document.addEventListener('shopify:section:load', set);
-})();
-
-/* Hero (phones): fit the model into the space below the hero text so it never covers the paragraphs */
-(function () {
-  var MIN_W = 170, GAP = 12;
-  function fit() {
-    document.querySelectorAll('[data-hero]').forEach(function (hero) {
-      var sub = hero.querySelector('.h3-sub'), subj = hero.querySelector('.h3-subject'), img = subj && subj.querySelector('img');
-      if (!sub || !img) return;
-      subj.style.removeProperty('--subj-fit'); hero.style.removeProperty('min-height');
-      if (window.innerWidth > 767) return;
-      var ratio = (img.naturalHeight && img.naturalWidth) ? img.naturalHeight / img.naturalWidth : 1.67;
-      var hb = hero.getBoundingClientRect(), sb = sub.getBoundingClientRect();
-      var w = (hb.bottom - sb.bottom - GAP) / ratio;
-      if (w < MIN_W) { hero.style.minHeight = Math.ceil(hb.height + (MIN_W - w) * ratio) + 'px'; w = MIN_W; }
-      subj.style.setProperty('--subj-fit', Math.floor(w) + 'px');
-    });
-  }
-  var raf;
-  function queue() { cancelAnimationFrame(raf); raf = requestAnimationFrame(fit); }
-  document.querySelectorAll('[data-hero] .h3-subject img').forEach(function (img) { if (!img.complete) img.addEventListener('load', queue, { once: true }); });
-  window.addEventListener('resize', queue);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
-  document.addEventListener('shopify:section:load', queue);
-  queue();
-})();
-
-/* Hero product card: widen just enough for the product title to sit on one line */
-(function () {
-  function fitCards() {
-    document.querySelectorAll('[data-hero] .h3-card').forEach(function (card) {
-      var name = card.querySelector('.h3c-name'), stage = card.closest('.h3-stage') || card.parentElement;
-      if (!name) return;
-      card.style.removeProperty('width');
-      var extra = name.scrollWidth - name.clientWidth;
-      if (extra <= 0) return;
-      var cap = stage.clientWidth * (window.innerWidth > 767 ? 0.3 : 0.48);
-      card.style.width = Math.min(card.offsetWidth + extra + 2, Math.max(cap, card.offsetWidth)) + 'px';
-    });
-  }
-  var raf;
-  function queue() { cancelAnimationFrame(raf); raf = requestAnimationFrame(fitCards); }
-  window.addEventListener('resize', queue);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queue);
-  document.addEventListener('shopify:section:load', queue);
-  queue();
-})();
-
-/* ---------- Smooth accordions: FAQ page + product page ---------- */
-(function () {
-  var SEL = 'details.acc, details.hf-q';
-  var reduce = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  var EASE = 'cubic-bezier(.2,.7,.2,1)';
-  function closedHeight(d, sum) {
-    var cs = getComputedStyle(d);
-    return sum.getBoundingClientRect().height + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
-  }
-  document.addEventListener('click', function (e) {
-    var sum = e.target.closest && e.target.closest('summary');
-    if (!sum) return;
-    var d = sum.parentElement;
-    if (!d || !d.matches(SEL) || reduce.matches || !d.animate) return;
-    if (e.target.closest('a')) return;
-    e.preventDefault();
-    var start = d.getBoundingClientRect().height;
-    var opening = !d.open || d.classList.contains('is-closing');
-    if (d._anim) { d._anim.onfinish = null; d._anim.cancel(); }
-    d.style.overflow = 'hidden';
-    var end;
-    if (opening) {
-      d.classList.remove('is-closing');
-      d.open = true;
-      d.style.height = '';
-      end = d.getBoundingClientRect().height;
-    } else {
-      d.classList.add('is-closing');
-      end = closedHeight(d, sum);
-    }
-    var dur = Math.min(520, Math.max(260, Math.abs(end - start) * 1.1));
-    d._anim = d.animate({ height: [start + 'px', end + 'px'] }, { duration: dur, easing: EASE });
-    d._anim.onfinish = function () {
-      if (!opening) { d.open = false; d.classList.remove('is-closing'); }
-      d.style.overflow = ''; d.style.height = ''; d._anim = null;
-    };
-  });
 })();

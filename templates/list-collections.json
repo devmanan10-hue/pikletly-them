@@ -9,39 +9,12 @@
  */
 {
   "sections": {
-    "hero": {
-      "type": "lx-page-hero",
-      "settings": {
-        "layout": "center",
-        "kicker": "(Collections)",
-        "heading": "Shop the",
-        "heading_serif": "collection",
-        "text": "<p>Shop by category or by discipline.</p>"
-      }
-    },
-    "index": {
-      "type": "lx-collection-index",
-      "settings": {
-        "heading_1": "(01) Shop by category",
-        "sub_1": "Women, men, accessories and matching sets.",
-        "collections_1": [
-          "women",
-          "men",
-          "accessories",
-          "sets"
-        ],
-        "heading_2": "(02) Shop by activity",
-        "sub_2": "Kit for the session you have planned.",
-        "collections_2": [
-          "gym",
-          "run",
-          "yoga"
-        ]
-      }
+    "main": {
+      "type": "collections",
+      "settings": {}
     }
   },
   "order": [
-    "hero",
-    "index"
+    "main"
   ]
 }

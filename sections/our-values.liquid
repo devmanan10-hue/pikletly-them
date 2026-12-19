@@ -1,0 +1,756 @@
+
+{% comment %}
+  Section: Our Values
+  File name: our-values.liquid
+  Responsive 4-card values section with scroll animation.
+  Cards remain visible on page load and refresh.
+{% endcomment %}
+
+<section id="OurValues-{{ section.id }}" class="our-values">
+
+  <div class="our-values__container">
+
+    <!-- Section Heading -->
+    <div class="our-values__header">
+
+      <p class="our-values__eyebrow">
+        <span class="our-values__line"></span>
+        {{ section.settings.eyebrow }}
+      </p>
+
+      <h2 class="our-values__heading">
+        {{ section.settings.heading }}
+      </h2>
+
+    </div>
+
+    <!-- Values Cards -->
+    <div class="our-values__grid">
+
+      <!-- Card 1 -->
+      <div class="our-values__card">
+
+        <div class="our-values__icon">
+          <svg viewBox="0 0 100 80" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M23 10H77L96 30L50 75L4 30L23 10Z"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M23 10L35 30L50 75L65 30L77 10"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M4 30H96M35 30L50 10L65 30"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h3 class="our-values__title">
+          {{ section.settings.title_1 }}
+        </h3>
+
+        <p class="our-values__text">
+          {{ section.settings.text_1 }}
+        </p>
+
+      </div>
+
+      <!-- Card 2 -->
+      <div class="our-values__card">
+
+        <div class="our-values__icon">
+          <svg viewBox="0 0 100 90" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M50 82L12 45C-5 27 8 5 27 5C39 5 46 12 50 19C54 12 61 5 73 5C92 5 105 27 88 45L50 82Z"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h3 class="our-values__title">
+          {{ section.settings.title_2 }}
+        </h3>
+
+        <p class="our-values__text">
+          {{ section.settings.text_2 }}
+        </p>
+
+      </div>
+
+      <!-- Card 3 -->
+      <div class="our-values__card">
+
+        <div class="our-values__icon">
+          <svg viewBox="0 0 130 90" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M30 12H90V65H30V12Z"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M90 25H108L122 43V65H90V25Z"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M108 25L115 43H90"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <circle cx="45" cy="69" r="9"
+                    stroke="currentColor"
+                    stroke-width="4"/>
+            <circle cx="106" cy="69" r="9"
+                    stroke="currentColor"
+                    stroke-width="4"/>
+            <path d="M30 22H12M30 35H8M30 48H12"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h3 class="our-values__title">
+          {{ section.settings.title_3 }}
+        </h3>
+
+        <p class="our-values__text">
+          {{ section.settings.text_3 }}
+        </p>
+
+      </div>
+
+      <!-- Card 4 -->
+      <div class="our-values__card">
+
+        <div class="our-values__icon">
+          <svg viewBox="0 0 110 100" fill="none"
+               xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 43L55 5L105 43"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"/>
+            <path d="M17 35V90H93V35"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M40 90V58H70V90"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M78 19V9H87V26"
+                  stroke="currentColor"
+                  stroke-width="4"
+                  stroke-linejoin="round"/>
+            <path d="M35 45H75V34H35V45Z"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+            <path d="M43 34V28H67V34"
+                  stroke="currentColor"
+                  stroke-width="3"
+                  stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <h3 class="our-values__title">
+          {{ section.settings.title_4 }}
+        </h3>
+
+        <p class="our-values__text">
+          {{ section.settings.text_4 }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<style>
+
+  /* Main Section */
+
+  #OurValues-{{ section.id }} {
+    --values-bg: {{ section.settings.background }};
+    --values-card-bg: {{ section.settings.card_background }};
+    --values-text: {{ section.settings.text_color }};
+    --values-icon: {{ section.settings.icon_color }};
+
+    width: 100%;
+    background: var(--values-bg);
+    color: var(--values-text);
+
+    padding: 40px 120px 40px;
+
+    overflow: hidden;
+    box-sizing: border-box;
+  }
+
+  #OurValues-{{ section.id }} *,
+  #OurValues-{{ section.id }} *::before,
+  #OurValues-{{ section.id }} *::after {
+    box-sizing: border-box;
+  }
+
+  /* Container */
+
+  #OurValues-{{ section.id }} .our-values__container {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
+  }
+
+  /* Desktop Alignment: Match Header Container */
+
+  @media screen and (min-width: 1025px) {
+
+    #OurValues-{{ section.id }} {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    #OurValues-{{ section.id }} .our-values__container {
+      max-width: var(--max);
+      padding-left: var(--margin);
+      padding-right: var(--margin);
+    }
+
+  }
+
+  /* Header */
+
+  #OurValues-{{ section.id }} .our-values__header {
+    width: 100%;
+    text-align: center;
+    margin: 0 auto 34px;
+  }
+
+  /* Small Heading */
+
+  #OurValues-{{ section.id }} .our-values__eyebrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 11px;
+
+    margin: 0 0 15px;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+
+    letter-spacing: .13em;
+    text-transform: uppercase;
+
+    color: var(--values-text);
+  }
+
+  #OurValues-{{ section.id }} .our-values__line {
+    display: inline-block;
+    flex-shrink: 0;
+
+    width: 21px;
+    height: 2px;
+
+    background: currentColor;
+    opacity: .7;
+  }
+
+  /* Main Heading */
+
+  #OurValues-{{ section.id }} .our-values__heading {
+    margin: 0;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: clamp(34px, 3.1vw, 56px);
+    font-weight: 700;
+
+    line-height: 1.12;
+    letter-spacing: -.025em;
+
+    color: var(--values-text);
+
+    text-align: center;
+    max-width: 100%;
+  }
+
+  /* Cards Grid */
+
+  #OurValues-{{ section.id }} .our-values__grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 12px;
+    width: 100%;
+  }
+
+  /* Individual Card */
+
+  #OurValues-{{ section.id }} .our-values__card {
+    display: flex;
+    flex-direction: column;
+
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 250px;
+
+    padding: 28px 16px;
+
+    background: var(--values-card-bg);
+    border-radius: 20px;
+
+    color: var(--values-text);
+
+    /* Visible by default to prevent refresh loading */
+
+    opacity: 1;
+    transform: none;
+
+    transition:
+      transform .35s ease,
+      box-shadow .35s ease;
+  }
+
+  /* Scroll Animation */
+
+  #OurValues-{{ section.id }} .our-values__card.is-animated {
+    animation: ourValuesReveal-{{ section.id }} .75s
+      cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  #OurValues-{{ section.id }} .our-values__card:nth-child(2).is-animated {
+    animation-delay: .12s;
+  }
+
+  #OurValues-{{ section.id }} .our-values__card:nth-child(3).is-animated {
+    animation-delay: .24s;
+  }
+
+  #OurValues-{{ section.id }} .our-values__card:nth-child(4).is-animated {
+    animation-delay: .36s;
+  }
+
+  @keyframes ourValuesReveal-{{ section.id }} {
+    from {
+      opacity: .65;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Icons */
+
+  #OurValues-{{ section.id }} .our-values__icon {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 80px;
+
+    margin-bottom: 15px;
+
+    color: var(--values-icon);
+  }
+
+  #OurValues-{{ section.id }} .our-values__icon svg {
+    display: block;
+
+    width: 78px;
+    height: 72px;
+
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  /* Card Heading */
+
+  #OurValues-{{ section.id }} .our-values__title {
+    margin: 0 0 12px;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: clamp(19px, 1.55vw, 28px);
+    font-weight: 600;
+
+    line-height: 1.2;
+    letter-spacing: -.02em;
+
+    color: var(--values-text);
+  }
+
+  /* Card Description */
+
+  #OurValues-{{ section.id }} .our-values__text {
+    margin: 0;
+    padding: 0;
+
+    font-family: inherit;
+    font-size: clamp(15px, 1.15vw, 21px);
+    font-weight: 400;
+
+    line-height: 1.45;
+    letter-spacing: -.01em;
+
+    color: var(--values-text);
+  }
+
+  /* Hover */
+
+  @media (hover: hover) {
+
+    #OurValues-{{ section.id }} .our-values__card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 28px rgba(25, 35, 25, .06);
+    }
+
+  }
+
+  /* Tablet */
+
+  @media screen and (min-width: 768px) and (max-width: 1024px) {
+
+    #OurValues-{{ section.id }} {
+      padding-left: 4%;
+      padding-right: 4%;
+    }
+
+    #OurValues-{{ section.id }} .our-values__header {
+      margin-bottom: 28px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__heading {
+      font-size: clamp(34px, 4.5vw, 46px);
+    }
+
+    #OurValues-{{ section.id }} .our-values__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__card {
+      min-height: 220px;
+      padding: 25px 15px;
+      border-radius: 16px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__icon {
+      height: 70px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__icon svg {
+      width: 70px;
+      height: 65px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__title {
+      font-size: 23px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__text {
+      font-size: 17px;
+    }
+
+  }
+
+  /* Mobile */
+
+  @media screen and (max-width: 767px) {
+
+    #OurValues-{{ section.id }} {
+      padding: 40px 20px 45px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__header {
+      margin-bottom: 25px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__eyebrow {
+      font-size: 12px;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__line {
+      width: 17px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__heading {
+      font-size: clamp(27px, 7vw, 38px);
+      line-height: 1.16;
+      letter-spacing: -.025em;
+    }
+
+    #OurValues-{{ section.id }} .our-values__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__card {
+      min-height: 190px;
+      padding: 20px 10px;
+      border-radius: 13px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__icon {
+      height: 55px;
+      margin-bottom: 12px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__icon svg {
+      width: 55px;
+      height: 52px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__title {
+      font-size: 16px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__text {
+      font-size: 13px;
+      line-height: 1.4;
+    }
+
+  }
+
+  /* Small Mobile */
+
+  @media screen and (max-width: 360px) {
+
+    #OurValues-{{ section.id }} {
+      padding-left: 14px;
+      padding-right: 14px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__grid {
+      gap: 9px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__card {
+      padding: 17px 8px;
+      min-height: 175px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__title {
+      font-size: 15px;
+    }
+
+    #OurValues-{{ section.id }} .our-values__text {
+      font-size: 12px;
+    }
+
+  }
+
+  /* Accessibility */
+
+  @media (prefers-reduced-motion: reduce) {
+
+    #OurValues-{{ section.id }} .our-values__card.is-animated {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+
+  }
+
+</style>
+
+<script>
+
+(function() {
+
+  var section = document.getElementById(
+    'OurValues-{{ section.id }}'
+  );
+
+  if (!section) return;
+
+  var cards = section.querySelectorAll(
+    '.our-values__card'
+  );
+
+  /* Prevent hidden cards on refresh */
+
+  cards.forEach(function(card) {
+    card.style.opacity = '1';
+  });
+
+  /* Respect reduced motion preference */
+
+  if (window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  /* Scroll reveal */
+
+  if (!('IntersectionObserver' in window)) {
+    return;
+  }
+
+  var observer = new IntersectionObserver(function(entries) {
+
+    entries.forEach(function(entry) {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('is-animated');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  }, {
+    threshold: 0.15
+  });
+
+  cards.forEach(function(card) {
+    observer.observe(card);
+  });
+
+})();
+
+</script>
+
+{% schema %}
+{
+  "name": "Our Values",
+  "tag": "section",
+  "class": "our-values-section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small heading",
+      "default": "Our Values"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Main heading",
+      "default": "Rooted in Quality. Driven by You."
+    },
+    {
+      "type": "text",
+      "id": "title_1",
+      "label": "Card 1 heading",
+      "default": "Premium Quality"
+    },
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Card 1 text",
+      "default": "Only the best for you"
+    },
+    {
+      "type": "text",
+      "id": "title_2",
+      "label": "Card 2 heading",
+      "default": "Customer First"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Card 2 text",
+      "default": "Your happiness matters"
+    },
+    {
+      "type": "text",
+      "id": "title_3",
+      "label": "Card 3 heading",
+      "default": "Fast & Reliable"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Card 3 text",
+      "default": "Delivered with care"
+    },
+    {
+      "type": "text",
+      "id": "title_4",
+      "label": "Card 4 heading",
+      "default": "A Better Living"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Card 4 text",
+      "default": "Every day"
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Section background",
+      "default": "#F8F6F1"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Card background",
+      "default": "#F3F0E8"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text color",
+      "default": "#171D1A"
+    },
+    {
+      "type": "color",
+      "id": "icon_color",
+      "label": "Icon color",
+      "default": "#294B37"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top spacing",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom spacing",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our Values"
+    }
+  ]
+}
+{% endschema %}

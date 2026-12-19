@@ -21,9 +21,7 @@
     {{ settings.font_body | font_face: font_display: 'swap' }}
     {{ settings.font_body | font_modify: 'weight', '500' | font_face: font_display: 'swap' }}
   {%- endif %}
-  {{ settings.font_accent | font_face: font_display: 'swap' }}
   :root{
-    --accent-serif:{{ settings.font_accent.family }},{{ settings.font_accent.fallback_families }};
     --ink:{{ settings.color_ink }};--oat:{{ settings.color_oat }};--linen:{{ settings.color_linen }};
     --moss:{{ settings.color_moss }};--clay:{{ settings.color_clay }};--stone:{{ settings.color_stone }};
     --line:{{ settings.color_stone | color_modify: 'alpha', line_alpha }};

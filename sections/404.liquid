@@ -1,16 +1,9 @@
-<section class="lx lx-nf">
-  <div class="lx-nf-bg" aria-hidden="true" data-lx-parallax="-0.12">{% render 'lx-img', asset: 'lx-texture.webp', alt: '', sizes: '100vw' %}</div>
-  <div class="lx-wrap lx-nf-in">
-    <p class="lx-kicker" data-lx-fade style="--d:.1s">{{ section.settings.eyebrow | escape }}</p>
-    <h1 class="lx-display lx-nf-title">
-      <span class="lx-line"><span class="lx-line-in" style="--d:.15s" aria-hidden="true">4<em class="lx-serif">0</em>4</span></span>
-      <span class="sr-only">{{ 'general.page_not_found' | t }}</span>
-    </h1>
-    <p class="lx-lede" data-lx-fade style="--d:.4s">{{ section.settings.text | escape }}</p>
-    <div class="lx-btns" data-lx-fade style="--d:.55s">
-      <a class="lx-btn" data-lx-magnet href="{{ section.settings.link | default: routes.all_products_collection_url }}"><span>{{ section.settings.btn | escape }}</span><i aria-hidden="true">→</i></a>
-      <a class="lx-btn lx-btn--ghost" data-lx-magnet href="{{ routes.root_url }}"><span>{{ 'gym.lux.back_home' | t }}</span><i aria-hidden="true">→</i></a>
-    </div>
+<section class="nf">
+  <div class="wrap">
+    <p class="eyebrow" style="justify-content:center;display:flex">{{ section.settings.eyebrow | escape }}</p>
+    <h1 class="h1">404</h1>
+    <p class="lede" style="margin-left:auto;margin-right:auto">{{ section.settings.text | escape }}</p>
+    <a class="btn2" href="{{ section.settings.link | default: routes.all_products_collection_url }}">{{ section.settings.btn | escape }} <span aria-hidden="true">→</span></a>
   </div>
 </section>
 

@@ -10,329 +10,155 @@
 {
   "sections": {
     "hero": {
-      "type": "lx-hero",
+      "type": "hero",
       "settings": {
-        "btn1_link": "/collections/women",
-        "btn2_link": "/collections/men"
-      }
-    },
-    "marquee": {
-      "type": "lx-marquee",
-      "settings": {}
-    },
-    "manifesto": {
-      "type": "lx-manifesto",
-      "settings": {
-        "link": "/pages/about-us"
-      }
-    },
-    "collections": {
-      "type": "lx-collections",
+        "btn1_link": "/collections/all",
+        "btn2_link": "/#story"
+      },
       "blocks": {
-        "c1": {
+        "card": {
           "type": "card",
-          "settings": {
-            "asset": "lx-women.webp",
-            "subtitle": "Leggings \u00b7 Sports bras \u00b7 Tops",
-            "title": "Women",
-            "link": "/collections/women"
-          }
-        },
-        "c2": {
-          "type": "card",
-          "settings": {
-            "asset": "lx-men.webp",
-            "subtitle": "Joggers \u00b7 Tees \u00b7 Shorts",
-            "title": "Men",
-            "link": "/collections/men"
-          }
-        },
-        "c3": {
-          "type": "card",
-          "settings": {
-            "asset": "lx-run.webp",
-            "subtitle": "Socks \u00b7 Caps \u00b7 Run safety",
-            "title": "Accessories",
-            "link": "/collections/accessories"
-          }
-        },
-        "c4": {
-          "type": "card",
-          "settings": {
-            "asset": "lx-sets.webp",
-            "subtitle": "Bundle & save up to $4.99",
-            "title": "Sets",
-            "link": "/collections/sets"
-          }
+          "settings": {}
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
-      ],
-      "settings": {
-        "link": "/collections/all"
-      }
+        "card"
+      ]
     },
-    "rail": {
-      "type": "lx-rail",
+    "intro": {
+      "type": "intro",
       "blocks": {
         "p1": {
-          "type": "product",
+          "type": "paragraph",
           "settings": {
-            "product": "seamless-high-waist-leggings",
-            "asset": "lx-p1.webp",
-            "title": "Seamless High-Waist Leggings",
-            "price": "$24.99",
-            "tag": "Hero piece",
-            "note": "Seamless knit, high-rise hold.",
-            "link": "/products/seamless-high-waist-leggings"
+            "text": "At Pikletly, we believe everyday essentials should make life feel simpler. That is why our collection brings together practical finds for your home, personal routine, travels, and the pets who make life special."
           }
         },
         "p2": {
-          "type": "product",
+          "type": "paragraph",
           "settings": {
-            "product": "slim-jogger-pants",
-            "asset": "lx-p3.webp",
-            "title": "Slim Jogger Pants",
-            "price": "$24.99",
-            "tag": "Hero piece",
-            "note": "Slim, tapered, cuffed.",
-            "link": "/products/slim-jogger-pants"
-          }
-        },
-        "p3": {
-          "type": "product",
-          "settings": {
-            "product": "padded-racerback-sports-bra",
-            "asset": "lx-p2.webp",
-            "title": "Padded Racerback Sports Bra",
-            "price": "$19.99",
-            "tag": "",
-            "note": "Straps that stay put.",
-            "link": "/products/padded-racerback-sports-bra"
-          }
-        },
-        "p4": {
-          "type": "product",
-          "settings": {
-            "product": "oversized-heavyweight-gym-tee",
-            "asset": "lx-p5.webp",
-            "title": "Oversized Heavyweight Gym Tee",
-            "price": "$24.99",
-            "tag": "",
-            "note": "The pump-cover staple.",
-            "link": "/products/oversized-heavyweight-gym-tee"
-          }
-        },
-        "p5": {
-          "type": "product",
-          "settings": {
-            "product": "flared-yoga-pants",
-            "asset": "lx-yoga.webp",
-            "title": "Flared Yoga Pants",
-            "price": "$24.99",
-            "tag": "New",
-            "note": "Fitted hip, flared hem.",
-            "link": "/products/flared-yoga-pants"
-          }
-        },
-        "p6": {
-          "type": "product",
-          "settings": {
-            "product": "2-in-1-training-shorts",
-            "asset": "lx-p4.webp",
-            "title": "2-in-1 Training Shorts",
-            "price": "$19.99",
-            "tag": "",
-            "note": "Built-in liner, no ride-up.",
-            "link": "/products/2-in-1-training-shorts"
+            "text": "Explore useful products, carefully presented and selected with everyday living in mind."
           }
         }
       },
       "block_order": [
         "p1",
-        "p2",
-        "p3",
-        "p4",
-        "p5",
-        "p6"
+        "p2"
+      ],
+      "settings": {}
+    },
+    "categories": {
+      "type": "category-grid",
+      "blocks": {
+        "c0": {
+          "type": "category",
+          "settings": {
+            "title": "Pet Essentials",
+            "description": "Everyday essentials for happier routines with your four-legged companions. Explore practical finds for grooming, comfort, and care.",
+            "count_text": "5 products"
+          }
+        },
+        "c1": {
+          "type": "category",
+          "settings": {
+            "title": "Personal Care",
+            "description": "Small essentials that make your daily routine feel easier. Discover convenient additions for your personal care collection.",
+            "count_text": "2 products"
+          }
+        },
+        "c2": {
+          "type": "category",
+          "settings": {
+            "title": "Travel & Outdoor",
+            "description": "Make more of your time outside. Explore practical accessories for travel, outdoor plans, and everyday adventures.",
+            "count_text": "3 products"
+          }
+        },
+        "c3": {
+          "type": "category",
+          "settings": {
+            "title": "Home & Lifestyle",
+            "description": "Useful additions for a more organised and comfortable everyday space. Discover simple solutions for daily living.",
+            "count_text": "1 product"
+          }
+        }
+      },
+      "block_order": [
+        "c0",
+        "c1",
+        "c2",
+        "c3"
       ],
       "settings": {
         "link": "/collections/all"
       }
     },
-    "sets": {
-      "type": "lx-sets",
-      "blocks": {
-        "s1": {
-          "type": "set",
-          "settings": {
-            "product": "gym-set",
-            "asset": "lx-women.webp",
-            "for": "Women \u00b7 Gym",
-            "title": "Gym Set",
-            "includes": "Seamless High-Waist Leggings\nPadded Racerback Sports Bra",
-            "price": "$39.99",
-            "compare": "$44.98",
-            "save": "Save $4.99",
-            "link": "/products/gym-set"
-          }
-        },
-        "s2": {
-          "type": "set",
-          "settings": {
-            "product": "yoga-set",
-            "asset": "lx-yoga.webp",
-            "for": "Women \u00b7 Yoga",
-            "title": "Yoga Set",
-            "includes": "Flared Yoga Pants\nPadded Racerback Sports Bra",
-            "price": "$39.99",
-            "compare": "$44.98",
-            "save": "Save $4.99",
-            "link": "/products/yoga-set"
-          }
-        },
-        "s3": {
-          "type": "set",
-          "settings": {
-            "product": "training-set",
-            "asset": "lx-men.webp",
-            "for": "Men \u00b7 Gym",
-            "title": "Training Set",
-            "includes": "Slim Jogger Pants\nQuick-Dry Training Tee",
-            "price": "$39.99",
-            "compare": "$44.98",
-            "save": "Save $4.99",
-            "link": "/products/training-set"
-          }
-        },
-        "s4": {
-          "type": "set",
-          "settings": {
-            "product": "run-kit",
-            "asset": "lx-run.webp",
-            "for": "Unisex \u00b7 Run",
-            "title": "Run Kit",
-            "includes": "Reflective Running Vest\nCompression Socks Set",
-            "price": "$29.99",
-            "compare": "$34.98",
-            "save": "Save $4.99",
-            "link": "/products/run-kit"
-          }
-        }
-      },
-      "block_order": [
-        "s1",
-        "s2",
-        "s3",
-        "s4"
-      ],
+    "featured": {
+      "type": "featured-products",
       "settings": {}
     },
-    "activities": {
-      "type": "lx-activities",
-      "blocks": {
-        "a1": {
-          "type": "activity",
-          "settings": {
-            "asset": "lx-gym.webp",
-            "title": "Gym",
-            "text": "Leggings, joggers, tees and shorts that stay put through every rep.",
-            "cta": "Shop gym",
-            "link": "/collections/gym"
-          }
-        },
-        "a2": {
-          "type": "activity",
-          "settings": {
-            "asset": "lx-run.webp",
-            "title": "Run",
-            "text": "Quick-dry layers, compression socks and visibility gear for early starts.",
-            "cta": "Shop run",
-            "link": "/collections/run"
-          }
-        },
-        "a3": {
-          "type": "activity",
-          "settings": {
-            "asset": "lx-yoga.webp",
-            "title": "Yoga",
-            "text": "Flared yoga pants, ribbed tanks and soft support for every flow.",
-            "cta": "Shop yoga",
-            "link": "/collections/yoga"
-          }
-        }
-      },
-      "block_order": [
-        "a1",
-        "a2",
-        "a3"
-      ],
-      "settings": {}
-    },
-    "numbers": {
-      "type": "lx-numbers",
-      "blocks": {
-        "n1": {
-          "type": "stat",
-          "settings": {
-            "value": 14,
-            "suffix": "",
-            "label": "Training essentials"
-          }
-        },
-        "n2": {
-          "type": "stat",
-          "settings": {
-            "value": 4,
-            "suffix": "",
-            "label": "Matching sets"
-          }
-        },
-        "n3": {
-          "type": "stat",
-          "settings": {
-            "value": 3,
-            "suffix": "",
-            "label": "Disciplines: gym, run, yoga"
-          }
-        },
-        "n4": {
-          "type": "stat",
-          "settings": {
-            "value": 15,
-            "suffix": "",
-            "label": "Days or less, tracked to AU & US"
-          }
-        }
-      },
-      "block_order": [
-        "n1",
-        "n2",
-        "n3",
-        "n4"
-      ],
-      "settings": {}
-    },
-    "cta": {
-      "type": "lx-cta",
+    "story": {
+      "type": "story",
       "settings": {
-        "btn_link": "/collections/all"
+        "btn_link": "/pages/about"
       }
+    },
+    "why": {
+      "type": "why-shop",
+      "blocks": {
+        "w0": {
+          "type": "item",
+          "settings": {
+            "icon": "paw",
+            "title": "A Curated Collection",
+            "text": "Explore a considered range of essentials for personal care, pets, travel, and home."
+          }
+        },
+        "w1": {
+          "type": "item",
+          "settings": {
+            "icon": "check",
+            "title": "Practical Everyday Finds",
+            "text": "Discover useful products chosen around real everyday routines."
+          }
+        },
+        "w2": {
+          "type": "item",
+          "settings": {
+            "icon": "doc",
+            "title": "Clear Product Information",
+            "text": "Find helpful product details, available options, and size information before making your choice."
+          }
+        },
+        "w3": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Transparent Delivery Information",
+            "text": "Check the delivery estimate for your destination before placing your order. Currently [days] business days to [country]."
+          }
+        }
+      },
+      "block_order": [
+        "w0",
+        "w1",
+        "w2",
+        "w3"
+      ],
+      "settings": {}
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {}
     }
   },
   "order": [
     "hero",
-    "marquee",
-    "manifesto",
-    "collections",
-    "rail",
-    "sets",
-    "activities",
-    "numbers",
-    "cta"
+    "intro",
+    "categories",
+    "featured",
+    "story",
+    "why",
+    "newsletter"
   ]
 }
